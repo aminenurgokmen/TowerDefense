@@ -64,10 +64,33 @@ public class GridSystem : MonoBehaviour
         return x >= 0 && y >= 0 && x < width && y < height;
     }
 
-    // Grid koordinatını world konumuna çevir
+  // Grid koordinatını world konumuna çevir
     public Vector3 GetWorldPosition(int x, int y)
     {
         return new Vector3(x * cellSize, 0, y * cellSize);
     }
+
+    public void HighlightRange(int centerX, int centerY, int radius, Material material)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                float dist = Vector2Int.Distance(new Vector2Int(centerX, centerY), new Vector2Int(x, y));
+                if (dist <= radius && IsInsideGrid(x, y))
+                    gridVisuals[x, y].Highlight(material);
+                else
+                    gridVisuals[x, y].ResetHighlight();
+            }
+        }
+    }
+
+    public void ClearHighlights()
+    {
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+                gridVisuals[x, y].ResetHighlight();
+    }
+
 }
 

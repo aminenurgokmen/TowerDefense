@@ -4,6 +4,7 @@ using UnityEngine;
 public class TetrisObject : MonoBehaviour
 {
     public GridSystem gridSystem;
+    public int attackRange = 3;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     
     public bool CanPlaceHere(Vector3 testPosition)

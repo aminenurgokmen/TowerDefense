@@ -9,6 +9,7 @@ public class BlockDragHandler : MonoBehaviour
     private TetrisObject activeTetris;
     private Vector3 targetPosition;
     private Plane groundPlane;
+    public Material sMaterial;
 
     void Start()
     {
@@ -74,7 +75,7 @@ public class BlockDragHandler : MonoBehaviour
             if (groundPlane.Raycast(ray, out float enter))
             {
                 Vector3 hitPoint = ray.GetPoint(enter);
-                
+
                 // Hit noktasını grid koordinatına çevir
                 int x = Mathf.RoundToInt(hitPoint.x / gridSystem.cellSize);
                 int y = Mathf.RoundToInt(hitPoint.z / gridSystem.cellSize);
@@ -109,7 +110,13 @@ public class BlockDragHandler : MonoBehaviour
                     targetPosition,
                     Time.deltaTime * 25f
                 );
+                gridSystem.HighlightRange(x, y, activeTetris.attackRange, sMaterial);
             }
+        }
+        else
+        {
+            // Mouse bırakıldığında tüm highlight'ı temizle
+            gridSystem.ClearHighlights();
         }
     }
 }

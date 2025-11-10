@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TetrisObject
   gridSystem: {fileID: 0}
+  attackRange: 3
 --- !u!1001 &3201643708181236984
 PrefabInstance:
   m_ObjectHideFlags: 0

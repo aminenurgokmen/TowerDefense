@@ -541,6 +541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   gridSystem: {fileID: 1365981209}
   mainCamera: {fileID: 330585545}
+  sMaterial: {fileID: 2100000, guid: b2d8c5ea849101d48a407759fb836c0d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
