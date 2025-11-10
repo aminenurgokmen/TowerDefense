@@ -4,7 +4,8 @@ using UnityEngine;
 public class TetrisObject : MonoBehaviour
 {
     public GridSystem gridSystem;
-private List<Vector2Int> previousCells = new List<Vector2Int>();
+    private List<Vector2Int> previousCells = new List<Vector2Int>();
+    
     public bool CanPlaceHere(Vector3 testPosition)
     {
         if (gridSystem == null) return false;
@@ -17,12 +18,30 @@ private List<Vector2Int> previousCells = new List<Vector2Int>();
 
             int x = Mathf.RoundToInt(worldPos.x / gridSystem.cellSize);
             int y = Mathf.RoundToInt(worldPos.z / gridSystem.cellSize);
+            
             if (!gridSystem.IsInsideGrid(x, y))
                 return false;
             if (gridSystem.IsCellOccupied(x, y))
                 return false;
         }
 
+        return true;
+    }
+
+    // Tüm child küplerin grid içinde olup olmadığını kontrol et
+    public bool AreAllChildrenInsideGrid()
+    {
+        if (gridSystem == null) return false;
+
+        foreach (Transform cube in transform)
+        {
+            Vector3 pos = cube.position;
+            int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
+            int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
+
+            if (!gridSystem.IsInsideGrid(x, y))
+                return false;
+        }
         return true;
     }
 

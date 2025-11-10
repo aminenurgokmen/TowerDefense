@@ -4,64 +4,111 @@ public class BlockDragHandler : MonoBehaviour
 {
     public GridSystem gridSystem;
     public Camera mainCamera;
-    private bool isDragging = false;
 
+    private bool isDragging = false;
     private TetrisObject activeTetris;
+    private Vector3 targetPosition;
+    private Plane groundPlane;
 
     void Start()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
+        
+        // Y=0 seviyesinde bir zemin düzlemi oluştur
+        groundPlane = new Plane(Vector3.up, Vector3.zero);
     }
 
     void Update()
     {
         var activeObj = GameObject.Find("ActiveBlock");
-        if (activeObj == null) return;
+        if (activeObj == null)
+        {
+            isDragging = false;
+            return;
+        }
 
-        // Her frame’de referansı güncelle
         activeTetris = activeObj.GetComponent<TetrisObject>();
-        if (activeTetris == null) return;
+        if (activeTetris == null)
+        {
+            isDragging = false;
+            return;
+        }
 
-
-        HandleDragInput();
+        HandleDrag();
     }
 
-    void HandleDragInput()
+    void HandleDrag()
     {
-        Vector3 pointerPos = Input.mousePosition;
-        Ray ray = mainCamera.ScreenPointToRay(pointerPos);
+        Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
+        // Tıklama başladı
         if (Input.GetMouseButtonDown(0))
         {
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+            // Sadece ActiveBlock'a tıklandığında sürüklemeyi başlat
+            if (Physics.Raycast(ray, out RaycastHit hit, 200f))
             {
                 Transform root = hit.collider.transform.root;
                 if (root.name == "ActiveBlock")
                 {
                     isDragging = true;
-                     activeTetris.PlaceOnGrid(); // önceki occupied hücreleri resetleyecek
-            activeTetris.PlaceOnGrid(); // bir kez daha çağırarak temizliği garantile
+                    activeTetris.PlaceOnGrid();
                 }
             }
         }
 
+        // Mouse bırakıldı
         if (Input.GetMouseButtonUp(0))
         {
             if (isDragging && activeTetris != null)
+            {
                 activeTetris.PlaceOnGrid();
+            }
             isDragging = false;
         }
-        if (isDragging && Physics.Raycast(ray, out RaycastHit dragHit, 100f))
-        {
-            int x = Mathf.RoundToInt(dragHit.point.x / gridSystem.cellSize);
-            int y = Mathf.RoundToInt(dragHit.point.z / gridSystem.cellSize);
 
-            if (gridSystem.IsInsideGrid(x, y))
+        // Sürükleme aktif
+        if (isDragging && activeTetris != null)
+        {
+            // Plane intersection kullanarak mouse pozisyonunu al
+            if (groundPlane.Raycast(ray, out float enter))
             {
-                Vector3 snappedPos = gridSystem.GetWorldPosition(x, y);
-                snappedPos.y = 0.5f;
-                activeTetris.OnMove(snappedPos);
+                Vector3 hitPoint = ray.GetPoint(enter);
+                
+                // Hit noktasını grid koordinatına çevir
+                int x = Mathf.RoundToInt(hitPoint.x / gridSystem.cellSize);
+                int y = Mathf.RoundToInt(hitPoint.z / gridSystem.cellSize);
+
+                // Tüm child küplerin sınırlarını hesapla
+                int minX = int.MaxValue, maxX = int.MinValue;
+                int minY = int.MaxValue, maxY = int.MinValue;
+
+                foreach (Transform cube in activeTetris.transform)
+                {
+                    Vector3 cubeLocalPos = cube.localPosition;
+                    int cubeOffsetX = Mathf.RoundToInt(cubeLocalPos.x / gridSystem.cellSize);
+                    int cubeOffsetY = Mathf.RoundToInt(cubeLocalPos.z / gridSystem.cellSize);
+
+                    minX = Mathf.Min(minX, cubeOffsetX);
+                    maxX = Mathf.Max(maxX, cubeOffsetX);
+                    minY = Mathf.Min(minY, cubeOffsetY);
+                    maxY = Mathf.Max(maxY, cubeOffsetY);
+                }
+
+                // Parent pozisyonunu clamp et (tüm child'lar içerde kalsın)
+                x = Mathf.Clamp(x, -minX, gridSystem.width - 1 - maxX);
+                y = Mathf.Clamp(y, -minY, gridSystem.height - 1 - maxY);
+
+                // Target pozisyonu hesapla
+                targetPosition = gridSystem.GetWorldPosition(x, y);
+                targetPosition.y = 0.5f;
+
+                // Smooth hareket
+                activeTetris.transform.position = Vector3.Lerp(
+                    activeTetris.transform.position,
+                    targetPosition,
+                    Time.deltaTime * 25f
+                );
             }
         }
     }
