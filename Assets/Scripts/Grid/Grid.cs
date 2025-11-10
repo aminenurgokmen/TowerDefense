@@ -10,10 +10,5 @@ public class Grid : MonoBehaviour
     {
         occupied = state;
     }
-
-    private void Update()
-    {
-        if (gridSystem != null)
-            occupied = gridSystem.IsCellOccupied(x, y);
-    }
+  
 }

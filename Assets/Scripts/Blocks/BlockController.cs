@@ -32,5 +32,8 @@ public class BlockController : MonoBehaviour
 
         currentBlock = Instantiate(tetrisObjectPrefab , spawnPos, Quaternion.identity);
         currentBlock.name = "ActiveBlock";
+        var tetris = currentBlock.GetComponent<TetrisObject>();
+        if (tetris != null)
+            tetris.gridSystem = gridSystem;
     }
 }
