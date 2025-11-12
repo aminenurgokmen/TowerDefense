@@ -29,7 +29,7 @@ public class BlockController : MonoBehaviour
         //  if (currentBlock != null) Destroy(currentBlock);
 
         currentBlock = Instantiate(prefab, spawnPos, Quaternion.identity);
-        currentBlock.name = "ActiveBlock";
+
 
         var tetris = currentBlock.GetComponent<TetrisObject>();
         if (tetris != null)

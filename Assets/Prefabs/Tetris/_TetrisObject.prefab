@@ -45,7 +45,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8239554398969654172}
   - component: {fileID: 2645050459372175657}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _TetrisObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,12 +81,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73eba3962c1f3e74c996f67e55f24a2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TetrisObject
+  tetrisID: 0
   gridSystem: {fileID: 0}
   attackRange: 3
   visualMaterial: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
   ghostMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
   locked: 0
-  tetrisID: 0
 --- !u!1 &1430958932529170732
 GameObject:
   m_ObjectHideFlags: 0
