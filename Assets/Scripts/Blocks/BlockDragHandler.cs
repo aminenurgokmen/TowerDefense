@@ -67,10 +67,24 @@ public class BlockDragHandler : MonoBehaviour
         {
             if (isDragging && activeTetris != null)
             {
-                activeTetris.PlaceOnGrid();
+                bool placed = activeTetris.PlaceOnGrid();
+
+                if (!placed)
+                {
+                    Debug.Log("Geçersiz alan");
+                    UIManager.instance.SetPlaceButtonInteractable(false);
+
+                    // activeTetris.transform.position = lastValidPosition;
+                }
+                else
+                {
+                    Debug.Log("Geçerli alan");
+                    UIManager.instance.SetPlaceButtonInteractable(true);
+                }
             }
             isDragging = false;
         }
+
 
         // Sürükleme aktif
         if (isDragging && activeTetris != null)
@@ -114,7 +128,18 @@ public class BlockDragHandler : MonoBehaviour
                     targetPosition,
                     Time.deltaTime * 25f
                 );
-                gridSystem.HighlightRange(x, y, activeTetris.attackRange, sMaterial);
+                bool canPlace = activeTetris.CanPlaceHere();
+
+                // Uygun highlight materyalini seç
+                Material matToUse = canPlace 
+                    ? gridSystem.validHighlightMaterial 
+                    : gridSystem.invalidHighlightMaterial;
+
+                // Highlight’ı bu materyalle boya
+                gridSystem.HighlightRange(x, y, activeTetris.attackRange, matToUse);
+
+                if (UIManager.instance != null)
+                UIManager.instance.SetPlaceButtonInteractable(canPlace);
             }
         }
         else

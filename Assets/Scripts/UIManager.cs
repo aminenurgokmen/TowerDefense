@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     public static UIManager instance;
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
+    private Button placeButton;
 
     void Awake()
     {
@@ -81,5 +82,15 @@ public class UIManager : MonoBehaviour
         public int tetrisID;
         public Button button;
         public Image icon;
+    }
+    public void RegisterPlaceButton(Button button)
+    {
+        placeButton = button;
+    }
+
+    public void SetPlaceButtonInteractable(bool state)
+    {
+        if (placeButton != null)
+            placeButton.interactable = state;
     }
 }

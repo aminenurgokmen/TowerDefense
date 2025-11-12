@@ -12,6 +12,10 @@ public class GridSystem : MonoBehaviour
 
     [HideInInspector] public Grid[,] gridVisuals;
 
+    [Header("Highlight Materials")]
+    public Material validHighlightMaterial;
+    public Material invalidHighlightMaterial;
+
     void Awake()
     {
         // 🔹 Oyun başlarken eğer grid sahnede varsa diziyi yeniden doldur
@@ -65,6 +69,15 @@ public class GridSystem : MonoBehaviour
         transform.position = new Vector3(-gridOffsetX, 0, -gridOffsetZ);
 
         Debug.Log($"✅ Grid oluşturuldu: {width}x{height}");
+
+        for (int x = 4; x < 6; x++)
+        {
+            for (int y = 4; y < 6; y++)
+            {
+                if (gridVisuals[x, y] != null)
+                    gridVisuals[x, y].SetAsObstacle();
+            }
+        }
     }
 
     public void ClearGrid()
@@ -136,6 +149,36 @@ public class GridSystem : MonoBehaviour
             for (int y = 0; y < height; y++)
                 gridVisuals[x, y].ResetHighlight();
     }
+
+    public bool IsObstacle(int x, int y)
+    {
+        if (!IsInsideGrid(x, y)) return false;
+        return gridVisuals[x, y] != null && gridVisuals[x, y].isObstacle;
+    }
+
+    public Grid GetGridFromWorldPosition(Vector3 worldPos)
+    {
+        // Grid’in pozisyonunu değil, child grid’lerin world pozisyonlarını baz al
+        float minDist = float.MaxValue;
+        Grid nearest = null;
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                var cell = gridVisuals[x, y];
+                if (cell == null) continue;
+
+                float dist = Vector3.Distance(worldPos, cell.transform.position);
+                if (dist < minDist)
+                {
+                    minDist = dist;
+                    nearest = cell;
+                }
+            }
+        }
+        return nearest;
+    }
 }
 
 #if UNITY_EDITOR
@@ -149,7 +192,7 @@ public class GridSystemEditor : Editor
 GridSystem gridSystem = (GridSystem)target;
 
 //  GUILayout.Space(10);
-GUILayout.Label("Kodu bozuk, butona iki defa bas", EditorStyles.boldLabel);
+GUILayout.Label("\nKodu bozuk, butona iki defa bas", EditorStyles.boldLabel);
 GUILayout.BeginHorizontal();
 if (GUILayout.Button("Create Grid"))
     gridSystem.CreateGrid();

@@ -87,6 +87,7 @@ MonoBehaviour:
   visualMaterial: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
   ghostMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
   locked: 0
+  invalidPlacementMaterial: {fileID: 2100000, guid: bfa832d2eea3805438cf4a64f880a385, type: 2}
 --- !u!1 &1430958932529170732
 GameObject:
   m_ObjectHideFlags: 0
@@ -609,6 +610,7 @@ GameObject:
   - component: {fileID: 3978373010917714951}
   - component: {fileID: 7935613539470815795}
   - component: {fileID: 3019748921109429450}
+  - component: {fileID: 444488534354163419}
   m_Layer: 5
   m_Name: Button (Legacy)
   m_TagString: Untagged
@@ -730,6 +732,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &444488534354163419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4951859607656721696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 976e47dc7b512ad4e925bd5551cf7a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRegisterPlaceButton
 --- !u!1 &7182453721319385260
 GameObject:
   m_ObjectHideFlags: 0

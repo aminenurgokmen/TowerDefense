@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cube
       objectReference: {fileID: 0}
+    - target: {fileID: 617397982401502757, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 2645050459372175657, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
       propertyPath: tetrisIcon
       value: 
@@ -76,7 +80,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7900712609441682435, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+    - {fileID: 541133416638136695, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -10,6 +10,7 @@ public class TetrisObject : MonoBehaviour
     public Material visualMaterial;
     public Material ghostMaterial;
     public bool locked = false;
+    public Material invalidPlacementMaterial;
 
     void Start()
     {
@@ -26,11 +27,11 @@ public class TetrisObject : MonoBehaviour
             }
         }
     }
-    public void PlaceOnGrid()
+    public bool PlaceOnGrid()
     {
-        if (gridSystem == null) return;
+        if (gridSystem == null) return false;
 
-        // 1️⃣ önce önceki hücreleri boşalt
+        // Önce önceki hücreleri boşalt
         foreach (var cell in previousCells)
         {
             if (gridSystem.IsInsideGrid(cell.x, cell.y))
@@ -38,22 +39,68 @@ public class TetrisObject : MonoBehaviour
         }
         previousCells.Clear();
 
-        // 2️⃣ sonra yeni hücreleri doldur
+        bool canPlace = true;
+
+        // Her cube’un altındaki grid hücresini bul
         foreach (Transform cube in transform.GetChild(0))
         {
-            Vector3 pos = cube.position;
-            int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
-            int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
-
-            if (gridSystem.IsInsideGrid(x, y))
+            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
+            if (cell != null)
             {
-                gridSystem.SetCellOccupied(x, y, true);
-                previousCells.Add(new Vector2Int(x, y));
+                if (cell.isObstacle)
+                {
+                    canPlace = false;
+                    Debug.Log($"🚫 {cell.name} obstacle, yerleştirme iptal!");
+                    break;
+                }
             }
         }
 
+        if (!canPlace)
+        {
+            // ❌ Obstacle üstünde: highlight kırmızı yap
+            if (gridSystem != null)
+            {
+                // Aktif bloğun merkez hücresini bulalım
+                Vector3 center = transform.position;
+                Grid centerCell = gridSystem.GetGridFromWorldPosition(center);
+                if (centerCell != null)
+                {
+                    gridSystem.HighlightRange(centerCell.x, centerCell.y, attackRange, gridSystem.invalidHighlightMaterial);
+                }
+            }
 
+            return false;
+        }
+
+        // Yerleştirme serbest
+        foreach (Transform cube in transform.GetChild(0))
+        {
+            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
+            if (cell != null)
+            {
+                gridSystem.SetCellOccupied(cell.x, cell.y, true);
+                previousCells.Add(new Vector2Int(cell.x, cell.y));
+            }
+        }
+
+        SetColor(ghostMaterial);
+        return true;
     }
+    public bool CanPlaceHere()
+    {
+        if (gridSystem == null) return false;
+
+        foreach (Transform cube in transform.GetChild(0))
+        {
+            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
+            if (cell == null || cell.isObstacle)
+                return false;
+        }
+
+        return true;
+    }
+
     public void LockOnGrid()
     {
         SetColor(visualMaterial);
