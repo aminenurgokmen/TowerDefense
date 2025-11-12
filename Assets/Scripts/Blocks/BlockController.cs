@@ -4,7 +4,6 @@ public class BlockController : MonoBehaviour
 {
     public static BlockController instance;
     public GridSystem gridSystem;
-    public GameObject tetrisObjectPrefab;
 
     private GameObject currentBlock;
 
@@ -13,23 +12,25 @@ public class BlockController : MonoBehaviour
         instance = this;
     }
 
-    public void SpawnBlockAtCenter()
+    public void SpawnSpecificBlock(GameObject prefab)
     {
-        if (gridSystem == null || tetrisObjectPrefab == null)
+        if (gridSystem == null || prefab == null)
         {
+            Debug.LogWarning("Grid veya Prefab eksik!");
             return;
         }
+
         int centerX = gridSystem.width / 2;
         int centerY = gridSystem.height / 2;
 
         Vector3 spawnPos = gridSystem.GetWorldPosition(centerX, centerY);
-        spawnPos.y = 1f;
+        spawnPos.y = 0.5f;
 
-        // Eğer daha önce bir blok varsa önce onu sil
         if (currentBlock != null) Destroy(currentBlock);
 
-        currentBlock = Instantiate(tetrisObjectPrefab, spawnPos, Quaternion.identity);
+        currentBlock = Instantiate(prefab, spawnPos, Quaternion.identity);
         currentBlock.name = "ActiveBlock";
+
         var tetris = currentBlock.GetComponent<TetrisObject>();
         if (tetris != null)
             tetris.gridSystem = gridSystem;

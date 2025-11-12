@@ -1,13 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameManager instance;
+    public List<GameObject> tetrisPrefabs;
+
+    private void Awake()
     {
-        
+        instance = this;
     }
 
+    public GameObject GetTetrisPrefabByID(int id)
+    {
+        if (id < 0 || id >= tetrisPrefabs.Count)
+        {
+            Debug.LogWarning($"Geçersiz Tetris ID: {id}");
+            return null;
+        }
+
+        return tetrisPrefabs[id];
+    }
     // Update is called once per frame
     void Update()
     {
@@ -19,6 +32,6 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-        
+
     }
 }

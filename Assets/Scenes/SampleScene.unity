@@ -7031,76 +7031,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 247085567}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &247475321
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 617397982401502757, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_Name
-      value: TetrisObject
-      objectReference: {fileID: 0}
-    - target: {fileID: 2680501436254448086, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 2680501436254448086, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 2680501436254448086, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 11.27627
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 7.71154
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1180513436441567010, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
 --- !u!1 &252014143
 GameObject:
   m_ObjectHideFlags: 0
@@ -44902,7 +44832,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockController
   gridSystem: {fileID: 1365981209}
-  tetrisObjectPrefab: {fileID: 7592353313371211842, guid: 72693af2e3673144d81fdacb372db9b6, type: 3}
 --- !u!4 &1657504436
 Transform:
   m_ObjectHideFlags: 0
@@ -47394,6 +47323,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1504be0cdec2734ebdaeb2f8efbdb16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  tetrisPrefabs:
+  - {fileID: 796100917787482143, guid: 2ef52bb0b6b26374ebd699da667cfbe5, type: 3}
+  - {fileID: 7592353313371211842, guid: 72693af2e3673144d81fdacb372db9b6, type: 3}
+  - {fileID: 7335508669142730654, guid: a49aa13db83a0554797d0f3fabedf9ec, type: 3}
+  - {fileID: 5119611941069666154, guid: e81c4d1a879f7694f8409b808dfb177b, type: 3}
+  - {fileID: 802518356473166468, guid: d2d01bd11d0ad90448f10a1ac9528dc0, type: 3}
+  - {fileID: 1605668976326200005, guid: 80ea537b47d5edf42b90a66a83ce1b27, type: 3}
+  - {fileID: 4456907894932532606, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
 --- !u!4 &1723646978
 Transform:
   m_ObjectHideFlags: 0
@@ -59309,6 +59246,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139423921}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1696137282639439235
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1296602715024994930, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_Name
+      value: _TetrisObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7725857468644673483, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
 --- !u!1001 &5060548169401918844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59317,6 +59311,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 599193869501805930, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 599193869501805930, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 599193869501805930, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 599193869501805930, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: tetrisDatas.Array.data[1].tetrisID
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: tetrisDatas.Array.data[2].tetrisID
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3528564386888479222, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3528564386888479222, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3528564386888479222, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3528564386888479222, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388340501972809065, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388340501972809065, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388340501972809065, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4388340501972809065, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5852035501906531575, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -59434,4 +59484,4 @@ SceneRoots:
   - {fileID: 1723646978}
   - {fileID: 615136608}
   - {fileID: 2105518065}
-  - {fileID: 247475321}
+  - {fileID: 1696137282639439235}

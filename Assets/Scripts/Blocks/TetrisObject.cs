@@ -9,7 +9,7 @@ public class TetrisObject : MonoBehaviour
     public Material visualMaterial;
     public Material ghostMaterial;
     public bool locked = false;
-
+    
     void Start()
     {
         SetColor(ghostMaterial);
