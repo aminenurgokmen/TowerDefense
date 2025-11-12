@@ -22,12 +22,13 @@ public class BlockDragHandler : MonoBehaviour
 
     void Update()
     {
-        var activeObj = GameObject.Find("ActiveBlock");
+        var activeObj = BlockController.instance != null ? BlockController.instance.CurrentBlock : null;
         if (activeObj == null)
         {
             isDragging = false;
             return;
         }
+
 
         activeTetris = activeObj.GetComponent<TetrisObject>();
         if (activeTetris == null)
@@ -43,7 +44,7 @@ public class BlockDragHandler : MonoBehaviour
     {
         if (activeTetris == null)
             return;
-            
+
         var tetrisScript = activeTetris.GetComponent<TetrisObject>();
         if (tetrisScript != null && tetrisScript.locked)
             return;

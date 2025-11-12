@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class TetrisObject : MonoBehaviour
 {
+    public int tetrisID;
     public GridSystem gridSystem;
     public int attackRange = 3;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Material visualMaterial;
     public Material ghostMaterial;
     public bool locked = false;
-    
+
     void Start()
     {
         SetColor(ghostMaterial);
@@ -59,6 +60,10 @@ public class TetrisObject : MonoBehaviour
         locked = true;
         transform.GetChild(1).gameObject.SetActive(false);
         // PlaceOnGrid();
+        if (UIManager.instance != null)
+        {
+            UIManager.instance.RemoveCardByID(tetrisID);
+        }
     }
 
 }

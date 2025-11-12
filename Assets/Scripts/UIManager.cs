@@ -6,6 +6,13 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private List<TetrisData> tetrisDatas = new List<TetrisData>();
+    public static UIManager instance;
+    private int currentSelectedID = -1;
+
+    void Awake()
+    {
+        instance = this;
+    }
 
     public void Start()
     {
@@ -21,12 +28,26 @@ public class UIManager : MonoBehaviour
 
     private void OnCardClicked(int tetrisID)
     {
+        currentSelectedID = tetrisID;
         var prefab = GameManager.instance.GetTetrisPrefabByID(tetrisID);
 
         if (prefab != null)
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
         }
+    }
+    public void RemoveCardByID(int tetrisID)
+    {
+        var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
+        if (card != null && card.button != null)
+        {
+            card.button.gameObject.SetActive(false);
+        }
+    }
+
+    public int GetCurrentSelectedID()
+    {
+        return currentSelectedID;
     }
 
     [Serializable]
