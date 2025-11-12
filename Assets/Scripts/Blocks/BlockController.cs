@@ -2,22 +2,20 @@ using UnityEngine;
 
 public class BlockController : MonoBehaviour
 {
+    public static BlockController instance;
     public GridSystem gridSystem;
-   public GameObject tetrisObjectPrefab; 
+    public GameObject tetrisObjectPrefab;
 
     private GameObject currentBlock;
 
-    void Update()
+    void Awake()
     {
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            SpawnBlockAtCenter();
-        }
+        instance = this;
     }
 
-    void SpawnBlockAtCenter()
+    public void SpawnBlockAtCenter()
     {
-        if (gridSystem == null || tetrisObjectPrefab  == null)
+        if (gridSystem == null || tetrisObjectPrefab == null)
         {
             return;
         }
@@ -25,12 +23,12 @@ public class BlockController : MonoBehaviour
         int centerY = gridSystem.height / 2;
 
         Vector3 spawnPos = gridSystem.GetWorldPosition(centerX, centerY);
-        spawnPos.y = 0.5f;
+        spawnPos.y = 1f;
 
         // Eğer daha önce bir blok varsa önce onu sil
         if (currentBlock != null) Destroy(currentBlock);
 
-        currentBlock = Instantiate(tetrisObjectPrefab , spawnPos, Quaternion.identity);
+        currentBlock = Instantiate(tetrisObjectPrefab, spawnPos, Quaternion.identity);
         currentBlock.name = "ActiveBlock";
         var tetris = currentBlock.GetComponent<TetrisObject>();
         if (tetris != null)

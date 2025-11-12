@@ -6,54 +6,25 @@ public class TetrisObject : MonoBehaviour
     public GridSystem gridSystem;
     public int attackRange = 3;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
-    
-    public bool CanPlaceHere(Vector3 testPosition)
+    public Material visualMaterial;
+    public Material ghostMaterial;
+    public bool locked = false;
+
+    void Start()
     {
-        if (gridSystem == null) return false;
-
-        foreach (Transform cube in transform)
-        {
-            // Child küpün world pozisyonunu test pozisyonuna göre hesapla
-            Vector3 localOffset = cube.localPosition;
-            Vector3 worldPos = testPosition + localOffset;
-
-            int x = Mathf.RoundToInt(worldPos.x / gridSystem.cellSize);
-            int y = Mathf.RoundToInt(worldPos.z / gridSystem.cellSize);
-            
-            if (!gridSystem.IsInsideGrid(x, y))
-                return false;
-            if (gridSystem.IsCellOccupied(x, y))
-                return false;
-        }
-
-        return true;
+        SetColor(ghostMaterial);
     }
-
-    // Tüm child küplerin grid içinde olup olmadığını kontrol et
-    public bool AreAllChildrenInsideGrid()
+    void SetColor(Material mat)
     {
-        if (gridSystem == null) return false;
-
-        foreach (Transform cube in transform)
+        foreach (Transform cube in transform.GetChild(0))
         {
-            Vector3 pos = cube.position;
-            int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
-            int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
-
-            if (!gridSystem.IsInsideGrid(x, y))
-                return false;
-        }
-        return true;
-    }
-
-    public void OnMove(Vector3 newPos)
-    {
-        if (CanPlaceHere(newPos))
-        {
-            transform.position = newPos;
+            var renderer = cube.GetComponent<Renderer>();
+            if (renderer != null)
+            {
+                renderer.material = mat;
+            }
         }
     }
-    
     public void PlaceOnGrid()
     {
         if (gridSystem == null) return;
@@ -67,7 +38,7 @@ public class TetrisObject : MonoBehaviour
         previousCells.Clear();
 
         // 2️⃣ sonra yeni hücreleri doldur
-        foreach (Transform cube in transform)
+        foreach (Transform cube in transform.GetChild(0))
         {
             Vector3 pos = cube.position;
             int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
@@ -79,5 +50,15 @@ public class TetrisObject : MonoBehaviour
                 previousCells.Add(new Vector2Int(x, y));
             }
         }
+
+
     }
+    public void LockOnGrid()
+    {
+        SetColor(visualMaterial);
+        locked = true;
+        transform.GetChild(1).gameObject.SetActive(false);
+        // PlaceOnGrid();
+    }
+
 }

@@ -15,7 +15,7 @@ public class BlockDragHandler : MonoBehaviour
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
-        
+
         // Y=0 seviyesinde bir zemin düzlemi oluştur
         groundPlane = new Plane(Vector3.up, Vector3.zero);
     }
@@ -41,6 +41,12 @@ public class BlockDragHandler : MonoBehaviour
 
     void HandleDrag()
     {
+        if (activeTetris == null)
+            return;
+            
+        var tetrisScript = activeTetris.GetComponent<TetrisObject>();
+        if (tetrisScript != null && tetrisScript.locked)
+            return;
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
         // Tıklama başladı

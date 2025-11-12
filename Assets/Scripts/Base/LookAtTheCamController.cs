@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BaseHealthBar : MonoBehaviour
+public class LookAtTheCamController : MonoBehaviour
 {
     private Camera mainCam;
 
