@@ -68,7 +68,7 @@ public class GridSystem : MonoBehaviour
         float gridOffsetZ = (height * cellSize) / 2 - cellSize / 2;
         transform.position = new Vector3(-gridOffsetX, 0, -gridOffsetZ);
 
-        Debug.Log($"✅ Grid oluşturuldu: {width}x{height}");
+        Debug.Log($"Grid oluşturuldu: {width}x{height}");
 
         for (int x = 4; x < 6; x++)
         {
@@ -114,11 +114,12 @@ public class GridSystem : MonoBehaviour
         }
     }
 
+    //Grid dışına cell çıkmasın diye
     public bool IsInsideGrid(int x, int y)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
     }
-
+    
     public Vector3 GetWorldPosition(int x, int y)
     {
         return new Vector3(x * cellSize, 0, y * cellSize);
@@ -141,6 +142,7 @@ public class GridSystem : MonoBehaviour
         }
     }
 
+    //Drag bittikten sonra highlightları siler(BlockDragHandler buradan referans alıyor)
     public void ClearHighlights()
     {
         if (gridVisuals == null) return;
@@ -150,12 +152,7 @@ public class GridSystem : MonoBehaviour
                 gridVisuals[x, y].ResetHighlight();
     }
 
-    public bool IsObstacle(int x, int y)
-    {
-        if (!IsInsideGrid(x, y)) return false;
-        return gridVisuals[x, y] != null && gridVisuals[x, y].isObstacle;
-    }
-
+    //Tetris objelerin ve highlightların mouse poziyonuna göre doğru pozisyonda bulunması için
     public Grid GetGridFromWorldPosition(Vector3 worldPos)
     {
         // Grid’in pozisyonunu değil, child grid’lerin world pozisyonlarını baz al

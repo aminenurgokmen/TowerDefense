@@ -83,6 +83,8 @@ public class UIManager : MonoBehaviour
         public Button button;
         public Image icon;
     }
+
+    //Inspectorde buton ile işlem yapabilmek için sahneden veya prefablerden butonu inspector penceresine ekleriz.
     public void RegisterPlaceButton(Button button)
     {
         placeButton = button;

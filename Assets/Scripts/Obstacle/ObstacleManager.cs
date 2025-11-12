@@ -65,7 +65,42 @@ public class ObstacleManager : MonoBehaviour
                 }
             }
         }
+    }
 
-        Debug.Log($"✅ {obstacles.Count} obstacle işlendi ve grid güncellendi.");
+    public void RegisterObstacle(GameObject obs)
+    {
+        if (obs == null || gridSystem == null) return;
+
+        if (!obstacles.Contains(obs))
+            obstacles.Add(obs);
+
+        // Bounds hesapla
+        Bounds bounds;
+        if (obs.TryGetComponent<Renderer>(out var rend))
+            bounds = rend.bounds;
+        else if (obs.TryGetComponent<Collider>(out var col))
+            bounds = col.bounds;
+        else
+            return;
+
+        // Grid hücrelerini işaretle
+        for (int x = 0; x < gridSystem.width; x++)
+        {
+            for (int y = 0; y < gridSystem.height; y++)
+            {
+                var cell = gridSystem.gridVisuals[x, y];
+                if (cell == null) continue;
+
+                Vector3 cellPos = cell.transform.position;
+                Vector3 flatCell = new Vector3(cellPos.x, bounds.center.y, cellPos.z);
+
+                if (bounds.Contains(flatCell))
+                {
+                    cell.SetAsObstacle();
+                }
+            }
+        }
+
+        Debug.Log($"🟫 Yeni obstacle eklendi: {obs.name}");
     }
 }
