@@ -1,5 +1,7 @@
 using UnityEngine;
-
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class GridSystem : MonoBehaviour
 {
@@ -8,15 +10,35 @@ public class GridSystem : MonoBehaviour
     public float cellSize = 1f;
     public GameObject cellPrefab;
 
-    private Grid[,] gridVisuals;
-    void Start()
-    {
-        CreateGrid();
-    }
-    void CreateGrid()
-    {
+    [HideInInspector] public Grid[,] gridVisuals;
 
+    void Awake()
+    {
+        // 🔹 Oyun başlarken eğer grid sahnede varsa diziyi yeniden doldur
+        RebuildGridReferences();
+    }
+
+    // 🔹 Sahnedeki mevcut hücreleri bulup diziye doldur
+    public void RebuildGridReferences()
+    {
         gridVisuals = new Grid[width, height];
+        foreach (Transform child in transform)
+        {
+            Grid g = child.GetComponent<Grid>();
+            if (g != null && g.x < width && g.y < height)
+            {
+                gridVisuals[g.x, g.y] = g;
+                g.gridSystem = this;
+            }
+        }
+    }
+
+    public void CreateGrid()
+    {
+        RebuildGridReferences();
+        ClearGrid();
+        gridVisuals = new Grid[width, height];
+
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
@@ -24,6 +46,7 @@ public class GridSystem : MonoBehaviour
                 Vector3 pos = new Vector3(x * cellSize, 0, y * cellSize);
                 GameObject cellObj = Instantiate(cellPrefab, pos, Quaternion.identity, transform);
                 cellObj.name = $"Cell ({x},{y})";
+
                 Grid grid = cellObj.GetComponent<Grid>();
                 if (grid != null)
                 {
@@ -36,19 +59,39 @@ public class GridSystem : MonoBehaviour
                 gridVisuals[x, y] = grid;
             }
         }
+
         float gridOffsetX = (width * cellSize) / 2 - cellSize / 2;
         float gridOffsetZ = (height * cellSize) / 2 - cellSize / 2;
         transform.position = new Vector3(-gridOffsetX, 0, -gridOffsetZ);
+
+        Debug.Log($"✅ Grid oluşturuldu: {width}x{height}");
     }
 
-    // Hücre doluluğunu kontrol et
+    public void ClearGrid()
+    {
+        //  transform.position = Vector3.zero;  
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+                DestroyImmediate(transform.GetChild(i).gameObject);
+            else
+                Destroy(transform.GetChild(i).gameObject);
+#else
+            Destroy(transform.GetChild(i).gameObject);
+#endif
+        }
+
+        gridVisuals = null;
+        Debug.Log("🧹 Grid temizlendi.");
+    }
+
     public bool IsCellOccupied(int x, int y)
     {
         if (!IsInsideGrid(x, y)) return false;
         return gridVisuals[x, y] != null && gridVisuals[x, y].occupied;
     }
 
-    // Hücre doluluk durumunu değiştir
     public void SetCellOccupied(int x, int y, bool occupied)
     {
         if (IsInsideGrid(x, y) && gridVisuals[x, y] != null)
@@ -58,13 +101,11 @@ public class GridSystem : MonoBehaviour
         }
     }
 
-    // Grid sınır kontrolü
     public bool IsInsideGrid(int x, int y)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
     }
 
-  // Grid koordinatını world konumuna çevir
     public Vector3 GetWorldPosition(int x, int y)
     {
         return new Vector3(x * cellSize, 0, y * cellSize);
@@ -72,6 +113,8 @@ public class GridSystem : MonoBehaviour
 
     public void HighlightRange(int centerX, int centerY, int radius, Material material)
     {
+        if (gridVisuals == null) return;
+
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
@@ -87,10 +130,37 @@ public class GridSystem : MonoBehaviour
 
     public void ClearHighlights()
     {
+        if (gridVisuals == null) return;
+
         for (int x = 0; x < width; x++)
             for (int y = 0; y < height; y++)
                 gridVisuals[x, y].ResetHighlight();
     }
-
 }
 
+#if UNITY_EDITOR
+[CustomEditor(typeof(GridSystem))]
+public class GridSystemEditor : Editor
+{
+    public override void OnInspectorGUI()
+    {
+        DrawDefaultInspector();
+
+GridSystem gridSystem = (GridSystem)target;
+
+//  GUILayout.Space(10);
+GUILayout.Label("Kodu bozuk, butona iki defa bas", EditorStyles.boldLabel);
+GUILayout.BeginHorizontal();
+if (GUILayout.Button("Create Grid"))
+    gridSystem.CreateGrid();
+
+        //  if (GUILayout.Button("🧹 Clear Grid"))
+        //      gridSystem.ClearGrid();
+
+        GUILayout.EndHorizontal();
+
+        // if (GUILayout.Button("♻️ Rebuild Grid References"))
+
+    }
+}
+#endif
