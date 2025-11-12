@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private List<TetrisData> tetrisDatas = new List<TetrisData>();
     public static UIManager instance;
     private int currentSelectedID = -1;
+    private Button lastSelectedButton = null;
 
     void Awake()
     {
@@ -28,12 +29,36 @@ public class UIManager : MonoBehaviour
 
     private void OnCardClicked(int tetrisID)
     {
+        // 🔒 Eğer bu karta daha önce basıldıysa tekrar çalışmasın
+        var data = tetrisDatas.Find(d => d.tetrisID == tetrisID);
+        if (data == null || !data.button.interactable)
+            return;
+
+        // 🔄 Eğer zaten sahnede bir block varsa, sil
+        if (BlockController.instance.CurrentBlock != null && !BlockController.instance.CurrentBlock.GetComponent<TetrisObject>().locked)
+        {
+            Destroy(BlockController.instance.CurrentBlock);
+        }
+
+        // ♻️ Eğer daha önce bir karta basılmışsa, onu tekrar aktif et
+        if (lastSelectedButton != null)
+        {
+            lastSelectedButton.interactable = true;
+        }
+
+        // ✅ Yeni block oluştur
         currentSelectedID = tetrisID;
         var prefab = GameManager.instance.GetTetrisPrefabByID(tetrisID);
 
         if (prefab != null)
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
+
+            // 🔒 Bu karta tekrar basılamasın
+            data.button.interactable = false;
+
+            // 🔄 Bu kartı "son seçilen" olarak kaydet
+            lastSelectedButton = data.button;
         }
     }
     public void RemoveCardByID(int tetrisID)

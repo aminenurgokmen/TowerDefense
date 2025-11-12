@@ -53,13 +53,12 @@ public class BlockDragHandler : MonoBehaviour
         // Tıklama başladı
         if (Input.GetMouseButtonDown(0))
         {
-            // Sadece ActiveBlock'a tıklandığında sürüklemeyi başlat
-            if (Physics.Raycast(ray, out RaycastHit hit, 200f,1<<6))
+            if (Physics.Raycast(ray, out RaycastHit hit, 200f, 1 << 6))
             {
-                
-                    isDragging = true;
-                    activeTetris.PlaceOnGrid();
-                
+
+                isDragging = true;
+                activeTetris.PlaceOnGrid();
+
             }
         }
 
