@@ -21,19 +21,5 @@ public class Grid : MonoBehaviour
     {
         occupied = state;
     }
-
-    // 🔹 Hücreyi parlat
-    public void Highlight(Material material)
-    {
-        if (rend != null)
-            rend.material = material;
-    }
-
-    // 🔹 Normal hale getir
-    public void ResetHighlight()
-    {
-        if (rend != null)
-            rend.material.color = baseColor;
-    }
 }
 

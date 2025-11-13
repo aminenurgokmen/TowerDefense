@@ -5,11 +5,11 @@ public class TetrisObject : MonoBehaviour
 {
     public int tetrisID;
     public GridSystem gridSystem;
-    public int attackRange = 3;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Material visualMaterial;
     public Material ghostMaterial;
     public bool locked = false;
+    public GameObject selectEffect;
 
     void Start()
     {
@@ -54,44 +54,53 @@ public class TetrisObject : MonoBehaviour
 
 
     }
-  public void LockOnGrid()
-{
-    // 🔹 İlk olarak CURRENT POZİSYONA göre hücreleri hesapla (ama occupied TRUE yapma!)
-    previousCells.Clear();
-
-    foreach (Transform cube in transform.GetChild(0))
+    public void LockOnGrid()
     {
-        Vector3 pos = cube.position;
-        int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
-        int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
+        // 🔥 Önce parent pozisyonunu tam sayıya yuvarla
+        Vector3 p = transform.position;
 
-        if (gridSystem.IsInsideGrid(x, y))
-            previousCells.Add(new Vector2Int(x, y));
-    }
+        int px = Mathf.RoundToInt(p.x / gridSystem.cellSize);
+        int py = Mathf.RoundToInt(p.z / gridSystem.cellSize);
 
-    // 🔹 Şimdi doğru hücrelerle occupied check yapıyoruz
-    foreach (var cell in previousCells)
-    {
-        if (gridSystem.IsCellOccupied(cell.x, cell.y))
+        Vector3 snapped = gridSystem.GetWorldPosition(px, py);
+        snapped.y = p.y;
+        transform.position = snapped;
+
+        // 🔹 Child cube'lara göre hücre hesapla
+        previousCells.Clear();
+
+        foreach (Transform cube in transform.GetChild(0))
         {
-            Debug.Log("❌ Bu hücreler dolu, lock yapılamaz!");
-            return;
+            Vector3 pos = cube.position; // artık tam world pozisyonu
+            int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
+            int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
+
+            if (gridSystem.IsInsideGrid(x, y))
+                previousCells.Add(new Vector2Int(x, y));
         }
+
+        // 🔹 Doluluk kontrolü
+        foreach (var cell in previousCells)
+        {
+            if (gridSystem.IsCellOccupied(cell.x, cell.y))
+            {
+                Debug.Log("❌ Bu hücreler dolu, lock yapılamaz!");
+                return;
+            }
+        }
+
+        // 🔥 Artık doldurabiliriz
+        foreach (var cell in previousCells)
+            gridSystem.SetCellOccupied(cell.x, cell.y, true);
+
+        // 🔹 Render değişimleri
+        SetColor(visualMaterial);
+        locked = true;
+
+        transform.GetChild(1).gameObject.SetActive(false);
+
+        UIManager.instance?.RemoveCardByID(tetrisID);
     }
-
-    // 🔥 ARTIK GRIDİ DOLDURABİLİRSİN
-    foreach (var cell in previousCells)
-    {
-        gridSystem.SetCellOccupied(cell.x, cell.y, true);
-    }
-
-    // Görünümü kilitle
-    SetColor(visualMaterial);
-    locked = true;
-    transform.GetChild(1).gameObject.SetActive(false);
-
-    UIManager.instance?.RemoveCardByID(tetrisID);
-}
 
 
 }

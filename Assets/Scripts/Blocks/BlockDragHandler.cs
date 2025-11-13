@@ -58,6 +58,7 @@ public class BlockDragHandler : MonoBehaviour
 
                 isDragging = true;
                 //    activeTetris.PlaceOnGrid();
+                activeTetris.selectEffect.SetActive(true);
 
             }
         }
@@ -70,6 +71,7 @@ public class BlockDragHandler : MonoBehaviour
             //      activeTetris.PlaceOnGrid();
             //  }
             isDragging = false;
+            activeTetris.selectEffect.SetActive(false);
         }
 
         // Sürükleme aktif
@@ -109,7 +111,7 @@ public class BlockDragHandler : MonoBehaviour
 
                 // Target pozisyonu hesapla
                 targetPosition = gridSystem.GetWorldPosition(x, y);
-                targetPosition.y = 0.5f;
+                targetPosition.y =1f;
 
                 // Smooth hareket
                 activeTetris.transform.position = Vector3.Lerp(
@@ -117,13 +119,12 @@ public class BlockDragHandler : MonoBehaviour
                     targetPosition,
                     Time.deltaTime * 25f
                 );
-                gridSystem.HighlightRange(x, y, activeTetris.attackRange, sMaterial);
+                //activeTetris.selectEffect.SetActive(true);
             }
-        }
-        else
-        {
-            // Mouse bırakıldığında tüm highlight'ı temizle
-            gridSystem.ClearHighlights();
+            else
+            {
+              //  activeTetris.selectEffect.SetActive(false);
+            }
         }
     }
 }
