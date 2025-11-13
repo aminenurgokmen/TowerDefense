@@ -6,7 +6,7 @@ public class Grid : MonoBehaviour
     [HideInInspector] public int y;
     [HideInInspector] public GridSystem gridSystem;
     public bool occupied;
-    public bool isObstacle = false;
+
     private Renderer rend;
     private Color baseColor;
 
@@ -35,10 +35,5 @@ public class Grid : MonoBehaviour
         if (rend != null)
             rend.material.color = baseColor;
     }
-
-    public void SetAsObstacle()
-    {
-        isObstacle = true;
-        occupied = true;
-    }
 }
+

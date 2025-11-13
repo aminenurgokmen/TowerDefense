@@ -12,10 +12,6 @@ public class GridSystem : MonoBehaviour
 
     [HideInInspector] public Grid[,] gridVisuals;
 
-    [Header("Highlight Materials")]
-    public Material validHighlightMaterial;
-    public Material invalidHighlightMaterial;
-
     void Awake()
     {
         // 🔹 Oyun başlarken eğer grid sahnede varsa diziyi yeniden doldur
@@ -68,16 +64,7 @@ public class GridSystem : MonoBehaviour
         float gridOffsetZ = (height * cellSize) / 2 - cellSize / 2;
         transform.position = new Vector3(-gridOffsetX, 0, -gridOffsetZ);
 
-        Debug.Log($"Grid oluşturuldu: {width}x{height}");
-
-        for (int x = 4; x < 6; x++)
-        {
-            for (int y = 4; y < 6; y++)
-            {
-                if (gridVisuals[x, y] != null)
-                    gridVisuals[x, y].SetAsObstacle();
-            }
-        }
+        Debug.Log($"✅ Grid oluşturuldu: {width}x{height}");
     }
 
     public void ClearGrid()
@@ -114,12 +101,11 @@ public class GridSystem : MonoBehaviour
         }
     }
 
-    //Grid dışına cell çıkmasın diye
     public bool IsInsideGrid(int x, int y)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
     }
-    
+
     public Vector3 GetWorldPosition(int x, int y)
     {
         return new Vector3(x * cellSize, 0, y * cellSize);
@@ -142,7 +128,6 @@ public class GridSystem : MonoBehaviour
         }
     }
 
-    //Drag bittikten sonra highlightları siler(BlockDragHandler buradan referans alıyor)
     public void ClearHighlights()
     {
         if (gridVisuals == null) return;
@@ -150,31 +135,6 @@ public class GridSystem : MonoBehaviour
         for (int x = 0; x < width; x++)
             for (int y = 0; y < height; y++)
                 gridVisuals[x, y].ResetHighlight();
-    }
-
-    //Tetris objelerin ve highlightların mouse poziyonuna göre doğru pozisyonda bulunması için
-    public Grid GetGridFromWorldPosition(Vector3 worldPos)
-    {
-        // Grid’in pozisyonunu değil, child grid’lerin world pozisyonlarını baz al
-        float minDist = float.MaxValue;
-        Grid nearest = null;
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                var cell = gridVisuals[x, y];
-                if (cell == null) continue;
-
-                float dist = Vector3.Distance(worldPos, cell.transform.position);
-                if (dist < minDist)
-                {
-                    minDist = dist;
-                    nearest = cell;
-                }
-            }
-        }
-        return nearest;
     }
 }
 
@@ -189,7 +149,7 @@ public class GridSystemEditor : Editor
 GridSystem gridSystem = (GridSystem)target;
 
 //  GUILayout.Space(10);
-GUILayout.Label("\nKodu bozuk, butona iki defa bas", EditorStyles.boldLabel);
+GUILayout.Label("Kodu bozuk, butona iki defa bas", EditorStyles.boldLabel);
 GUILayout.BeginHorizontal();
 if (GUILayout.Button("Create Grid"))
     gridSystem.CreateGrid();

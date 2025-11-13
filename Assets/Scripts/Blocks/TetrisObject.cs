@@ -10,7 +10,6 @@ public class TetrisObject : MonoBehaviour
     public Material visualMaterial;
     public Material ghostMaterial;
     public bool locked = false;
-    public Material invalidPlacementMaterial;
 
     void Start()
     {
@@ -27,111 +26,72 @@ public class TetrisObject : MonoBehaviour
             }
         }
     }
-    public bool PlaceOnGrid()
-    {
-        if (gridSystem == null) return false;
-
-        // Önce önceki hücreleri boşalt
-        foreach (var cell in previousCells)
-        {
-            if (gridSystem.IsInsideGrid(cell.x, cell.y))
-                gridSystem.SetCellOccupied(cell.x, cell.y, false);
-        }
-        previousCells.Clear();
-
-        bool canPlace = true;
-
-        // Her cube’un altındaki grid hücresini bul
-        foreach (Transform cube in transform.GetChild(0))
-        {
-            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
-            if (cell != null)
-            {
-                if (cell.isObstacle || cell.occupied)
-                {
-                    canPlace = false;
-                    Debug.Log($"🚫 {cell.name} dolu veya obstacle, yerleştirme iptal!");
-                    break;
-                }
-            }
-        }
-        // Tetris object yerleştirilemediğinde highlight kırmızı renk olur
-        if (!canPlace)
-        {
-            if (gridSystem != null)
-            {
-                // Aktif bloğun merkezi
-                Vector3 center = transform.position;
-                Grid centerCell = gridSystem.GetGridFromWorldPosition(center);
-                if (centerCell != null)
-                {
-                    gridSystem.HighlightRange(centerCell.x, centerCell.y, attackRange, gridSystem.invalidHighlightMaterial);
-                }
-            }
-
-            return false;
-        }
-
-        // Yerleştirme serbest
-        foreach (Transform cube in transform.GetChild(0))
-        {
-            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
-            if (cell != null)
-            {
-                gridSystem.SetCellOccupied(cell.x, cell.y, true);
-                previousCells.Add(new Vector2Int(cell.x, cell.y));
-            }
-        }
-
-        SetColor(ghostMaterial);
-        return true;
-    }
-    public bool CanPlaceHere()
-    {
-        if (gridSystem == null) return false;
-
-        foreach (Transform cube in transform.GetChild(0))
-        {
-            Grid cell = gridSystem.GetGridFromWorldPosition(cube.position);
-            if (cell == null || cell.isObstacle || cell.occupied)
-                return false;
-        }
-
-        return true;
-    }
-
-    //Drag olduğu zaman tetris objectlerin occupied true olan cell'lerini false yapar
-    public void ClearPreviousCells()
+    public void PlaceOnGrid()
     {
         if (gridSystem == null) return;
 
+        // 1️⃣ önce önceki hücreleri boşalt
         foreach (var cell in previousCells)
         {
             if (gridSystem.IsInsideGrid(cell.x, cell.y))
                 gridSystem.SetCellOccupied(cell.x, cell.y, false);
         }
         previousCells.Clear();
-    }
 
-    public void LockOnGrid()
+        // 2️⃣ sonra yeni hücreleri doldur
+        foreach (Transform cube in transform.GetChild(0))
+        {
+            Vector3 pos = cube.position;
+            int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
+            int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
+
+            if (gridSystem.IsInsideGrid(x, y))
+            {
+                gridSystem.SetCellOccupied(x, y, true);
+                previousCells.Add(new Vector2Int(x, y));
+            }
+        }
+
+
+    }
+  public void LockOnGrid()
+{
+    // 🔹 İlk olarak CURRENT POZİSYONA göre hücreleri hesapla (ama occupied TRUE yapma!)
+    previousCells.Clear();
+
+    foreach (Transform cube in transform.GetChild(0))
     {
-        SetColor(visualMaterial);
-        locked = true;
-        transform.GetChild(1).gameObject.SetActive(false);
-        // PlaceOnGrid();
+        Vector3 pos = cube.position;
+        int x = Mathf.RoundToInt(pos.x / gridSystem.cellSize);
+        int y = Mathf.RoundToInt(pos.z / gridSystem.cellSize);
 
-        if (UIManager.instance != null)
-        {
-            UIManager.instance.RemoveCardByID(tetrisID);
-        }
+        if (gridSystem.IsInsideGrid(x, y))
+            previousCells.Add(new Vector2Int(x, y));
+    }
 
-        // Yeni eklenen objelerin tagı obstacle ise listeye eklensin
-        ObstacleManager obstacleManager = FindObjectOfType<ObstacleManager>();
-        if (obstacleManager != null)
+    // 🔹 Şimdi doğru hücrelerle occupied check yapıyoruz
+    foreach (var cell in previousCells)
+    {
+        if (gridSystem.IsCellOccupied(cell.x, cell.y))
         {
-            obstacleManager.RegisterObstacle(gameObject);
-            Debug.Log($"🟫 {gameObject.name} grid'e yerleşti, obstacle olarak kaydedildi!");
+            Debug.Log("❌ Bu hücreler dolu, lock yapılamaz!");
+            return;
         }
     }
+
+    // 🔥 ARTIK GRIDİ DOLDURABİLİRSİN
+    foreach (var cell in previousCells)
+    {
+        gridSystem.SetCellOccupied(cell.x, cell.y, true);
+    }
+
+    // Görünümü kilitle
+    SetColor(visualMaterial);
+    locked = true;
+    transform.GetChild(1).gameObject.SetActive(false);
+
+    UIManager.instance?.RemoveCardByID(tetrisID);
+}
+
 
 }
