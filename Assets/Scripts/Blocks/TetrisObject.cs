@@ -97,10 +97,18 @@ public class TetrisObject : MonoBehaviour
         SetColor(visualMaterial);
         locked = true;
 
+        SetLayer(gameObject, 0);
+
         transform.GetChild(1).gameObject.SetActive(false);
 
         UIManager.instance?.RemoveCardByID(tetrisID);
     }
 
-
+    //Child ve parent objelerin layerını 0 yapıp active olmayan blokların layerını defaulta çekmek için
+    void SetLayer(GameObject obj, int layer)
+    {
+        obj.layer = layer;
+        foreach (Transform child in obj.transform)
+            SetLayer(child.gameObject, layer);
+    }
 }
