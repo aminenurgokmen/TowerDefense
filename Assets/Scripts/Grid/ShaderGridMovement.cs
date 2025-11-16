@@ -1,0 +1,103 @@
+using UnityEngine;
+
+
+public class ShaderGridMovement : MonoBehaviour
+{
+    public static ShaderGridMovement instance;
+    public Camera mainCamera;
+    public float cellSize = 1f;
+    public int gridWidth = 10;
+    public int gridHeight = 10;
+    private Plane groundPlane;
+    private bool isDragging = false;
+    private TetrisObject activeTetris;
+    public bool[,] occupied;
+
+
+    void Awake()
+    {
+        instance = this;
+        occupied = new bool[gridWidth, gridHeight];
+    }
+    void Start()
+    {
+
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+        groundPlane = new Plane(Vector3.up, Vector3.zero);
+    }
+
+
+    void Update()
+    {
+        if (activeTetris == null)
+            return;
+        HandleDrag();
+    }
+
+
+    public void SetActiveTetris(TetrisObject tetris)
+    {
+        activeTetris = tetris;
+    }
+
+
+    void HandleDrag()
+    {
+        Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
+
+
+        if (Input.GetMouseButtonDown(0))
+        {
+
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6))
+            {
+                if (hit.collider.transform.root.gameObject == activeTetris.gameObject)
+                {
+                    isDragging = true;
+                }
+            }
+        }
+
+
+        if (Input.GetMouseButtonUp(0))
+        {
+            isDragging = false;
+        }
+
+
+        if (!isDragging)
+        {
+            GameManager.instance.plane.GetComponent<MeshRenderer>().material = GameManager.instance.gridMaterial;
+
+            return;
+        }
+
+
+        if (!groundPlane.Raycast(ray, out float enter))
+            return;
+
+
+        Vector3 hitPoint = ray.GetPoint(enter);
+
+
+        int x = Mathf.RoundToInt(hitPoint.x / cellSize);
+        int y = Mathf.RoundToInt(hitPoint.z / cellSize);
+
+
+        GridMath.ClampToGrid(activeTetris, ref x, ref y, gridWidth, gridHeight, cellSize);
+
+
+        Vector3 target = new Vector3(x * cellSize, activeTetris.heightOffset, y * cellSize);
+
+
+        activeTetris.transform.position = Vector3.Lerp(
+        activeTetris.transform.position,
+        target,
+        Time.deltaTime * 20f
+        );
+        var mat = GameManager.instance.selectEffectMaterial;
+        GameManager.instance.plane.GetComponent<MeshRenderer>().material = mat;
+        mat.SetVector("_ActorPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
+    }
+}

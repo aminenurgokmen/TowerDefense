@@ -1,45 +1,31 @@
 using UnityEngine;
-
 public class BlockController : MonoBehaviour
 {
     public static BlockController instance;
-    public GridSystem gridSystem;
-    private GameObject currentBlock;
-    private int currentBlockID = -1;
+    public GameObject currentBlock;
 
-    void Awake()
+    private void Awake()
     {
         instance = this;
     }
 
     public void SpawnSpecificBlock(GameObject prefab)
     {
-        if (gridSystem == null || prefab == null)
+        if (currentBlock != null)
         {
-            Debug.LogWarning("Grid veya Prefab eksik!");
-            return;
+            TetrisObject last = currentBlock.GetComponent<TetrisObject>();
+            if (!last.locked)
+                Destroy(currentBlock);
         }
 
-        int centerX = gridSystem.width / 2;
-        int centerY = gridSystem.height / 2;
-
-        Vector3 spawnPos = gridSystem.GetWorldPosition(centerX, centerY);
-        spawnPos.y = 0.5f;
-
-        //  if (currentBlock != null) Destroy(currentBlock);
-
+        Vector3 spawnPos = new Vector3(3, 0.5f, 3);
         currentBlock = Instantiate(prefab, spawnPos, Quaternion.identity);
 
+        TetrisObject tetris = currentBlock.GetComponent<TetrisObject>();
 
-        var tetris = currentBlock.GetComponent<TetrisObject>();
-        if (tetris != null)
-        {
-            tetris.gridSystem = gridSystem;
-            currentBlockID = UIManager.instance.GetCurrentSelectedID();
-            tetris.tetrisID = currentBlockID; // 👈 Bloğa ID atadık
-        }
+        if (ShaderGridMovement.instance != null)
+            ShaderGridMovement.instance.SetActiveTetris(tetris);
     }
 
     public GameObject CurrentBlock => currentBlock;
-
 }

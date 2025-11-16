@@ -378,9 +378,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 2232675202560890837}
     m_Modifications:
     - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1671084631086620177}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCardClicked
+      objectReference: {fileID: 0}
     - target: {fileID: 4645468635175034657, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_Name
       value: TetrisInfo
@@ -506,9 +514,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 2232675202560890837}
     m_Modifications:
     - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1671084631086620177}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCardClicked
+      objectReference: {fileID: 0}
     - target: {fileID: 4645468635175034657, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_Name
       value: TetrisInfo (1)
@@ -634,9 +650,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 2232675202560890837}
     m_Modifications:
     - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1671084631086620177}
+    - target: {fileID: 3368472959960158296, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCardClicked
+      objectReference: {fileID: 0}
     - target: {fileID: 4645468635175034657, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
       propertyPath: m_Name
       value: TetrisInfo (2)
