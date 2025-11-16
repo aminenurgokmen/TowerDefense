@@ -19,10 +19,14 @@ public class BlockDragHandler : MonoBehaviour
         // Y=0 seviyesinde bir zemin düzlemi oluştur
         groundPlane = new Plane(Vector3.up, Vector3.zero);
     }
+    void FixedUpdate()
+    {
+       
+    }
 
     void Update()
     {
-        var activeObj = BlockController.instance != null ? BlockController.instance.CurrentBlock : null;
+ var activeObj = BlockController.instance != null ? BlockController.instance.CurrentBlock : null;
         if (activeObj == null)
         {
             isDragging = false;
@@ -58,10 +62,24 @@ public class BlockDragHandler : MonoBehaviour
 
                 isDragging = true;
                 //    activeTetris.PlaceOnGrid();
-                activeTetris.selectEffect.SetActive(true);
+                //activeTetris.selectEffect.SetActive(true);
+                // activeTetris.circle.SetVector("_ActorPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
+               
+
 
             }
         }
+   //  if (Input.GetMouseButton(0))
+   //  {
+   //      if (Physics.Raycast(ray, out RaycastHit hit, 200f, 1 << 6))
+   //      {
+
+   //          isDragging = true;
+   //          //    activeTetris.PlaceOnGrid();
+   //          //activeTetris.selectEffect.SetActive(true);
+
+   //      }
+   //  }
 
         // Mouse bırakıldı
         if (Input.GetMouseButtonUp(0))
@@ -71,7 +89,7 @@ public class BlockDragHandler : MonoBehaviour
             //      activeTetris.PlaceOnGrid();
             //  }
             isDragging = false;
-            activeTetris.selectEffect.SetActive(false);
+            // activeTetris.selectEffect.SetActive(false);
         }
 
         // Sürükleme aktif
@@ -111,19 +129,20 @@ public class BlockDragHandler : MonoBehaviour
 
                 // Target pozisyonu hesapla
                 targetPosition = gridSystem.GetWorldPosition(x, y);
-                targetPosition.y =1f;
+                targetPosition.y = 1f;
 
                 // Smooth hareket
                 activeTetris.transform.position = Vector3.Lerp(
                     activeTetris.transform.position,
                     targetPosition,
-                    Time.deltaTime * 25f
+                    Time.fixedDeltaTime * 25f
                 );
+                 GameManager.instance.selectEffectMaterial.SetVector("_ActorPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
                 //activeTetris.selectEffect.SetActive(true);
             }
             else
             {
-              //  activeTetris.selectEffect.SetActive(false);
+                //  activeTetris.selectEffect.SetActive(false);
             }
         }
     }

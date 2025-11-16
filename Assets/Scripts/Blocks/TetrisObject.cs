@@ -10,6 +10,7 @@ public class TetrisObject : MonoBehaviour
     public Material ghostMaterial;
     public bool locked = false;
     public GameObject selectEffect;
+    public Material circle;
 
     void Start()
     {

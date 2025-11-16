@@ -51,11 +51,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Hardness: -64
+    - _Hardness: -6.67
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Radius: 16
+    - _Radius: -2.14
+    - _XRMotionVectorsPass: 1
     m_Colors:
-    - _ActorPosition: {r: 100, g: 0, b: 100, a: 0}
+    - _ActorPosition: {r: 16.000002, g: 0, b: 5.9999995, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
