@@ -57,6 +57,6 @@ Material:
     - _Radius: -2.14
     - _XRMotionVectorsPass: 1
     m_Colors:
-    - _ActorPosition: {r: 18.999502, g: 0, b: 9.992172, a: 0}
+    - _ActorPosition: {r: 7.3129487, g: 0, b: 2.98918, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public List<GameObject> tetrisPrefabs;
-    public Material selectEffectMaterial,gridMaterial;
+    public Material selectEffectMaterial, gridMaterial;
     public GameObject plane;
 
     private void Awake()
@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
 
         return tetrisPrefabs[id];
     }
+
+  
     // Update is called once per frame
     void Update()
     {

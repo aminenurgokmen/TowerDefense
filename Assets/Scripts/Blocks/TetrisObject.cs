@@ -38,7 +38,7 @@ public class TetrisObject : MonoBehaviour
     // -----------------------------
     previousCells.Clear();
     Transform cubesParent = transform.GetChild(0);
-
+// hiç buraya girmez bile gridmath de bu sınırları hesaplıyo zaten
     foreach (Transform cube in cubesParent)
     {
         Vector3 wp = cube.position;
@@ -85,6 +85,8 @@ public class TetrisObject : MonoBehaviour
     {
         mover.occupied[cell.x, cell.y] = true;
     }
+PathManager.instance.RecalculateAllPaths();
+
 }
 
     void SetColor(Material mat)

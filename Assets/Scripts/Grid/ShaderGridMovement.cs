@@ -96,8 +96,36 @@ public class ShaderGridMovement : MonoBehaviour
         target,
         Time.deltaTime * 20f
         );
+
+        PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+
         var mat = GameManager.instance.selectEffectMaterial;
         GameManager.instance.plane.GetComponent<MeshRenderer>().material = mat;
         mat.SetVector("_ActorPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
     }
+
+    public bool[,] GetTemporaryGridWith(TetrisObject t)
+    {
+        int w = gridWidth;
+        int h = gridHeight;
+
+        // 🔹 orijinal occupied dizisini kopyala
+        bool[,] temp = new bool[w, h];
+        System.Array.Copy(occupied, temp, occupied.Length);
+
+        // 🔹 aktif tetris blok hücrelerini geçici doldur
+        Transform cubes = t.transform.GetChild(0);
+        foreach (Transform cube in cubes)
+        {
+            Vector3 wp = cube.position;
+            int x = Mathf.RoundToInt(wp.x / cellSize);
+            int y = Mathf.RoundToInt(wp.z / cellSize);
+
+            if (x >= 0 && y >= 0 && x < w && y < h)
+                temp[x, y] = true;
+        }
+
+        return temp;
+    }
+
 }

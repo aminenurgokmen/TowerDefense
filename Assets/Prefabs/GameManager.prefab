@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6481162545215519395
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2095824298953592154}
+  - component: {fileID: 6219706051394538488}
+  - component: {fileID: 8896547612581845187}
+  - component: {fileID: 4568890640943341067}
+  - component: {fileID: 7741663279790553152}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2095824298953592154
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.28325, y: 0.5, z: 19.1796}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6219706051394538488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1504be0cdec2734ebdaeb2f8efbdb16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  tetrisPrefabs:
+  - {fileID: 796100917787482143, guid: 2ef52bb0b6b26374ebd699da667cfbe5, type: 3}
+  - {fileID: 1296602715024994930, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+  - {fileID: 7592353313371211842, guid: 72693af2e3673144d81fdacb372db9b6, type: 3}
+  - {fileID: 7335508669142730654, guid: a49aa13db83a0554797d0f3fabedf9ec, type: 3}
+  - {fileID: 5119611941069666154, guid: e81c4d1a879f7694f8409b808dfb177b, type: 3}
+  - {fileID: 802518356473166468, guid: d2d01bd11d0ad90448f10a1ac9528dc0, type: 3}
+  - {fileID: 1605668976326200005, guid: 80ea537b47d5edf42b90a66a83ce1b27, type: 3}
+  selectEffectMaterial: {fileID: 2100000, guid: dc3fb308bc3f8d44987ceb37882da24e, type: 2}
+  gridMaterial: {fileID: 2100000, guid: dc3fb308bc3f8d44987ceb37882da24e, type: 2}
+  plane: {fileID: 0}
+--- !u!114 &8896547612581845187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f724b15f78e65ef418b72ce0b73c7f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  mainCamera: {fileID: 0}
+  cellSize: 1
+  gridWidth: 50
+  gridHeight: 50
+--- !u!114 &4568890640943341067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b9fe830a394c34c9871551342ae659, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockController
+  currentBlock: {fileID: 0}
+--- !u!114 &7741663279790553152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed048947567144f4cb69661549f563e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  startCell: {x: 2, y: 4}
+  goalCell: {x: 2, y: 0}
+  currentPath: []
