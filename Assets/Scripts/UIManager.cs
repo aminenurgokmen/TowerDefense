@@ -70,6 +70,10 @@ public class UIManager : MonoBehaviour
             card.button.gameObject.SetActive(false);
         }
     }
+    public void StartAttack()
+    {
+        EnemyWaveManager.instance.StartNextWave();
+    }
 
     public int GetCurrentSelectedID()
     {

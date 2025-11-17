@@ -17,8 +17,8 @@ public class EnemyWaveManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.P))
-            StartNextWave();
+        // if (Input.GetKeyDown(KeyCode.P))
+        //     StartNextWave();
     }
 
     public void StartNextWave()
@@ -43,6 +43,8 @@ public class EnemyWaveManager : MonoBehaviour
         Wave wave = waves[index];
         Debug.Log($"--- {wave.waveName} başladı ---");
 
+        List<Coroutine> runningSpawns = new List<Coroutine>();
+
         foreach (var spawn in wave.spawns)
         {
             if (spawn.spawnTransform == null)
@@ -53,45 +55,51 @@ public class EnemyWaveManager : MonoBehaviour
 
             if (spawn.enemies.Count == 0)
                 continue;
-
-            var spawnPoint = pathManager.spawns.Find(s => s.sphere == spawn.spawnTransform);
-
-            if (spawnPoint == null)
-            {
-                Debug.LogError("PathManager bu spawn'ı bulamadı!");
-                continue;
-            }
-            if (spawn.lineMaterial != null)
-            {
-                if (spawnPoint.line != null)
-                    spawnPoint.line.material = spawn.lineMaterial;
-            }
-
-            var path = spawnPoint.path;
-            if (path == null || path.Count == 0)
-            {
-                Debug.LogWarning("Bu spawn için patika yok.");
-                continue;
-            }
-
-            //enemy spawnladığımız yer
-            foreach (var prefab in spawn.enemies)
-            {
-                Vector3 pos = spawn.spawnTransform.position;
-
-                GameObject enemy = Instantiate(prefab, pos, Quaternion.identity);
-
-                var mover = enemy.GetComponent<EnemyScript>();
-                if (mover != null)
-                    mover.SetPath(path);
-
-                yield return new WaitForSeconds(spawn.duration);
-            }
+            Coroutine c = StartCoroutine(SpawnLoop(spawn));
+            runningSpawns.Add(c);
         }
+        foreach (var c in runningSpawns)
+            yield return c;
 
         Debug.Log($"--- {wave.waveName} tamamlandı ---");
+        waves.RemoveAt(index);
+        currentWaveIndex--;
         waveRunning = false;
     }
+    private IEnumerator SpawnLoop(SpawnConfig spawn)
+    {
+        var spawnPoint = pathManager.spawns.Find(s => s.sphere == spawn.spawnTransform);
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError("PathManager bu spawn'ı bulamadı!");
+            yield break;
+        }
+
+        var path = spawnPoint.path;
+        if (path == null || path.Count == 0)
+        {
+            Debug.LogWarning("Bu spawn için path yok.");
+            yield break;
+        }
+        if (spawn.lineMaterial != null)
+        {
+            if (spawnPoint.line != null)
+                spawnPoint.line.material = spawn.lineMaterial;
+        }
+        foreach (var prefab in spawn.enemies)
+        {
+            Vector3 pos = spawn.spawnTransform.position;
+            GameObject enemy = Instantiate(prefab, pos, Quaternion.identity);
+
+            var mover = enemy.GetComponent<EnemyScript>();
+            if (mover != null)
+                mover.SetPath(path);
+
+            yield return new WaitForSeconds(spawn.duration);
+        }
+    }
+
 
     [System.Serializable]
     public class SpawnConfig

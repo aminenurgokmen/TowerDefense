@@ -25,7 +25,7 @@ public class ObstacleScript : MonoBehaviour
             if (x >= 0 && x < width && y >= 0 && y < height)
             {
                 mover.occupied[x, y] = true;
-                Debug.Log($"🟫 Obstacle filled cell: ({x}, {y})");
+            //    Debug.Log($"🟫 Obstacle filled cell: ({x}, {y})");
             }
             else
             {
