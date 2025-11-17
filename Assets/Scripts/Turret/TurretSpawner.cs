@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class TowerSpawner : MonoBehaviour
+public class TurretSpawner : MonoBehaviour
 {
-    public static TowerSpawner instance;
+    public static TurretSpawner instance;
     
     [Header("Tower Settings")]
     public GameObject towerPrefab;

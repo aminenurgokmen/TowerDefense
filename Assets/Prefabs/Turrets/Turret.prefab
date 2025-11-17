@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 6354496756072245705}
   - component: {fileID: 8235323684710170302}
   m_Layer: 0
-  m_Name: Tower
+  m_Name: Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -271,9 +271,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48e959bd3c35128428b3f5e90ab99434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerDefense
-  range: 5
+  range: 3
   fireRate: 1
-  damage: 50
+  damage: 30
   turretHead: {fileID: 6862257898702570016}
   firePoint: {fileID: 8259490657286829304}
   projectilePrefab: {fileID: 7415635901061518174, guid: c3475dd8409db01469eaa827216ad738, type: 3}
