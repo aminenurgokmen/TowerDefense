@@ -56,10 +56,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 3
+  maxHealth: 100
   damage: 10
-  attackRange: 1.5
-  attackCooldown: 1
   attackEffect: {fileID: 2170330850327639040}
+  deathEffect: {fileID: 0}
 --- !u!1 &1298971004593683836
 GameObject:
   m_ObjectHideFlags: 0
