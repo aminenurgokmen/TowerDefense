@@ -20,8 +20,18 @@ public class PathManager : MonoBehaviour
     {
         CollectSpawnPointsFromEnemyWaveManager();
         CreateLineRenderers();
+
+        // goalCell'i hesapla
+        if (goalObject != null)
+            goalCell = WorldToCell(goalObject.position);
+
+        //  spawn hücrelerini hesapla
+        UpdateSpawnCells();
+
+        //  şimdi path’leri hesapla
         RecalculateAllPaths();
     }
+
     void Update()
     {
         if (grid == null) return;
