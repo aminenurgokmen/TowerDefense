@@ -64,6 +64,18 @@ public class ShaderGridMovement : MonoBehaviour
         if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
+            if (Input.GetMouseButtonUp(0))
+            {
+                isDragging = false;
+
+                TetrisObject t = activeTetris;
+                if (t != null && !t.locked)
+                {
+                   PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+
+                }
+            }
+
         }
 
 
@@ -98,8 +110,9 @@ public class ShaderGridMovement : MonoBehaviour
         Time.deltaTime * 20f
         );
 
-        PathManager.instance.RecalculateTemporaryPaths(activeTetris);
-            planeMaterial.SetFloat("_SphereMaskRadius", 0f);
+      PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+
+        planeMaterial.SetFloat("_SphereMaskRadius", 0f);
         planeMaterial.SetVector("_SphereMaskPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
 
     }

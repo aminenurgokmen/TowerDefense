@@ -1,31 +1,13 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyWaveManager : MonoBehaviour
 {
     public static EnemyWaveManager instance;
-
-    [System.Serializable]
-    public class SpawnConfig
-    {
-        public int spawnPointIndex;      // PathManagerMerged içindeki spawns list index
-        public Color lineColor;          // UI veya debug için
-        public List<GameObject> enemies; // Bu wave için çıkacak enemy prefabs
-    }
-
-    [System.Serializable]
-    public class Wave
-    {
-        public string waveName = "Wave";
-        public List<SpawnConfig> spawns = new List<SpawnConfig>();
-    }
-
-    [Header("Wave List")] 
     public List<Wave> waves = new List<Wave>();
-
     private int currentWaveIndex = -1;
     private bool waveRunning = false;
-
     private PathManager pathManager => PathManager.instance;
 
     void Awake()
@@ -35,11 +17,8 @@ public class EnemyWaveManager : MonoBehaviour
 
     void Update()
     {
-        // P tuşuna basınca bir sonraki wave başlasın
         if (Input.GetKeyDown(KeyCode.P))
-        {
             StartNextWave();
-        }
     }
 
     public void StartNextWave()
@@ -57,7 +36,7 @@ public class EnemyWaveManager : MonoBehaviour
     }
 
 
-    private System.Collections.IEnumerator RunWave(int index)
+    private IEnumerator RunWave(int index)
     {
         waveRunning = true;
 
@@ -66,41 +45,68 @@ public class EnemyWaveManager : MonoBehaviour
 
         foreach (var spawn in wave.spawns)
         {
-            if (spawn.enemies.Count == 0) continue;
-
-            // Spawnpoint doğrulama
-            if (spawn.spawnPointIndex < 0 || spawn.spawnPointIndex >= pathManager.spawns.Count)
+            if (spawn.spawnTransform == null)
             {
-                Debug.LogError("Spawn point index geçersiz!");
+                Debug.LogError("Spawn transform null!");
                 continue;
             }
 
-            var spawnPoint = pathManager.spawns[spawn.spawnPointIndex];
-            var path = spawnPoint.path;
+            if (spawn.enemies.Count == 0)
+                continue;
 
+            var spawnPoint = pathManager.spawns.Find(s => s.sphere == spawn.spawnTransform);
+
+            if (spawnPoint == null)
+            {
+                Debug.LogError("PathManager bu spawn'ı bulamadı!");
+                continue;
+            }
+            if (spawn.lineMaterial != null)
+            {
+                if (spawnPoint.line != null)
+                    spawnPoint.line.material = spawn.lineMaterial;
+            }
+
+            var path = spawnPoint.path;
             if (path == null || path.Count == 0)
             {
-                Debug.LogWarning("Bu spawn point için path yok! Enemy spawn olmaz.");
+                Debug.LogWarning("Bu spawn için patika yok.");
                 continue;
             }
 
-            // Enemy spawn döngüsü
-            for (int i = 0; i < spawn.enemies.Count; i++)
+            //enemy spawnladığımız yer
+            foreach (var prefab in spawn.enemies)
             {
-                GameObject prefab = spawn.enemies[i];
-                Vector3 worldPos = new Vector3(spawnPoint.cell.x, 0.5f, spawnPoint.cell.y);
+                Vector3 pos = spawn.spawnTransform.position;
 
-                GameObject enemy = Instantiate(prefab, worldPos, Quaternion.identity);
-                EnemyScript mover = enemy.GetComponent<EnemyScript>();
+                GameObject enemy = Instantiate(prefab, pos, Quaternion.identity);
 
+                var mover = enemy.GetComponent<EnemyScript>();
                 if (mover != null)
                     mover.SetPath(path);
 
-                yield return new WaitForSeconds(0.4f); // spawn arası delay
+                yield return new WaitForSeconds(spawn.duration);
             }
         }
 
         Debug.Log($"--- {wave.waveName} tamamlandı ---");
         waveRunning = false;
     }
+
+    [System.Serializable]
+    public class SpawnConfig
+    {
+        public Transform spawnTransform;
+        public Material lineMaterial;
+        public List<GameObject> enemies;
+        public float duration = 1f;
+    }
+
+    [System.Serializable]
+    public class Wave
+    {
+        public string waveName = "Wave";
+        public List<SpawnConfig> spawns = new List<SpawnConfig>();
+    }
+
 }
