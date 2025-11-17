@@ -1,52 +1,98 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyScript : MonoBehaviour
 {
+    [Header("Movement")]
     public float speed = 3f;
+    private List<Vector2Int> path;
+    private int currentIndex = 0;
+    private bool hasPath = false;
+
+    [Header("Attack")]
     public int damage = 10;
-    [Header("Kaç saniyede bir Attack yapsın")]
     public float attackCooldown = 1f;
     private float lastAttackTime;
-    Transform endPosition;
     public ParticleSystem attackEffect;
-    private Vector3 attackOffset;
 
+    private Vector3 attackOffset;
 
     void Start()
     {
-        endPosition = BaseScript.instance.attackPoint;
+        // Random küçük sapma (senin önceki kodundan)
         float radius = 1.5f;
         Vector2 randomCircle = Random.insideUnitCircle * radius;
         attackOffset = new Vector3(randomCircle.x, 0, randomCircle.y);
     }
+
     void Update()
     {
-        Vector3 targetPos = endPosition.position + attackOffset;
-        float go = Vector3.Distance(transform.position, targetPos);
+        if (!hasPath || path == null || currentIndex >= path.Count)
+            return;
 
-        if (go > 0.1f)
+        // Grid path'teki bir sonraki hücre
+        Vector3 target = new Vector3(path[currentIndex].x, 0.5f, path[currentIndex].y);
+
+        float dist = Vector3.Distance(transform.position, target);
+
+        // Hareket
+        if (dist > 0.05f)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
-            transform.LookAt(targetPos);
+            transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+            transform.LookAt(target);
+            return;
         }
 
+        // Bir sonraki node'a geç
+        currentIndex++;
 
-
-        else
+        // Path sonuna geldik → saldırı moduna geç
+        if (currentIndex >= path.Count)
         {
-            if (Time.time - lastAttackTime >= attackCooldown)
-            {
-                Attack();
-                lastAttackTime = Time.time;
-            }
+            ReachBase();
+        }
+    }
+
+    void ReachBase()
+    {
+        // Son hedef BaseScript'teki attackPoint
+        Vector3 finalTarget = BaseScript.instance.attackPoint.position + attackOffset;
+
+        float dist = Vector3.Distance(transform.position, finalTarget);
+
+        if (dist > 0.3f)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, finalTarget, speed * Time.deltaTime);
+            transform.LookAt(finalTarget);
+            return;
+        }
+
+        // Base'e ulaştı → saldır
+        if (Time.time - lastAttackTime >= attackCooldown)
+        {
+            Attack();
+            lastAttackTime = Time.time;
         }
     }
 
     void Attack()
     {
-
         BaseScript.instance.TakeDamage(damage);
-        attackEffect.Play();
+        if (attackEffect != null)
+            attackEffect.Play();
+    }
 
+    // Wave Manager çağıracak
+    public void SetPath(List<Vector2Int> newPath)
+    {
+        if (newPath == null || newPath.Count == 0)
+        {
+            hasPath = false;
+            return;
+        }
+
+        path = newPath;
+        currentIndex = 0;
+        hasPath = true;
     }
 }

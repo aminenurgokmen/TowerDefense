@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6219706051394538488}
   - component: {fileID: 8896547612581845187}
   - component: {fileID: 4568890640943341067}
-  - component: {fileID: 7741663279790553152}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -55,9 +54,6 @@ MonoBehaviour:
   - {fileID: 5119611941069666154, guid: e81c4d1a879f7694f8409b808dfb177b, type: 3}
   - {fileID: 802518356473166468, guid: d2d01bd11d0ad90448f10a1ac9528dc0, type: 3}
   - {fileID: 1605668976326200005, guid: 80ea537b47d5edf42b90a66a83ce1b27, type: 3}
-  selectEffectMaterial: {fileID: 2100000, guid: dc3fb308bc3f8d44987ceb37882da24e, type: 2}
-  gridMaterial: {fileID: 2100000, guid: dc3fb308bc3f8d44987ceb37882da24e, type: 2}
-  plane: {fileID: 0}
 --- !u!114 &8896547612581845187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,6 +70,7 @@ MonoBehaviour:
   cellSize: 1
   gridWidth: 50
   gridHeight: 50
+  planeMaterial: {fileID: 0}
 --- !u!114 &4568890640943341067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,18 +84,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockController
   currentBlock: {fileID: 0}
---- !u!114 &7741663279790553152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6481162545215519395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed048947567144f4cb69661549f563e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  startCell: {x: 2, y: 4}
-  goalCell: {x: 2, y: 0}
-  currentPath: []

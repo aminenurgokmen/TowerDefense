@@ -5,8 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public List<GameObject> tetrisPrefabs;
-    public Material selectEffectMaterial, gridMaterial;
-    public GameObject plane;
+
 
     private void Awake()
     {

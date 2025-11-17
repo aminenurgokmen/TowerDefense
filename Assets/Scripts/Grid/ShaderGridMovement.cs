@@ -12,6 +12,7 @@ public class ShaderGridMovement : MonoBehaviour
     private bool isDragging = false;
     private TetrisObject activeTetris;
     public bool[,] occupied;
+    public Material planeMaterial;
 
 
     void Awake()
@@ -68,7 +69,7 @@ public class ShaderGridMovement : MonoBehaviour
 
         if (!isDragging)
         {
-            GameManager.instance.plane.GetComponent<MeshRenderer>().material = GameManager.instance.gridMaterial;
+            planeMaterial.SetFloat("_SphereMaskRadius", -5f);
 
             return;
         }
@@ -98,10 +99,9 @@ public class ShaderGridMovement : MonoBehaviour
         );
 
         PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+            planeMaterial.SetFloat("_SphereMaskRadius", 0f);
+        planeMaterial.SetVector("_SphereMaskPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
 
-        var mat = GameManager.instance.selectEffectMaterial;
-        GameManager.instance.plane.GetComponent<MeshRenderer>().material = mat;
-        mat.SetVector("_ActorPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
     }
 
     public bool[,] GetTemporaryGridWith(TetrisObject t)
