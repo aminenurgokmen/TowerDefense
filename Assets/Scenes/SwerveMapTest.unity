@@ -509,6 +509,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
   useEdgeScrolling: 0
   useDragPan: 0
+  cam: {fileID: 754672041}
 --- !u!1 &1449925889
 GameObject:
   m_ObjectHideFlags: 0
