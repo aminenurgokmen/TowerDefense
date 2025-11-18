@@ -119,6 +119,72 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &134415336
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2434773698263878346, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_Name
+      value: Intersection
+      objectReference: {fileID: 0}
+    - target: {fileID: 6390034343098662869, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+--- !u!4 &134415337 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8964170923245927541, guid: ce8d4cf3eb877ae41aaffb372b08e433, type: 3}
+  m_PrefabInstance: {fileID: 134415336}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &156218131
 GameObject:
   m_ObjectHideFlags: 0
@@ -230,63 +296,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &202994450
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.70710784
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.70710576
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7241734887454631353, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
-      propertyPath: m_Name
-      value: Obstacle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
 --- !u!1 &301572628
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,7 +401,7 @@ Transform:
   m_GameObject: {fileID: 301572628}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11, y: 0, z: 4}
+  m_LocalPosition: {x: 11, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -582,7 +591,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   spawns: []
   goalObject: {fileID: 1699730652}
+  intersectionPoint: {fileID: 134415337}
   goalCell: {x: 2, y: 0}
+  intersectionCell: {x: 0, y: 0}
 --- !u!4 &472668063
 Transform:
   m_ObjectHideFlags: 0
@@ -1319,5 +1330,5 @@ SceneRoots:
   - {fileID: 1699730651}
   - {fileID: 301572632}
   - {fileID: 156218135}
-  - {fileID: 202994450}
   - {fileID: 1450908945}
+  - {fileID: 134415336}

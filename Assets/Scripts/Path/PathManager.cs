@@ -7,7 +7,13 @@ public class PathManager : MonoBehaviour
 
     [HideInInspector] public List<SpawnPoint> spawns = new List<SpawnPoint>();
     public Transform goalObject;
-    [HideInInspector] public Vector2Int goalCell;
+    public Transform intersectionPoint;
+    private Transform intersectionStartPoint;
+
+    [HideInInspector] public Vector2Int goalCell ,intersectionStartPointCell;
+    public Vector2Int intersectionCell;
+    private bool intersectionLockedDuringDrag = false;
+
 
     private ShaderGridMovement grid => ShaderGridMovement.instance;
 
@@ -18,17 +24,22 @@ public class PathManager : MonoBehaviour
 
     void Start()
     {
+        intersectionPoint.gameObject.GetComponent<Renderer>().enabled = false;
         CollectSpawnPointsFromEnemyWaveManager();
         CreateLineRenderers();
 
-        // goalCell'i hesapla
         if (goalObject != null)
             goalCell = WorldToCell(goalObject.position);
 
-        //  spawn hücrelerini hesapla
-        UpdateSpawnCells();
+        if (intersectionPoint != null)
+        {
+            intersectionCell = WorldToCell(intersectionPoint.position);
+            intersectionStartPoint = intersectionPoint;
+            intersectionStartPointCell = WorldToCell(intersectionStartPoint.position);
+        }
 
-        //  şimdi path’leri hesapla
+
+        UpdateSpawnCells();
         RecalculateAllPaths();
     }
 
@@ -39,84 +50,194 @@ public class PathManager : MonoBehaviour
         if (goalObject != null)
             goalCell = WorldToCell(goalObject.position);
 
+
         UpdateSpawnCells();
     }
 
-    // --------------------------------------------------
-    // 🔥 Spawnları EnemyWaveManager'dan çek
-    // --------------------------------------------------
-    void CollectSpawnPointsFromEnemyWaveManager()
+    private void UpdateIntersectionIfBlocked()
     {
-        spawns.Clear();
+        if (grid == null) return;
 
-        if (EnemyWaveManager.instance == null)
-        {
-            Debug.LogError("EnemyWaveManager bulunamadı!");
+        if (!grid.occupied[intersectionCell.x, intersectionCell.y])
             return;
-        }
 
-        HashSet<Transform> added = new HashSet<Transform>();
+        Vector2Int newPos = FindNearestFreeCell(intersectionCell);
+        intersectionCell = newPos;
 
-        foreach (var wave in EnemyWaveManager.instance.waves)
+        if (intersectionPoint != null)
         {
-            foreach (var spawnCfg in wave.spawns)
+            intersectionPoint.position = new Vector3(
+                newPos.x * grid.cellSize,
+                0.2f,
+                newPos.y * grid.cellSize
+            );
+        }
+    }
+
+    private Vector2Int FindNearestFreeCell(Vector2Int center)
+    {
+        int w = grid.gridWidth;
+        int h = grid.gridHeight;
+        bool[,] occ = grid.occupied;
+
+        for (int r = 1; r < 10; r++)
+        {
+            for (int dx = -r; dx <= r; dx++)
             {
-                if (spawnCfg.spawnTransform == null)
-                    continue;
-
-                if (!added.Add(spawnCfg.spawnTransform))
-                    continue;
-
-                SpawnPoint s = new SpawnPoint
+                for (int dy = -r; dy <= r; dy++)
                 {
-                    sphere = spawnCfg.spawnTransform,
-                    lineMaterial = spawnCfg.lineMaterial
-                };
+                    int nx = center.x + dx;
+                    int ny = center.y + dy;
 
-                spawns.Add(s);
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h)
+                        continue;
+
+                    if (!occ[nx, ny])
+                        return new Vector2Int(nx, ny);
+                }
             }
         }
 
-        Debug.Log($"PathManager → {spawns.Count} spawn point yüklendi.");
+        return center;
     }
 
-    // --------------------------------------------------
-    void UpdateSpawnCells()
+    private void UpdateIntersectionIfBlockedTemporary(bool[,] tempGrid)
     {
-        foreach (var s in spawns)
-            s.cell = WorldToCell(s.sphere.position);
+        if (!tempGrid[intersectionCell.x, intersectionCell.y])
+            return;
+
+        Vector2Int newPos = FindNearestFreeCellTemporary(intersectionCell, tempGrid);
+        intersectionCell = newPos;
+
+        if (intersectionPoint != null)
+        {
+            intersectionPoint.position = new Vector3(
+                newPos.x * grid.cellSize,
+                0.2f,
+                newPos.y * grid.cellSize
+            );
+        }
     }
 
-    // --------------------------------------------------
-    // 🔥 Path hesaplama sadece çağrıldığında
-    // --------------------------------------------------
+    private Vector2Int FindNearestFreeCellTemporary(Vector2Int center, bool[,] temp)
+    {
+        int w = grid.gridWidth;
+        int h = grid.gridHeight;
+
+        for (int r = 1; r < 10; r++)
+        {
+            for (int dx = -r; dx <= r; dx++)
+            {
+                for (int dy = -r; dy <= r; dy++)
+                {
+                    int nx = center.x + dx;
+                    int ny = center.y + dy;
+
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h)
+                        continue;
+
+                    if (!temp[nx, ny])
+                        return new Vector2Int(nx, ny);
+                }
+            }
+        }
+
+        return center;
+    }
+
     public void RecalculateAllPaths()
     {
         if (grid == null) return;
 
+        UpdateIntersectionIfBlocked();
+
         foreach (var s in spawns)
         {
-            s.path = GridPathfinding.FindPath(grid.occupied, s.cell, goalCell);
+            var p1 = GridPathfinding.FindPath(grid.occupied, s.cell, intersectionCell);
+            var p2 = GridPathfinding.FindPath(grid.occupied, intersectionCell, goalCell);
+
+            List<Vector2Int> merged = new List<Vector2Int>();
+
+            if (p1 != null) merged.AddRange(p1);
+
+            if (p2 != null)
+            {
+                if (merged.Count > 0)
+                    merged.RemoveAt(merged.Count - 1);
+
+                merged.AddRange(p2);
+            }
+
+            s.path = merged;
             UpdateSingleLine(s);
         }
     }
-
     public void RecalculateTemporaryPaths(TetrisObject t)
+{
+    if (grid == null || t == null) return;
+
+    bool[,] tempGrid = grid.GetTemporaryGridWith(t);
+
+    // Eğer intersection hücresinde bir blok varsa
+    if (tempGrid[intersectionCell.x, intersectionCell.y])
     {
-        if (grid == null || t == null) return;
-
-        bool[,] tempGrid = grid.GetTemporaryGridWith(t);
-
-        foreach (var s in spawns)
+        intersectionLockedDuringDrag = true;
+        
+        // Eğer Tetris objesi intersection hücresinde değilse, başlangıç pozisyonuna geri dön
+        if (!IsTetrisInIntersectionCell(t))
         {
-            s.path = GridPathfinding.FindPath(tempGrid, s.cell, goalCell);
-            UpdateSingleLine(s);
+            intersectionCell = new Vector2Int(intersectionStartPointCell.x, intersectionStartPointCell.y); // Başlangıç noktasına dön
+            if (intersectionPoint != null)
+            {
+                intersectionPoint.position = new Vector3(
+                    intersectionCell.x * grid.cellSize,
+                    0.2f, // Yüksekliği ayarla
+                    intersectionCell.y * grid.cellSize
+                );
+            }
+        }
+        else
+        {
+            UpdateIntersectionIfBlockedTemporary(tempGrid); // Eğer blok varsa en yakın boş hücreye git
         }
     }
+    else
+    {
+        intersectionPoint.position = intersectionStartPoint.position; // Eğer intersection hücresinde blok yoksa, başlangıç noktasına geri dön
+    }
 
-    // --------------------------------------------------
-    // Çizgi oluşturma
-    // --------------------------------------------------
+    // Path hesaplamalarını yap
+    foreach (var s in spawns)
+    {
+        var p1 = GridPathfinding.FindPath(tempGrid, s.cell, intersectionCell);
+        var p2 = GridPathfinding.FindPath(tempGrid, intersectionCell, goalCell);
+
+        List<Vector2Int> merged = new List<Vector2Int>();
+
+        if (p1 != null) merged.AddRange(p1);
+
+        if (p2 != null)
+        {
+            if (merged.Count > 0)
+                merged.RemoveAt(merged.Count - 1);
+            merged.AddRange(p2);
+        }
+
+        s.path = merged;
+        UpdateSingleLine(s);
+    }
+}
+
+// Tetris objesinin intersection hücresinde olup olmadığını kontrol et
+private bool IsTetrisInIntersectionCell(TetrisObject t)
+{
+    Vector2Int tetrisCell = WorldToCell(t.transform.position);
+    return tetrisCell == intersectionCell;
+}
+
+
+
+
     void CreateLineRenderers()
     {
         foreach (var s in spawns)
@@ -128,11 +249,9 @@ public class PathManager : MonoBehaviour
             lr.widthMultiplier = 0.08f;
             lr.positionCount = 0;
 
-            // 🔥 EnemyWaveManager → SpawnConfig → lineMaterial
             if (s.lineMaterial != null)
-            {
                 lr.material = new Material(s.lineMaterial);
-            }
+
             lr.useWorldSpace = true;
             lr.numCapVertices = 4;
             lr.numCornerVertices = 4;
@@ -141,14 +260,13 @@ public class PathManager : MonoBehaviour
         }
     }
 
-    // --------------------------------------------------
-    // Çizgi güncelleme
-    // --------------------------------------------------
     void UpdateSingleLine(SpawnPoint s)
     {
         if (s.line == null || s.path == null)
         {
-            if (s.line != null) s.line.positionCount = 0;
+            if (s.line != null)
+                s.line.positionCount = 0;
+
             return;
         }
 
@@ -175,18 +293,45 @@ public class PathManager : MonoBehaviour
             Mathf.RoundToInt(pos.z / size)
         );
     }
-    //sadece lock ve drag anı değil upta da çağırmak için
-    public void RefreshTemporaryPathsWithCurrentBlock(TetrisObject t)
+
+
+    void CollectSpawnPointsFromEnemyWaveManager()
     {
-        if (grid == null || t == null) return;
+        spawns.Clear();
 
-        bool[,] tempGrid = grid.GetTemporaryGridWith(t);
-
-        foreach (var s in spawns)
+        if (EnemyWaveManager.instance == null)
         {
-            s.path = GridPathfinding.FindPath(tempGrid, s.cell, goalCell);
-            UpdateSingleLine(s);
+            Debug.LogError("EnemyWaveManager bulunamadı!");
+            return;
         }
+
+        HashSet<Transform> added = new HashSet<Transform>();
+
+        foreach (var wave in EnemyWaveManager.instance.waves)
+        {
+            foreach (var s in wave.spawns)
+            {
+                if (s.spawnTransform == null)
+                    continue;
+
+                if (!added.Add(s.spawnTransform))
+                    continue;
+
+                SpawnPoint sp = new SpawnPoint
+                {
+                    sphere = s.spawnTransform,
+                    lineMaterial = s.lineMaterial
+                };
+
+                spawns.Add(sp);
+            }
+        }
+    }
+
+    void UpdateSpawnCells()
+    {
+        foreach (var s in spawns)
+            s.cell = WorldToCell(s.sphere.position);
     }
 
 
