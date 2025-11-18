@@ -71,7 +71,7 @@ public class ShaderGridMovement : MonoBehaviour
                 TetrisObject t = activeTetris;
                 if (t != null && !t.locked)
                 {
-                   PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+                    PathManager.instance.RecalculateTemporaryPaths(activeTetris);
 
                 }
             }
@@ -110,12 +110,37 @@ public class ShaderGridMovement : MonoBehaviour
         Time.deltaTime * 20f
         );
 
-      PathManager.instance.RecalculateTemporaryPaths(activeTetris);
+        PathManager.instance.RecalculateTemporaryPaths(activeTetris);
 
         planeMaterial.SetFloat("_SphereMaskRadius", 0f);
-        planeMaterial.SetVector("_SphereMaskPosition", new Vector3(activeTetris.transform.position.x, 0f, activeTetris.transform.position.z));
+        Vector3 center = GetBlockCenter(activeTetris);
+        planeMaterial.SetVector("_SphereMaskPosition", center);
+
 
     }
+    private Vector3 GetBlockCenter(TetrisObject t)
+    {
+        Transform cubes = t.transform.GetChild(0);
+
+        Vector3 sum = Vector3.zero;
+        int count = 0;
+
+        foreach (Transform cube in cubes)
+        {
+            sum += cube.position;   // world space cube pozisyonları
+            count++;
+        }
+
+        if (count == 0) return t.transform.position;
+
+        Vector3 center = sum / count;
+
+        // Y düzlemi için sabitle
+        center.y = 0f;
+
+        return center;
+    }
+
 
     public bool[,] GetTemporaryGridWith(TetrisObject t)
     {
