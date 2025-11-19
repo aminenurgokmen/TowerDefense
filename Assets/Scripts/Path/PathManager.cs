@@ -10,10 +10,9 @@ public class PathManager : MonoBehaviour
     public Transform intersectionPoint;
     private Transform intersectionStartPoint;
 
-    [HideInInspector] public Vector2Int goalCell ,intersectionStartPointCell;
+    [HideInInspector] public Vector2Int goalCell;
     public Vector2Int intersectionCell;
-    private bool intersectionLockedDuringDrag = false;
-
+    private Vector2Int originalIntersectionCell; // ⭐ Orijinal intersection pozisyonu
 
     private ShaderGridMovement grid => ShaderGridMovement.instance;
 
@@ -34,10 +33,9 @@ public class PathManager : MonoBehaviour
         if (intersectionPoint != null)
         {
             intersectionCell = WorldToCell(intersectionPoint.position);
+            originalIntersectionCell = intersectionCell; // ⭐ Başlangıç pozisyonunu kaydet
             intersectionStartPoint = intersectionPoint;
-            intersectionStartPointCell = WorldToCell(intersectionStartPoint.position);
         }
-
 
         UpdateSpawnCells();
         RecalculateAllPaths();
@@ -50,7 +48,6 @@ public class PathManager : MonoBehaviour
         if (goalObject != null)
             goalCell = WorldToCell(goalObject.position);
 
-
         UpdateSpawnCells();
     }
 
@@ -58,18 +55,23 @@ public class PathManager : MonoBehaviour
     {
         if (grid == null) return;
 
-        if (!grid.occupied[intersectionCell.x, intersectionCell.y])
-            return;
+        // ⭐ Önce orijinal pozisyona dön
+        intersectionCell = originalIntersectionCell;
 
-        Vector2Int newPos = FindNearestFreeCell(intersectionCell);
-        intersectionCell = newPos;
+        // Eğer orijinal pozisyon blokluysa, en yakın boş hücreyi bul
+        if (grid.occupied[intersectionCell.x, intersectionCell.y])
+        {
+            Vector2Int newPos = FindNearestFreeCell(originalIntersectionCell);
+            intersectionCell = newPos;
+        }
 
+        // Intersection point'i güncelle
         if (intersectionPoint != null)
         {
             intersectionPoint.position = new Vector3(
-                newPos.x * grid.cellSize,
+                intersectionCell.x * grid.cellSize,
                 0.2f,
-                newPos.y * grid.cellSize
+                intersectionCell.y * grid.cellSize
             );
         }
     }
@@ -103,18 +105,23 @@ public class PathManager : MonoBehaviour
 
     private void UpdateIntersectionIfBlockedTemporary(bool[,] tempGrid)
     {
-        if (!tempGrid[intersectionCell.x, intersectionCell.y])
-            return;
+        // ⭐ Geçici hesaplamada da orijinal pozisyondan başla
+        Vector2Int tempIntersection = originalIntersectionCell;
 
-        Vector2Int newPos = FindNearestFreeCellTemporary(intersectionCell, tempGrid);
-        intersectionCell = newPos;
+        if (tempGrid[tempIntersection.x, tempIntersection.y])
+        {
+            tempIntersection = FindNearestFreeCellTemporary(originalIntersectionCell, tempGrid);
+        }
+
+        // ⭐ intersectionCell'i geçici olarak güncelle (ama orijinali koruyoruz)
+        intersectionCell = tempIntersection;
 
         if (intersectionPoint != null)
         {
             intersectionPoint.position = new Vector3(
-                newPos.x * grid.cellSize,
+                intersectionCell.x * grid.cellSize,
                 0.2f,
-                newPos.y * grid.cellSize
+                intersectionCell.y * grid.cellSize
             );
         }
     }
@@ -172,72 +179,37 @@ public class PathManager : MonoBehaviour
             UpdateSingleLine(s);
         }
     }
+
     public void RecalculateTemporaryPaths(TetrisObject t)
-{
-    if (grid == null || t == null) return;
-
-    bool[,] tempGrid = grid.GetTemporaryGridWith(t);
-
-    // Eğer intersection hücresinde bir blok varsa
-    if (tempGrid[intersectionCell.x, intersectionCell.y])
     {
-        intersectionLockedDuringDrag = true;
-        
-        // Eğer Tetris objesi intersection hücresinde değilse, başlangıç pozisyonuna geri dön
-        if (!IsTetrisInIntersectionCell(t))
+        if (grid == null || t == null) return;
+
+        bool[,] tempGrid = grid.GetTemporaryGridWith(t);
+
+        // ⭐ Geçici grid ile intersection'ı güncelle
+        UpdateIntersectionIfBlockedTemporary(tempGrid);
+
+        // Path hesaplamalarını yap
+        foreach (var s in spawns)
         {
-            intersectionCell = new Vector2Int(intersectionStartPointCell.x, intersectionStartPointCell.y); // Başlangıç noktasına dön
-            if (intersectionPoint != null)
+            var p1 = GridPathfinding.FindPath(tempGrid, s.cell, intersectionCell);
+            var p2 = GridPathfinding.FindPath(tempGrid, intersectionCell, goalCell);
+
+            List<Vector2Int> merged = new List<Vector2Int>();
+
+            if (p1 != null) merged.AddRange(p1);
+
+            if (p2 != null)
             {
-                intersectionPoint.position = new Vector3(
-                    intersectionCell.x * grid.cellSize,
-                    0.2f, // Yüksekliği ayarla
-                    intersectionCell.y * grid.cellSize
-                );
+                if (merged.Count > 0)
+                    merged.RemoveAt(merged.Count - 1);
+                merged.AddRange(p2);
             }
-        }
-        else
-        {
-            UpdateIntersectionIfBlockedTemporary(tempGrid); // Eğer blok varsa en yakın boş hücreye git
+
+            s.path = merged;
+            UpdateSingleLine(s);
         }
     }
-    else
-    {
-        intersectionPoint.position = intersectionStartPoint.position; // Eğer intersection hücresinde blok yoksa, başlangıç noktasına geri dön
-    }
-
-    // Path hesaplamalarını yap
-    foreach (var s in spawns)
-    {
-        var p1 = GridPathfinding.FindPath(tempGrid, s.cell, intersectionCell);
-        var p2 = GridPathfinding.FindPath(tempGrid, intersectionCell, goalCell);
-
-        List<Vector2Int> merged = new List<Vector2Int>();
-
-        if (p1 != null) merged.AddRange(p1);
-
-        if (p2 != null)
-        {
-            if (merged.Count > 0)
-                merged.RemoveAt(merged.Count - 1);
-            merged.AddRange(p2);
-        }
-
-        s.path = merged;
-        UpdateSingleLine(s);
-    }
-}
-
-// Tetris objesinin intersection hücresinde olup olmadığını kontrol et
-private bool IsTetrisInIntersectionCell(TetrisObject t)
-{
-    Vector2Int tetrisCell = WorldToCell(t.transform.position);
-    return tetrisCell == intersectionCell;
-}
-
-
-
-
     void CreateLineRenderers()
     {
         foreach (var s in spawns)
@@ -294,7 +266,6 @@ private bool IsTetrisInIntersectionCell(TetrisObject t)
         );
     }
 
-
     void CollectSpawnPointsFromEnemyWaveManager()
     {
         spawns.Clear();
@@ -333,7 +304,6 @@ private bool IsTetrisInIntersectionCell(TetrisObject t)
         foreach (var s in spawns)
             s.cell = WorldToCell(s.sphere.position);
     }
-
 
     [System.Serializable]
     public class SpawnPoint
