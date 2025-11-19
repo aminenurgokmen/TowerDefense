@@ -46,7 +46,30 @@ public static class GridPathfinding
                 Vector2Int pos = nb.pos;
                 float cost = nb.cost;
 
-                if (occupied[pos.x, pos.y]) continue; // bloklu hücre
+                if (pos.x > current.x)
+                {
+                    // Bu hücreyi işlenmiş kabul edip, bu branch'i kapatıyoruz
+                    closed.Add(pos);
+                    continue;
+                }
+                // Hücre doluysa geçme
+                if (occupied[pos.x, pos.y]) continue;
+
+                // ---- 🔥 Diagonal geçiş kontrolü (corner cutting fix) ----
+                int dx = pos.x - current.x;
+                int dy = pos.y - current.y;
+
+                if (dx != 0 && dy != 0) // diagonal ise
+                {
+                    // sağ-sol dik komşular blokluysa diyagonal geçme
+                    bool block1 = occupied[current.x + dx, current.y];
+                    bool block2 = occupied[current.x, current.y + dy];
+
+                    if (block1 || block2)
+                        continue; // diyagonal geçiş yasak
+                }
+
+                // Closed list kontrolü
                 if (closed.Contains(pos)) continue;
 
                 float tentativeG = gScore[current] + cost;
@@ -60,7 +83,7 @@ public static class GridPathfinding
                     continue;
                 }
 
-                // daha iyi yol bulundu
+                // Daha iyi yol bulundu
                 cameFrom[pos] = current;
                 gScore[pos] = tentativeG;
                 fScore[pos] = tentativeG + Heuristic(pos, goal);
@@ -69,6 +92,30 @@ public static class GridPathfinding
 
         return null; // yol bulunamadı
     }
+
+    // foreach (var nb in GetNeighborsWithCosts(current, width, height))
+    //         {
+    //             Vector2Int pos = nb.pos;
+    //             float cost = nb.cost;
+
+    //             if (occupied[pos.x, pos.y]) continue; // bloklu hücre
+    //             if (closed.Contains(pos)) continue;
+
+    //             float tentativeG = gScore[current] + cost;
+
+    //             if (!open.Contains(pos))
+    //             {
+    //                 open.Add(pos);
+    //             }
+    //             else if (tentativeG >= gScore.GetValueOrDefault(pos, Mathf.Infinity))
+    //             {
+    //                 continue;
+    //             }
+    
+    //             cameFrom[pos] = current;
+    //             gScore[pos] = tentativeG;
+    //             fScore[pos] = tentativeG + Heuristic(pos, goal);
+    //         }
 
     // Manhattan kullanılabilir ama diagonal olduğu için octile heuristic daha iyi
     private static float Heuristic(Vector2Int a, Vector2Int b)
