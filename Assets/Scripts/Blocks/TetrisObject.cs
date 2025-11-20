@@ -23,9 +23,6 @@ public class TetrisObject : MonoBehaviour
         int gridHeight = mover.gridHeight;
         float cellSize = mover.cellSize;
 
-        // -----------------------------
-        // 1) Parent pozisyonunu snap et
-        // -----------------------------
         Vector3 p = transform.position;
         int px = Mathf.RoundToInt(p.x / cellSize);
         int py = Mathf.RoundToInt(p.z / cellSize);
@@ -33,9 +30,6 @@ public class TetrisObject : MonoBehaviour
         Vector3 snapped = new Vector3(px * cellSize, p.y, py * cellSize);
         transform.position = snapped;
 
-        // -----------------------------
-        // 2) Child hücrelerini hesapla
-        // -----------------------------
         previousCells.Clear();
         Transform cubesParent = transform.GetChild(0);
         // hiç buraya girmez bile gridmath de bu sınırları hesaplıyo zaten
@@ -55,9 +49,6 @@ public class TetrisObject : MonoBehaviour
             previousCells.Add(new Vector2Int(x, y));
         }
 
-        // -----------------------------
-        // 3) Occupied kontrolü 
-        // -----------------------------
         foreach (var cell in previousCells)
         {
             if (mover.occupied[cell.x, cell.y])
@@ -67,9 +58,6 @@ public class TetrisObject : MonoBehaviour
                 return;
             }
         }
-        // -----------------------------
-        // 4) Lock işlemini uygula
-        // -----------------------------
         locked = true;
         SetColor(visualMaterial);
         SetLayer(gameObject, 0);
@@ -79,16 +67,12 @@ public class TetrisObject : MonoBehaviour
 
         UIManager.instance?.RemoveCardByID(tetrisID);
 
-        // -----------------------------
-        // 5) Occupied yaz
-        // -----------------------------
         foreach (var cell in previousCells)
         {
             mover.occupied[cell.x, cell.y] = true;
             Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
         }
         PathManager.instance.RecalculateAllPaths();
-
     }
 
     void SetColor(Material mat)

@@ -1,0 +1,113 @@
+using UnityEngine;
+
+public class TurretObject : MonoBehaviour
+{
+    public float heightOffset = 0.5f;
+    public bool locked = false;
+    public Material ghostMaterial;
+    public Material visualMaterial;
+    private LineRenderer rangeIndicator; // 🆕
+    private Turrets turretScript; // 🆕
+
+    void Start()
+    {
+        SetColor(ghostMaterial);
+        SetLayer(gameObject, 6); // Drag için Layer 6
+        
+        // 🆕 Range indicator'ı al veya oluştur
+        turretScript = GetComponent<Turrets>();
+        if (turretScript != null && turretScript.rangeIndicator != null)
+        {
+            rangeIndicator = turretScript.rangeIndicator;
+            rangeIndicator.enabled = true; // Başlangıçta göster
+        }
+    }
+
+    void Update()
+    {
+        // A tuşu ile place
+        if (Input.GetKeyDown(KeyCode.A) && !locked)
+        {
+            LockOnGrid();
+        }
+    }
+
+    public void LockOnGrid()
+    {
+        if (locked) return;
+
+        ShaderGridMovement mover = ShaderGridMovement.instance;
+        float cellSize = mover.cellSize;
+
+        // Pozisyonu snap et
+        Vector3 p = transform.position;
+        int x = Mathf.RoundToInt(p.x / cellSize);
+        int y = Mathf.RoundToInt(p.z / cellSize);
+
+        // Grid sınırları kontrolü
+        if (x < 0 || y < 0 || x >= mover.gridWidth || y >= mover.gridHeight)
+        {
+            Debug.Log("❌ Taret grid dışında! Lock iptal.");
+            return;
+        }
+
+        // ✅ SADECE occupied olan yerlere (tetris blokları) yerleştirilebilir
+        if (!mover.occupied[x, y])
+        {
+            Debug.Log($"❌ {x},{y} boş! Sadece tetris bloklarının üstüne yerleştirebilirsin.");
+            return;
+        }
+
+        // ❌ Zaten taret varsa yerleştirme
+        if (mover.hasTurret != null && mover.hasTurret[x, y])
+        {
+            Debug.Log($"❌ {x},{y} zaten bir taret var!");
+            return;
+        }
+
+        // Y pozisyonunu yükselt (bloğun üstünde durması için)
+        Vector3 snapped = new Vector3(x * cellSize, heightOffset, y * cellSize);
+        transform.position = snapped;
+
+        // Lock işlemi
+        locked = true;
+        SetColor(visualMaterial);
+        SetLayer(gameObject, 0);
+
+        // Taret grid'ini güncelle
+        if (mover.hasTurret == null)
+        {
+            mover.hasTurret = new bool[mover.gridWidth, mover.gridHeight];
+        }
+        mover.hasTurret[x, y] = true;
+
+        Debug.Log($"✅ Taret {x},{y} konumuna yerleştirildi.");
+
+        // Active turret'i temizle
+        if (TurretController.instance != null)
+        {
+            TurretController.instance.ClearActiveTurret();
+        }
+    }
+
+    void SetColor(Material mat)
+    {
+        var rend = GetComponent<Renderer>();
+        if (rend != null)
+            rend.material = mat;
+
+        foreach (Transform child in transform)
+        {
+            var childRend = child.GetComponent<Renderer>();
+            if (childRend != null)
+                childRend.material = mat;
+        }
+    }
+
+    void SetLayer(GameObject obj, int layer)
+    {
+        obj.layer = layer;
+        foreach (Transform child in obj.transform)
+            SetLayer(child.gameObject, layer);
+    }
+}

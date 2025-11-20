@@ -235,6 +235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6354496756072245705}
   - component: {fileID: 8235323684710170302}
+  - component: {fileID: 8698678251308558779}
   m_Layer: 0
   m_Name: Turret
   m_TagString: Untagged
@@ -251,7 +252,7 @@ Transform:
   m_GameObject: {fileID: 5146683242053972790}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.25, y: 1.02, z: 0.61}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -277,8 +278,24 @@ MonoBehaviour:
   turretHead: {fileID: 6862257898702570016}
   firePoint: {fileID: 8259490657286829304}
   projectilePrefab: {fileID: 7415635901061518174, guid: c3475dd8409db01469eaa827216ad738, type: 3}
-  rangeIndicator: {fileID: 0}
-  rangeColor: {r: 1, g: 1, b: 1, a: 0.3}
+  rangeIndicator: {fileID: 6532245024060904786, guid: 2727dd621c44391419c9019bbe462db9, type: 3}
+  rangeColor: {r: 1, g: 0, b: 0, a: 0.3}
+--- !u!114 &8698678251308558779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5146683242053972790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e298b04fc002a464682b26d4d01e2fb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurretObject
+  heightOffset: 1
+  locked: 0
+  ghostMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
+  visualMaterial: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
 --- !u!1 &7163452714526882381
 GameObject:
   m_ObjectHideFlags: 0

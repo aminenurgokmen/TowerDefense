@@ -6,7 +6,6 @@ public class TurretSpawner : MonoBehaviour
     
     [Header("Tower Settings")]
     public GameObject towerPrefab;
-    public Vector3 spawnPosition = new Vector3(5f, 0f, 5f);
     public KeyCode spawnKey = KeyCode.Q;
     
     [Header("Spawn Limits")]
@@ -31,7 +30,6 @@ public class TurretSpawner : MonoBehaviour
     {
         if (towerPrefab == null)
         {
-            Debug.LogError("Tower prefab atanmamış!");
             return;
         }
 
@@ -41,29 +39,16 @@ public class TurretSpawner : MonoBehaviour
             return;
         }
 
-        GameObject tower = Instantiate(towerPrefab, spawnPosition, Quaternion.identity);
-        towersSpawned++;
-        
-        Debug.Log($"Kule yerleştirildi! ({towersSpawned}/{maxTowers})");
-    }
-
-    public void SpawnTowerAt(Vector3 position)
-    {
-        if (towerPrefab == null)
+        // TurretController üzerinden spawn et
+        if (TurretController.instance != null)
         {
-            Debug.LogError("Tower prefab atanmamış!");
-            return;
+            TurretController.instance.SpawnTurret(towerPrefab);
+            towersSpawned++;
+            Debug.Log($"Kule çağrıldı ({towersSpawned}/{maxTowers})");
         }
-
-        if (!unlimitedSpawns && towersSpawned >= maxTowers)
+        else
         {
-            Debug.Log($"Maksimum kule sayısına ulaşıldı ({maxTowers})");
-            return;
+            Debug.LogError("TurretController bulunamadı!");
         }
-
-        GameObject tower = Instantiate(towerPrefab, position, Quaternion.identity);
-        towersSpawned++;
-        
-        Debug.Log($"Kule yerleştirildi! ({towersSpawned}/{maxTowers})");
     }
 }

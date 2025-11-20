@@ -11,6 +11,17 @@ public class BlockController : MonoBehaviour
 
     public void SpawnSpecificBlock(GameObject prefab)
     {
+        // 🔥 Eğer sahnede turret varsa onu da sil
+        if (TurretController.instance != null && TurretController.instance.CurrentTurret != null)
+        {
+            TurretObject turret = TurretController.instance.CurrentTurret.GetComponent<TurretObject>();
+            if (turret != null && !turret.locked)
+            {
+                Destroy(TurretController.instance.CurrentTurret);
+                TurretController.instance.ClearActiveTurret();
+            }
+        }
+
         if (currentBlock != null)
         {
             TetrisObject last = currentBlock.GetComponent<TetrisObject>();

@@ -1,0 +1,57 @@
+using UnityEngine;
+
+public class TurretController : MonoBehaviour
+{
+    public static TurretController instance;
+    public GameObject currentTurret;
+
+    void Awake()
+    {
+        instance = this;
+    }
+
+    public void SpawnTurret(GameObject prefab)
+    {
+        // 🔥 Eğer sahnede tetris varsa onu da sil
+        if (BlockController.instance != null && BlockController.instance.CurrentBlock != null)
+        {
+            TetrisObject tetris = BlockController.instance.CurrentBlock.GetComponent<TetrisObject>();
+            if (tetris != null && !tetris.locked)
+            {
+                Destroy(BlockController.instance.CurrentBlock);
+            }
+        }
+
+        // Eğer mevcut bir turret varsa ve locked değilse, onu sil
+        if (currentTurret != null)
+        {
+            TurretObject lastTurret = currentTurret.GetComponent<TurretObject>();
+            if (lastTurret != null && !lastTurret.locked)
+                Destroy(currentTurret);
+        }
+
+        // Yeni turret oluştur
+        Vector3 spawnPos = new Vector3(3, 0.5f, 3);
+        currentTurret = Instantiate(prefab, spawnPos, Quaternion.identity);
+
+        TurretObject turretObj = currentTurret.GetComponent<TurretObject>();
+
+        // ShaderGridMovement'e active turret olarak ata
+        if (ShaderGridMovement.instance != null)
+        {
+            ShaderGridMovement.instance.SetActiveTurret(turretObj);
+        }
+    }
+
+    public void ClearActiveTurret()
+    {
+        currentTurret = null;
+        
+        if (ShaderGridMovement.instance != null)
+        {
+            ShaderGridMovement.instance.SetActiveTurret(null);
+        }
+    }
+
+    public GameObject CurrentTurret => currentTurret;
+}

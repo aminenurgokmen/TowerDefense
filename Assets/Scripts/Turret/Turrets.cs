@@ -20,11 +20,13 @@ public class Turrets : MonoBehaviour
     private Transform currentTarget;
     private float fireTimer;
     private List<Transform> enemiesInRange = new List<Transform>();
+    private TurretObject turretObject;
 
     void Start()
     {
         fireTimer = 0f;
-        
+        turretObject = GetComponent<TurretObject>();
+
         // Range indicator setup
         if (rangeIndicator != null)
         {
@@ -34,6 +36,8 @@ public class Turrets : MonoBehaviour
 
     void Update()
     {
+        if (turretObject == null || !turretObject.locked) return;
+        
         UpdateEnemiesInRange();
         AcquireTarget();
         

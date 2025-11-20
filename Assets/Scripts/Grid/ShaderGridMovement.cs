@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class ShaderGridMovement : MonoBehaviour
 {
     public static ShaderGridMovement instance;
@@ -11,147 +10,146 @@ public class ShaderGridMovement : MonoBehaviour
     private Plane groundPlane;
     private bool isDragging = false;
     private TetrisObject activeTetris;
+    private TurretObject activeTurret;
     public bool[,] occupied;
+    public bool[,] hasTurret; // 🆕 Taret grid'i
     public Material planeMaterial;
-
 
     void Awake()
     {
         instance = this;
         occupied = new bool[gridWidth, gridHeight];
+        hasTurret = new bool[gridWidth, gridHeight]; // 🆕 Taret grid'ini de başlat
     }
+
     void Start()
     {
-
         if (mainCamera == null)
             mainCamera = Camera.main;
         groundPlane = new Plane(Vector3.up, Vector3.zero);
     }
 
-
     void Update()
     {
-        if (activeTetris == null)
-            return;
-        HandleDrag();
+        if (activeTetris != null || activeTurret != null)
+        {
+            HandleDrag();
+        }
     }
-
 
     public void SetActiveTetris(TetrisObject tetris)
     {
         activeTetris = tetris;
+        activeTurret = null;
     }
 
+    public void SetActiveTurret(TurretObject turret)
+    {
+        activeTurret = turret;
+        activeTetris = null;
+    }
 
     void HandleDrag()
     {
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
-
         if (Input.GetMouseButtonDown(0))
         {
-
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6))
             {
-                if (hit.collider.transform.root.gameObject == activeTetris.gameObject)
+                if (activeTetris != null && hit.collider.transform.root.gameObject == activeTetris.gameObject)
+                {
+                    isDragging = true;
+                }
+                else if (activeTurret != null && hit.collider.transform.root.gameObject == activeTurret.gameObject)
                 {
                     isDragging = true;
                 }
             }
         }
 
-
         if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
-            if (Input.GetMouseButtonUp(0))
+
+            if (activeTetris != null && !activeTetris.locked)
             {
-                isDragging = false;
-
-                TetrisObject t = activeTetris;
-                if (t != null && !t.locked)
-                {
-                    PathManager.instance.RecalculateTemporaryPaths(activeTetris);
-
-                }
+                PathManager.instance.RecalculateTemporaryPaths(activeTetris);
             }
-
+            
+            // 🔴 Turret için shader'ı kapat
+            if (activeTurret != null)
+            {
+                planeMaterial.SetFloat("_SphereMaskRadius", -5f);
+            }
         }
-
 
         if (!isDragging)
         {
             planeMaterial.SetFloat("_SphereMaskRadius", -5f);
-
             return;
         }
-
 
         if (!groundPlane.Raycast(ray, out float enter))
             return;
 
-
         Vector3 hitPoint = ray.GetPoint(enter);
-
-
         int x = Mathf.RoundToInt(hitPoint.x / cellSize);
         int y = Mathf.RoundToInt(hitPoint.z / cellSize);
 
+        if (activeTetris != null)
+        {
+            GridMath.ClampToGrid(activeTetris, ref x, ref y, gridWidth, gridHeight, cellSize);
+            Vector3 target = new Vector3(x * cellSize, activeTetris.heightOffset, y * cellSize);
+            activeTetris.transform.position = Vector3.Lerp(activeTetris.transform.position, target, Time.deltaTime * 20f);
 
-        GridMath.ClampToGrid(activeTetris, ref x, ref y, gridWidth, gridHeight, cellSize);
+            PathManager.instance.RecalculateTemporaryPaths(activeTetris);
 
+            planeMaterial.SetFloat("_SphereMaskRadius", 0f);
+            Vector3 center = GetBlockCenter(activeTetris);
+            planeMaterial.SetVector("_SphereMaskPosition", center);
+        }
+        else if (activeTurret != null)
+        {
+            x = Mathf.Clamp(x, 0, gridWidth - 1);
+            y = Mathf.Clamp(y, 0, gridHeight - 1);
 
-        Vector3 target = new Vector3(x * cellSize, activeTetris.heightOffset, y * cellSize);
+            Vector3 target = new Vector3(x * cellSize, activeTurret.heightOffset, y * cellSize);
+            activeTurret.transform.position = Vector3.Lerp(activeTurret.transform.position, target, Time.deltaTime * 20f);
 
-
-        activeTetris.transform.position = Vector3.Lerp(
-        activeTetris.transform.position,
-        target,
-        Time.deltaTime * 20f
-        );
-
-        PathManager.instance.RecalculateTemporaryPaths(activeTetris);
-
-        planeMaterial.SetFloat("_SphereMaskRadius", 0f);
-        Vector3 center = GetBlockCenter(activeTetris);
-        planeMaterial.SetVector("_SphereMaskPosition", center);
-
-
+            planeMaterial.SetFloat("_SphereMaskRadius", 0f);
+            planeMaterial.SetVector("_SphereMaskPosition", new Vector3(x * cellSize, 0f, y * cellSize));
+        }
     }
+
     private Vector3 GetBlockCenter(TetrisObject t)
     {
         Transform cubes = t.transform.GetChild(0);
-
         Vector3 sum = Vector3.zero;
         int count = 0;
 
         foreach (Transform cube in cubes)
         {
-            sum += cube.position;   // world space cube pozisyonları
+            sum += cube.position;
             count++;
         }
 
         if (count == 0) return t.transform.position;
 
         Vector3 center = sum / count;
-
-        // Y düzlemi için sabitle
         center.y = 0f;
 
         return center;
     }
-
 
     public bool[,] GetTemporaryGridWith(TetrisObject t)
     {
         int w = gridWidth;
         int h = gridHeight;
 
-        // 🔹 orijinal occupied dizisini kopyala
         bool[,] temp = new bool[w, h];
         System.Array.Copy(occupied, temp, occupied.Length);
 
-        // 🔹 aktif tetris blok hücrelerini geçici doldur
         Transform cubes = t.transform.GetChild(0);
         foreach (Transform cube in cubes)
         {
@@ -165,5 +163,4 @@ public class ShaderGridMovement : MonoBehaviour
 
         return temp;
     }
-
 }
