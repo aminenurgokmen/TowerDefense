@@ -38,8 +38,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 170.05899, y: -888.36066}
-  m_SizeDelta: {x: -340.117, y: -1776.722}
+  m_AnchoredPosition: {x: 600.00006, y: -399.99994}
+  m_SizeDelta: {x: -1199.9999, y: -800.0001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1159471812627806652
 CanvasRenderer:
@@ -97,7 +97,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: -212.8
+  m_Spacing: -300
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0

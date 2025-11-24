@@ -76,7 +76,7 @@ public class ShaderGridMovement : MonoBehaviour
             {
                 PathManager.instance.RecalculateTemporaryPaths(activeTetris);
             }
-            
+
             // 🔴 Turret için shader'ı kapat
             if (activeTurret != null)
             {
@@ -163,4 +163,30 @@ public class ShaderGridMovement : MonoBehaviour
 
         return temp;
     }
+
+
+    private void OnDrawGizmos()
+    {
+        if (gridWidth <= 0 || gridHeight <= 0)
+            return;
+
+        Gizmos.color = Color.yellow;
+        Vector3 originOffset = new Vector3(-0.5f, 0f, -0.5f);
+        // Dikey çizgiler
+        for (int x = 0; x <= gridWidth; x++)
+        {
+            Vector3 start = originOffset + new Vector3(x * cellSize, 0f, 0f);
+            Vector3 end = originOffset + new Vector3(x * cellSize, 0f, gridHeight * cellSize);
+            Gizmos.DrawLine(start, end);
+        }
+
+        // Yatay çizgiler
+        for (int y = 0; y <= gridHeight; y++)
+        {
+            Vector3 start = originOffset + new Vector3(0f, 0f, y * cellSize);
+            Vector3 end = originOffset + new Vector3(gridWidth * cellSize, 0f, y * cellSize);
+            Gizmos.DrawLine(start, end);
+        }
+    }
+
 }

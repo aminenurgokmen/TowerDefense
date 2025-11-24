@@ -126,7 +126,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BackgroundColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BaseColor: {r: 0.5865754, g: 0.7075472, b: 0.57071024, a: 1}
+    - _BaseColor: {r: 0.8113208, g: 0.43538025, b: 0.22579211, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GridColor: {r: 0.32602683, g: 0.2995728, b: 0.41509432, a: 1}
@@ -134,7 +134,7 @@ Material:
     - _LineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SphereMaskActorPosition: {r: 0, g: 0, b: 0, a: 0}
-    - _SphereMaskPosition: {r: 7.2508583, g: 0, b: 4.2508016, a: 0}
+    - _SphereMaskPosition: {r: 19, g: 0, b: 8, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5603516738045634011
