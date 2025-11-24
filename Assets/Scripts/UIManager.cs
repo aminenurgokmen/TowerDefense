@@ -87,4 +87,14 @@ public class UIManager : MonoBehaviour
         public Button button;
         public Image icon;
     }
+
+    public void ReactivateCard(int tetrisID)
+    {
+        var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
+        if (card != null)
+        {
+            card.button.interactable = true;
+            card.button.gameObject.SetActive(true);
+        }
+    }
 }

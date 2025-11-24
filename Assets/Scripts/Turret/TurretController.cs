@@ -18,7 +18,9 @@ public class TurretController : MonoBehaviour
             TetrisObject tetris = BlockController.instance.CurrentBlock.GetComponent<TetrisObject>();
             if (tetris != null && !tetris.locked)
             {
+                int id = tetris.tetrisID;          // Hangi kart olduğunu al
                 Destroy(BlockController.instance.CurrentBlock);
+                UIManager.instance.ReactivateCard(id);   // UI kartını tekrar aktif et
             }
         }
 

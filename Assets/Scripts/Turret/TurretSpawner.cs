@@ -11,7 +11,8 @@ public class TurretSpawner : MonoBehaviour
     [Header("Spawn Limits")]
     public bool unlimitedSpawns = false;
     public int maxTowers = 5;
-    private int towersSpawned = 0;
+    [HideInInspector]
+    public int towersSpawned = 0;
 
     void Awake()
     {
@@ -43,7 +44,6 @@ public class TurretSpawner : MonoBehaviour
         if (TurretController.instance != null)
         {
             TurretController.instance.SpawnTurret(towerPrefab);
-            towersSpawned++;
             Debug.Log($"Kule çağrıldı ({towersSpawned}/{maxTowers})");
         }
         else

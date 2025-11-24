@@ -83,6 +83,8 @@ public class TurretObject : MonoBehaviour
 
         Debug.Log($"✅ Taret {x},{y} konumuna yerleştirildi.");
 
+        TurretSpawner.instance.towersSpawned++;
+
         // Active turret'i temizle
         if (TurretController.instance != null)
         {
