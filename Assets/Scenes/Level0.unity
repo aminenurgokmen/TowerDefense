@@ -592,6 +592,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
+--- !u!114 &320128809 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 605553275569714442, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &328205874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -650,15 +661,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: turretDatas.Array.data[0].cost
-      value: 0
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: turretDatas.Array.data[1].cost
-      value: 0
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: turretDatas.Array.data[2].cost
-      value: 0
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: tetrisDatas.Array.data[1].tetrisID
@@ -669,9 +680,21 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: turretDatas.Array.data[0].costText
+      value: 
+      objectReference: {fileID: 1963844643}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: turretDatas.Array.data[1].costText
+      value: 
+      objectReference: {fileID: 1927234436}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: turretDatas.Array.data[1].turretID
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: turretDatas.Array.data[2].costText
+      value: 
+      objectReference: {fileID: 320128809}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: turretDatas.Array.data[2].turretID
       value: 2
@@ -5345,6 +5368,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb102d33a14c19c408705f9489a350ee, type: 3}
+--- !u!114 &1927234436 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6685942566543360845, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1943068581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5438,6 +5472,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
+--- !u!114 &1963844643 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3412409041273788259, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1964668593
 PrefabInstance:
   m_ObjectHideFlags: 0
