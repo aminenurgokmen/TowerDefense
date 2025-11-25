@@ -2,13 +2,21 @@ using UnityEngine;
 
 public class CamController : MonoBehaviour
 {
+    public static CamController instance;
     public float dragSpeed = 0.25f;
 
     private bool isDragging = false;
-    private Vector3 lastMousePos;
-
+    public bool canMove = true;
+    [HideInInspector] public Vector3 lastMousePos;
+    [HideInInspector] public Vector3 delta;
+    void Awake()
+    {
+        instance = this;
+    }
     void Update()
     {
+        if (!canMove) return;
+
         if (Input.GetMouseButtonDown(0))
         {
             isDragging = true;
@@ -22,7 +30,7 @@ public class CamController : MonoBehaviour
 
         if (isDragging)
         {
-            Vector3 delta = Input.mousePosition - lastMousePos;
+            delta = Input.mousePosition - lastMousePos;
 
             // Kameranın sağ ve ileri vektörlerini al
             Vector3 camRight = transform.right;

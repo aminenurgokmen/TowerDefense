@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEditor; 
+using UnityEditor;
 
 public class ShaderGridMovement : MonoBehaviour
 {
@@ -57,6 +57,8 @@ public class ShaderGridMovement : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
+            CamController.instance.lastMousePos = Input.mousePosition;
+
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6))
             {
                 if (activeTetris != null && hit.collider.transform.root.gameObject == activeTetris.gameObject)
@@ -67,12 +69,21 @@ public class ShaderGridMovement : MonoBehaviour
                 {
                     isDragging = true;
                 }
+                CamController.instance.canMove = false;
+
             }
+            else
+            {
+                CamController.instance.canMove = true;
+            }
+
         }
 
         if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
+            // CamController.instance.canMove = false;
+
 
             if (activeTetris != null && !activeTetris.locked)
             {
@@ -94,6 +105,9 @@ public class ShaderGridMovement : MonoBehaviour
 
         if (!groundPlane.Raycast(ray, out float enter))
             return;
+
+        
+            CamController.instance.delta = Input.mousePosition -  CamController.instance.lastMousePos;
 
         Vector3 hitPoint = ray.GetPoint(enter);
         int x = Mathf.RoundToInt(hitPoint.x / cellSize);
@@ -167,50 +181,50 @@ public class ShaderGridMovement : MonoBehaviour
     }
 
 
-   private void OnDrawGizmos()
-{
-    if (gridWidth <= 0 || gridHeight <= 0)
-        return;
-
-    Gizmos.color = Color.yellow;
-
-    Vector3 originOffset = new Vector3(-0.5f, 0f, -0.5f);
-
-    // 🔹 Çizgiler
-    for (int x = 0; x <= gridWidth; x++)
+    private void OnDrawGizmos()
     {
-        Vector3 start = originOffset + new Vector3(x * cellSize, 0f, 0f);
-        Vector3 end = originOffset + new Vector3(x * cellSize, 0f, gridHeight * cellSize);
-        Gizmos.DrawLine(start, end);
-    }
+        if (gridWidth <= 0 || gridHeight <= 0)
+            return;
 
-    for (int y = 0; y <= gridHeight; y++)
-    {
-        Vector3 start = originOffset + new Vector3(0f, 0f, y * cellSize);
-        Vector3 end = originOffset + new Vector3(gridWidth * cellSize, 0f, y * cellSize);
-        Gizmos.DrawLine(start, end);
-    }
+        Gizmos.color = Color.yellow;
 
-    // 🔥 Hücrelerin içine X,Y yazmak
-    Handles.color = Color.white;
-    GUIStyle style = new GUIStyle();
-    style.normal.textColor = Color.white;
-    style.fontSize = 12;
+        Vector3 originOffset = new Vector3(-0.5f, 0f, -0.5f);
 
-    for (int x = 0; x < gridWidth; x++)
-    {
-        for (int y = 0; y < gridHeight; y++)
+        // 🔹 Çizgiler
+        for (int x = 0; x <= gridWidth; x++)
         {
-            Vector3 cellCenter = originOffset + new Vector3(
-                x * cellSize + cellSize * 0.5f,
-                0.01f,
-                y * cellSize + cellSize * 0.5f
-            );
-if (!hideNumbersInEditor) return;
-            Handles.Label(cellCenter, $"{x},{y}", style);
+            Vector3 start = originOffset + new Vector3(x * cellSize, 0f, 0f);
+            Vector3 end = originOffset + new Vector3(x * cellSize, 0f, gridHeight * cellSize);
+            Gizmos.DrawLine(start, end);
+        }
+
+        for (int y = 0; y <= gridHeight; y++)
+        {
+            Vector3 start = originOffset + new Vector3(0f, 0f, y * cellSize);
+            Vector3 end = originOffset + new Vector3(gridWidth * cellSize, 0f, y * cellSize);
+            Gizmos.DrawLine(start, end);
+        }
+
+        // 🔥 Hücrelerin içine X,Y yazmak
+        // Handles.color = Color.white;
+        GUIStyle style = new GUIStyle();
+        style.normal.textColor = Color.white;
+        style.fontSize = 12;
+
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                Vector3 cellCenter = originOffset + new Vector3(
+                    x * cellSize + cellSize * 0.5f,
+                    0.01f,
+                    y * cellSize + cellSize * 0.5f
+                );
+                if (!hideNumbersInEditor) return;
+                //  Handles.Label(cellCenter, $"{x},{y}", style);
+            }
         }
     }
-}
 
 
 }

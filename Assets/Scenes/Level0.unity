@@ -1029,6 +1029,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eb102d33a14c19c408705f9489a350ee, type: 3}
   m_PrefabInstance: {fileID: 296317574}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &350835006 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8120132516189082934, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+  m_PrefabInstance: {fileID: 1103575321220853557}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &374947016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 942762337184432749, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
@@ -2991,6 +2996,22 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7136046785847711948, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
   m_PrefabInstance: {fileID: 1103575321220853557}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1174633695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350835006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3096c4607e4feed40b97451b756b6319, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CamController
+  dragSpeed: 0.25
+  canMove: 1
+  lastMousePos: {x: 0, y: 0, z: 0}
+  delta: {x: 0, y: 0, z: 0}
 --- !u!1001 &1248708603
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6019,7 +6040,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8120132516189082934, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1174633695}
   m_SourcePrefab: {fileID: 100100000, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
 --- !u!1001 &4464451604234474283
 PrefabInstance:
