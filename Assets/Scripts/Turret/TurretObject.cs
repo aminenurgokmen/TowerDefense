@@ -6,8 +6,8 @@ public class TurretObject : MonoBehaviour
     public bool locked = false;
     public Material ghostMaterial;
     public Material visualMaterial;
-    private LineRenderer rangeIndicator; // 🆕
-    private Turrets turretScript; // 🆕
+    private LineRenderer rangeIndicator;
+    private Turrets turretScript;
     public int turretID;
     public int cost;
 
@@ -16,7 +16,7 @@ public class TurretObject : MonoBehaviour
         SetColor(ghostMaterial);
         SetLayer(gameObject, 6); // Drag için Layer 6
         
-        // 🆕 Range indicator'ı al veya oluştur
+        // Range indicator'ı al veya oluştur
         turretScript = GetComponent<Turrets>();
         if (turretScript != null && turretScript.rangeIndicator != null)
         {
@@ -61,6 +61,13 @@ public class TurretObject : MonoBehaviour
             return;
         }
 
+        // 🆕 OBSTACLE KONTROLÜ - Eğer bu hücre obstacle tarafından doldurulmuşsa yerleştirme
+        if (IsObstacleCell(x, y))
+        {
+            Debug.Log($"❌ {x},{y} bir obstacle! Sadece lock edilmiş tetris bloklarına yerleştirebilirsin.");
+            return;
+        }
+
         // ❌ Zaten taret varsa yerleştirme
         if (mover.hasTurret != null && mover.hasTurret[x, y])
         {
@@ -85,10 +92,15 @@ public class TurretObject : MonoBehaviour
         mover.hasTurret[x, y] = true;
 
         Debug.Log($"✅ Taret {x},{y} konumuna yerleştirildi.");
-           if (transform.childCount > 1)
+        
+        if (transform.childCount > 1)
             transform.GetChild(2).gameObject.SetActive(false);
 
-  //      TurretSpawner.instance.towersSpawned++;
+        // 🆕 BURAYA EKLE - Kartı tekrar aktif et
+        if (UIManager.instance != null)
+        {
+            UIManager.instance.ReactivateTurretCard(turretID);
+        }
 
         // Active turret'i temizle
         if (TurretController.instance != null)
@@ -98,6 +110,37 @@ public class TurretObject : MonoBehaviour
 
         MoneyManager.instance.money -= cost;
         MoneyManager.instance.UpdateUI();
+    }
+
+    // 🆕 Bu hücrenin obstacle tarafından mı yoksa tetris tarafından mı doldurulduğunu kontrol et
+    private bool IsObstacleCell(int x, int y)
+    {
+        ShaderGridMovement mover = ShaderGridMovement.instance;
+        
+        // Eğer TetrisTracker varsa ondan al (en hızlı)
+        if (TetrisTracker.instance != null)
+        {
+            return !TetrisTracker.instance.IsTetrisCell(x, y);
+        }
+        
+        // Fallback: Manuel kontrol
+        float cellSize = mover.cellSize;
+        Vector3 worldPos = new Vector3(x * cellSize, 0.5f, y * cellSize);
+        
+        // Raycast ile kontrol et (FindObjectsOfType'dan çok daha hızlı)
+        Collider[] hits = Physics.OverlapBox(worldPos, Vector3.one * cellSize * 0.4f);
+        
+        foreach (Collider hit in hits)
+        {
+            TetrisObject tetris = hit.GetComponentInParent<TetrisObject>();
+            if (tetris != null && tetris.locked)
+            {
+                return false; // Bu hücre tetris tarafından doldurulmuş
+            }
+        }
+        
+        // Hiçbir locked tetris bu hücreyi doldurmamış ama occupied=true ise, obstacle'dır
+        return true;
     }
 
     void SetColor(Material mat)

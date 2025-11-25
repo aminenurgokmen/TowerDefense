@@ -59,24 +59,75 @@ public class ShaderGridMovement : MonoBehaviour
         {
             CamController.instance.lastMousePos = Input.mousePosition;
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6))
+            bool hitObject = Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6);
+            
+            // ✅ Eğer doğrudan tetris/turret'e tıkladıysak
+            if (hitObject)
             {
-                if (activeTetris != null && hit.collider.transform.root.gameObject == activeTetris.gameObject)
+                if (activeTetris != null && !activeTetris.locked && hit.collider.transform.root.gameObject == activeTetris.gameObject)
                 {
                     isDragging = true;
+                    CamController.instance.canMove = false;
                 }
-                else if (activeTurret != null && hit.collider.transform.root.gameObject == activeTurret.gameObject)
+                else if (activeTurret != null && !activeTurret.locked && hit.collider.transform.root.gameObject == activeTurret.gameObject)
                 {
                     isDragging = true;
+                    CamController.instance.canMove = false;
                 }
-                CamController.instance.canMove = false;
-
+                else
+                {
+                    CamController.instance.canMove = true;
+                }
+            }
+            // 🆕 Eğer tıklama yere oldu ama tetris/turret'e çok yakınsa yine tut
+            else if (groundPlane.Raycast(ray, out float enterDistance))
+            {
+                Vector3 clickPoint = ray.GetPoint(enterDistance);
+                
+                // Tetris için yakınlık kontrolü (sadece lock edilmemişse)
+                if (activeTetris != null && !activeTetris.locked)
+                {
+                    Vector3 tetrisCenter = GetBlockCenter(activeTetris);
+                    float distance = Vector3.Distance(new Vector3(clickPoint.x, 0, clickPoint.z), 
+                                                    new Vector3(tetrisCenter.x, 0, tetrisCenter.z));
+                    
+                    // Eğer tetris merkezine 2 birim yakınsa tut (offset değeri)
+                    if (distance < 2f)
+                    {
+                        isDragging = true;
+                        CamController.instance.canMove = false;
+                    }
+                    else
+                    {
+                        CamController.instance.canMove = true;
+                    }
+                }
+                // Turret için yakınlık kontrolü (sadece lock edilmemişse)
+                else if (activeTurret != null && !activeTurret.locked)
+                {
+                    float distance = Vector3.Distance(new Vector3(clickPoint.x, 0, clickPoint.z), 
+                                                    new Vector3(activeTurret.transform.position.x, 0, activeTurret.transform.position.z));
+                    
+                    // Eğer turret'e 1.5 birim yakınsa tut
+                    if (distance < 1.5f)
+                    {
+                        isDragging = true;
+                        CamController.instance.canMove = false;
+                    }
+                    else
+                    {
+                        CamController.instance.canMove = true;
+                    }
+                }
+                else
+                {
+                    CamController.instance.canMove = true;
+                }
             }
             else
             {
                 CamController.instance.canMove = true;
             }
-
         }
 
         if (Input.GetMouseButtonUp(0))

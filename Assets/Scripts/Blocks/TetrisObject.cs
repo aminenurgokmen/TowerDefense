@@ -10,79 +10,85 @@ public class TetrisObject : MonoBehaviour
     public Material visualMaterial;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Sprite icon;
-public UIManager.TetrisData linkedCard;
+    public UIManager.TetrisData linkedCard;
 
     public void Start()
     {
         SetColor(ghostMaterial);
-       // UIManager.TetrisData.SetTetrisID(tetrisID);
     }
+    
     public void LockOnGrid()
-{
-    if (locked) return;
-
-    ShaderGridMovement mover = ShaderGridMovement.instance;
-    int gridWidth = mover.gridWidth;
-    int gridHeight = mover.gridHeight;
-    float cellSize = mover.cellSize;
-
-    Vector3 p = transform.position;
-    int px = Mathf.RoundToInt(p.x / cellSize);
-    int py = Mathf.RoundToInt(p.z / cellSize);
-
-    Vector3 snapped = new Vector3(px * cellSize, p.y, py * cellSize);
-    transform.position = snapped;
-
-    previousCells.Clear();
-    Transform cubesParent = transform.GetChild(0);
-    
-    foreach (Transform cube in cubesParent)
     {
-        Vector3 wp = cube.position;
+        if (locked) return;
 
-        int x = Mathf.RoundToInt(wp.x / cellSize);
-        int y = Mathf.RoundToInt(wp.z / cellSize);
+        ShaderGridMovement mover = ShaderGridMovement.instance;
+        int gridWidth = mover.gridWidth;
+        int gridHeight = mover.gridHeight;
+        float cellSize = mover.cellSize;
 
-        if (x < 0 || y < 0 || x >= gridWidth || y >= gridHeight)
+        Vector3 p = transform.position;
+        int px = Mathf.RoundToInt(p.x / cellSize);
+        int py = Mathf.RoundToInt(p.z / cellSize);
+
+        Vector3 snapped = new Vector3(px * cellSize, p.y, py * cellSize);
+        transform.position = snapped;
+
+        previousCells.Clear();
+        Transform cubesParent = transform.GetChild(0);
+        
+        foreach (Transform cube in cubesParent)
         {
-            Debug.Log("❌ Grid dışına taşmış cube var! Lock iptal.");
-            return;
+            Vector3 wp = cube.position;
+
+            int x = Mathf.RoundToInt(wp.x / cellSize);
+            int y = Mathf.RoundToInt(wp.z / cellSize);
+
+            if (x < 0 || y < 0 || x >= gridWidth || y >= gridHeight)
+            {
+                Debug.Log("❌ Grid dışına taşmış cube var! Lock iptal.");
+                return;
+            }
+
+            previousCells.Add(new Vector2Int(x, y));
         }
 
-        previousCells.Add(new Vector2Int(x, y));
-    }
-
-    foreach (var cell in previousCells)
-    {
-        if (mover.occupied[cell.x, cell.y])
+        foreach (var cell in previousCells)
         {
-            Debug.Log(cell.x + "" + "" + cell.y + " konumu zaten dolu! Lock iptal.");
-            return;
+            if (mover.occupied[cell.x, cell.y])
+            {
+                Debug.Log(cell.x + "" + "" + cell.y + " konumu zaten dolu! Lock iptal.");
+                return;
+            }
         }
-    }
-    
-    locked = true;
-    SetColor(visualMaterial);
-    SetLayer(gameObject, 0);
+        
+        locked = true;
+        SetColor(visualMaterial);
+        SetLayer(gameObject, 0);
 
-    if (transform.childCount > 1)
-        transform.GetChild(1).gameObject.SetActive(false);
+        if (transform.childCount > 1)
+            transform.GetChild(1).gameObject.SetActive(false);
 
-    // ✅ REFERANSA GÖRE SİL
-    if (linkedCard != null)
-    {
-        UIManager.instance.RemoveTetrisCard(linkedCard);
-        linkedCard = null; // Referansı temizle
-    }
+        // ✅ REFERANSA GÖRE SİL
+        if (linkedCard != null)
+        {
+            UIManager.instance.RemoveTetrisCard(linkedCard);
+            linkedCard = null;
+        }
 
-    foreach (var cell in previousCells)
-    {
-        mover.occupied[cell.x, cell.y] = true;
-        Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
+        foreach (var cell in previousCells)
+        {
+            mover.occupied[cell.x, cell.y] = true;
+            Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
+        }
+        
+        // 🆕 TetrisTracker'a kaydet (OPTIMIZASYON)
+        if (TetrisTracker.instance != null)
+        {
+            TetrisTracker.instance.RegisterLockedTetris(this, previousCells);
+        }
+        
+        PathManager.instance.RecalculateAllPaths();
     }
-    
-    PathManager.instance.RecalculateAllPaths();
-}
 
     void SetColor(Material mat)
     {
@@ -93,6 +99,7 @@ public UIManager.TetrisData linkedCard;
                 rend.material = mat;
         }
     }
+    
     void SetLayer(GameObject obj, int layer)
     {
         obj.layer = layer;

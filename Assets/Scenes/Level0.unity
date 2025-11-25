@@ -5153,6 +5153,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
+--- !u!1 &1878393798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+  m_PrefabInstance: {fileID: 4464451604234474283}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1878393803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878393798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 440ea982e993b944c9f786ddca5f7630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TetrisTracker
 --- !u!1001 &1899579892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6286,7 +6303,10 @@ PrefabInstance:
     - {fileID: 7741663279790553152, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1878393803}
   m_SourcePrefab: {fileID: 100100000, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
 --- !u!1001 &8846048847508983578
 PrefabInstance:

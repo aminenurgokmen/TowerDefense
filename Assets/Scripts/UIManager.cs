@@ -142,7 +142,6 @@ public class UIManager : MonoBehaviour
         Debug.Log($"🗑️ Kart silindi! (Tetris ID: {card.tetrisID})");
     }
 
-    // Eğer hâlâ ID'ye göre silmek istersen (örneğin başka bir yerde), bu da kalsın:
     public void ReactivateCard(int tetrisID)
     {
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
@@ -159,6 +158,11 @@ public class UIManager : MonoBehaviour
         {
             card.button.interactable = true;
             card.button.gameObject.SetActive(true);
+            
+            if (lastSelectedButton == card.button)
+            {
+                lastSelectedButton = null;
+            }
         }
     }
     public void StartAttack()
