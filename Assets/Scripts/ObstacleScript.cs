@@ -2,9 +2,17 @@ using UnityEngine;
 
 public class ObstacleScript : MonoBehaviour
 {
+    public bool fence;
     void Start()
     {
         RegisterToGrid();
+        if (fence)
+        {
+            for (int child = 0; child < transform.GetChild(0).childCount; child++)
+            {
+                transform.GetChild(0).GetChild(child).gameObject.GetComponent<MeshRenderer>().enabled = false;
+            }
+        }
     }
 
     public void RegisterToGrid()
@@ -25,7 +33,7 @@ public class ObstacleScript : MonoBehaviour
             if (x >= 0 && x < width && y >= 0 && y < height)
             {
                 mover.occupied[x, y] = true;
-            //    Debug.Log($"🟫 Obstacle filled cell: ({x}, {y})");
+                //    Debug.Log($"🟫 Obstacle filled cell: ({x}, {y})");
             }
             else
             {
