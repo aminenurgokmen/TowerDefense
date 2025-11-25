@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 3831079290106023515}
   - component: {fileID: 1929479418530720874}
   - component: {fileID: 1075159468414090887}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,7 +157,7 @@ GameObject:
   - component: {fileID: 2552946664343422560}
   - component: {fileID: 4686090905746871301}
   - component: {fileID: 180461669778972824}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 5651347681105828853}
   - component: {fileID: 3107387186303763760}
   - component: {fileID: 686136211493360137}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -377,7 +377,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2943160401875438907}
   - component: {fileID: 2617100141361496872}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -412,3 +412,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1039680e5dd7be34d92ba40eb94438a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  fence: 0

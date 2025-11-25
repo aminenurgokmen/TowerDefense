@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5850437146314568073}
   - component: {fileID: 6470744196298084781}
   - component: {fileID: 8236684588221197063}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 7280377514054602561}
   - component: {fileID: 7335853332254323922}
   - component: {fileID: 3747153291278306454}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -234,7 +234,7 @@ GameObject:
   - component: {fileID: 7637524456508857271}
   - component: {fileID: 3714581571025890460}
   - component: {fileID: 1211006046343996952}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Obs (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -18,70 +18,71 @@ public UIManager.TetrisData linkedCard;
        // UIManager.TetrisData.SetTetrisID(tetrisID);
     }
     public void LockOnGrid()
-    {
-        if (locked) return;
-
-        ShaderGridMovement mover = ShaderGridMovement.instance;
-        int gridWidth = mover.gridWidth;
-        int gridHeight = mover.gridHeight;
-        float cellSize = mover.cellSize;
-
-        Vector3 p = transform.position;
-        int px = Mathf.RoundToInt(p.x / cellSize);
-        int py = Mathf.RoundToInt(p.z / cellSize);
-
-        Vector3 snapped = new Vector3(px * cellSize, p.y, py * cellSize);
-        transform.position = snapped;
-
-        previousCells.Clear();
-        Transform cubesParent = transform.GetChild(0);
-        // hiç buraya girmez bile gridmath de bu sınırları hesaplıyo zaten
-        foreach (Transform cube in cubesParent)
-        {
-            Vector3 wp = cube.position;
-
-            int x = Mathf.RoundToInt(wp.x / cellSize);
-            int y = Mathf.RoundToInt(wp.z / cellSize);
-
-            if (x < 0 || y < 0 || x >= gridWidth || y >= gridHeight)
-            {
-                Debug.Log("❌ Grid dışına taşmış cube var! Lock iptal.");
-                return;
-            }
-
-            previousCells.Add(new Vector2Int(x, y));
-        }
-
-        foreach (var cell in previousCells)
-        {
-            if (mover.occupied[cell.x, cell.y])
-            {
-                Debug.Log(cell.x + "" + "" + cell.y + " konumu zaten dolu! Lock iptal.");
-
-                return;
-            }
-        }
-        locked = true;
-        SetColor(visualMaterial);
-        SetLayer(gameObject, 0);
-
-        if (transform.childCount > 1)
-            transform.GetChild(1).gameObject.SetActive(false);
-
-       if (linkedCard != null)
 {
-    linkedCard.button.gameObject.SetActive(false);
-    linkedCard.button.interactable = false;
-}
+    if (locked) return;
 
+    ShaderGridMovement mover = ShaderGridMovement.instance;
+    int gridWidth = mover.gridWidth;
+    int gridHeight = mover.gridHeight;
+    float cellSize = mover.cellSize;
 
-        foreach (var cell in previousCells)
+    Vector3 p = transform.position;
+    int px = Mathf.RoundToInt(p.x / cellSize);
+    int py = Mathf.RoundToInt(p.z / cellSize);
+
+    Vector3 snapped = new Vector3(px * cellSize, p.y, py * cellSize);
+    transform.position = snapped;
+
+    previousCells.Clear();
+    Transform cubesParent = transform.GetChild(0);
+    
+    foreach (Transform cube in cubesParent)
+    {
+        Vector3 wp = cube.position;
+
+        int x = Mathf.RoundToInt(wp.x / cellSize);
+        int y = Mathf.RoundToInt(wp.z / cellSize);
+
+        if (x < 0 || y < 0 || x >= gridWidth || y >= gridHeight)
         {
-            mover.occupied[cell.x, cell.y] = true;
-            Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
+            Debug.Log("❌ Grid dışına taşmış cube var! Lock iptal.");
+            return;
         }
-        PathManager.instance.RecalculateAllPaths();
+
+        previousCells.Add(new Vector2Int(x, y));
     }
+
+    foreach (var cell in previousCells)
+    {
+        if (mover.occupied[cell.x, cell.y])
+        {
+            Debug.Log(cell.x + "" + "" + cell.y + " konumu zaten dolu! Lock iptal.");
+            return;
+        }
+    }
+    
+    locked = true;
+    SetColor(visualMaterial);
+    SetLayer(gameObject, 0);
+
+    if (transform.childCount > 1)
+        transform.GetChild(1).gameObject.SetActive(false);
+
+    // ✅ REFERANSA GÖRE SİL
+    if (linkedCard != null)
+    {
+        UIManager.instance.RemoveTetrisCard(linkedCard);
+        linkedCard = null; // Referansı temizle
+    }
+
+    foreach (var cell in previousCells)
+    {
+        mover.occupied[cell.x, cell.y] = true;
+        Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
+    }
+    
+    PathManager.instance.RecalculateAllPaths();
+}
 
     void SetColor(Material mat)
     {

@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
     public GameObject tetrisCardPrefab;
+    public Transform tetrisCardContainer;
 
     void Awake()
     {
@@ -24,7 +25,7 @@ public class UIManager : MonoBehaviour
         {
             var prefab = GameManager.instance.GetTurretPrefabByID(data.turretID);
             TurretObject turret = prefab.GetComponent<TurretObject>();
-            data.costValue = turret.cost; // prefab → UI
+            data.costValue = turret.cost;
             data.costText.text = data.costValue.ToString();
         }
 
@@ -32,10 +33,11 @@ public class UIManager : MonoBehaviour
         {
             if (data.button != null)
             {
-                int capturedID = data.tetrisID;
-                data.button.onClick.AddListener(() => OnCardClicked(capturedID));
+                // ✅ ID yerine DATA'yı gönder
+                data.button.onClick.AddListener(() => OnCardClicked(data));
             }
         }
+        
         foreach (var data in turretDatas)
         {
             if (data.button != null)
@@ -46,10 +48,9 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void OnCardClicked(int tetrisID)
+    private void OnCardClicked(TetrisData data)
     {
         // 🔒 Eğer bu karta daha önce basıldıysa tekrar çalışmasın
-        var data = tetrisDatas.Find(d => d.tetrisID == tetrisID);
         if (data == null || !data.button.interactable)
             return;
 
@@ -66,12 +67,14 @@ public class UIManager : MonoBehaviour
         }
 
         // ✅ Yeni block oluştur
-        currentSelectedID = tetrisID;
-        var prefab = GameManager.instance.GetTetrisPrefabByID(tetrisID);
+        currentSelectedID = data.tetrisID;
+        var prefab = GameManager.instance.GetTetrisPrefabByID(data.tetrisID);
 
         if (prefab != null)
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
+            
+            // ✅ LINKED CARD BAĞLA
             if (BlockController.instance.CurrentBlock != null)
             {
                 BlockController.instance.CurrentBlock.GetComponent<TetrisObject>().linkedCard = data;
@@ -122,6 +125,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // ✅ ID'ye göre DEĞİL, REFERANSA göre sil
+    public void RemoveTetrisCard(TetrisData card)
+    {
+        if (card == null) return;
+
+        // Listeden kaldır
+        tetrisDatas.Remove(card);
+
+        // UI'dan sil
+        if (card.button != null)
+        {
+            Destroy(card.button.gameObject);
+        }
+
+        Debug.Log($"🗑️ Kart silindi! (Tetris ID: {card.tetrisID})");
+    }
+
+    // Eğer hâlâ ID'ye göre silmek istersen (örneğin başka bir yerde), bu da kalsın:
     public void ReactivateCard(int tetrisID)
     {
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
@@ -146,22 +167,42 @@ public class UIManager : MonoBehaviour
     }
     public void DrawNewTetrisCard()
     {
-        // 1) RANDOM bir ID seç
         int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisPrefabs.Count);
 
-        // 2) Prefab datası bul
         var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(randomID);
+        if (selectedPrefab == null)
+        {
+            Debug.LogError("❌ Tetris prefab bulunamadı!");
+            return;
+        }
+
         var tetrisObj = selectedPrefab.GetComponent<TetrisObject>();
+        if (tetrisObj == null)
+        {
+            Debug.LogError("❌ TetrisObject component bulunamadı!");
+            return;
+        }
+
         int id = tetrisObj.tetrisID;
 
-        // 3) UI kart prefab'ını instantiate et
-        GameObject newObj = Instantiate(tetrisCardPrefab, tetrisDatas[0].button.transform.parent);
+        if (tetrisCardContainer == null)
+        {
+            Debug.LogError("❌ Tetris Card Container atanmamış!");
+            return;
+        }
 
-        // 4) Elemanlarını al
+        GameObject newObj = Instantiate(tetrisCardPrefab, tetrisCardContainer);
+
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
 
-        // 5) Yeni TetrisData oluştur
+        if (btn == null || icon == null)
+        {
+            Debug.LogError("❌ Button veya Icon bulunamadı!");
+            Destroy(newObj);
+            return;
+        }
+
         TetrisData newData = new TetrisData
         {
             tetrisID = id,
@@ -169,16 +210,13 @@ public class UIManager : MonoBehaviour
             icon = icon
         };
 
-        // 6) Ikonu set et
         newData.icon.sprite = tetrisObj.icon;
 
-        // 7) Buton event bağla
-        btn.onClick.AddListener(() => OnCardClicked(id));
+        // ✅ DATA'yı gönder, ID değil
+        btn.onClick.AddListener(() => OnCardClicked(newData));
 
-        // 8) Listeye ekle
         tetrisDatas.Add(newData);
 
-        // 9) Butonu aktif yap
         btn.gameObject.SetActive(true);
         btn.interactable = true;
 
