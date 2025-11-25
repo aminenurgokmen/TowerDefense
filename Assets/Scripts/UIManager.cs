@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {
@@ -18,6 +19,14 @@ public class UIManager : MonoBehaviour
 
     public void Start()
     {
+        foreach (var data in turretDatas)
+        {
+            var prefab = GameManager.instance.GetTurretPrefabByID(data.turretID);
+            TurretObject turret = prefab.GetComponent<TurretObject>();
+            data.costValue = turret.cost; // prefab → UI
+            data.costText.text =data.costValue.ToString();
+        }
+
         foreach (var data in tetrisDatas)
         {
             if (data.button != null)
@@ -63,6 +72,7 @@ public class UIManager : MonoBehaviour
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
 
+
             // 🔒 Bu karta tekrar basılamasın
             data.button.interactable = false;
 
@@ -70,9 +80,9 @@ public class UIManager : MonoBehaviour
             lastSelectedButton = data.button;
         }
     }
-    public void OnTowerCardClicked(int enemyID)
+    public void OnTowerCardClicked(int turretID)
     {
-        var data = turretDatas.Find(d => d.turretID == enemyID);
+        var data = turretDatas.Find(d => d.turretID == turretID);
         if (data == null || !data.button.interactable)
             return;
 
@@ -86,8 +96,8 @@ public class UIManager : MonoBehaviour
             lastSelectedButton.interactable = true;
         }
 
-        currentSelectedID = enemyID;
-        var prefab = GameManager.instance.GetTurretPrefabByID(enemyID);
+        currentSelectedID = turretID;
+        var prefab = GameManager.instance.GetTurretPrefabByID(turretID);
 
         if (prefab != null)
         {
@@ -149,6 +159,8 @@ public class UIManager : MonoBehaviour
         public int turretID;
         public Button button;
         public Image icon;
+        public TMP_Text costText;
+        public int costValue;
     }
 
 

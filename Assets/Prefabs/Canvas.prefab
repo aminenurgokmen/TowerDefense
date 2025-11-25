@@ -449,12 +449,18 @@ MonoBehaviour:
   - turretID: 0
     button: {fileID: 1885117408743660436}
     icon: {fileID: 4063505439278279375}
+    cost: {fileID: 3412409041273788259}
+    costValue: 0
   - turretID: 0
     button: {fileID: 7618747988136791994}
     icon: {fileID: 5473573446539755233}
+    cost: {fileID: 6685942566543360845}
+    costValue: 0
   - turretID: 0
     button: {fileID: 4401526208572865021}
     icon: {fileID: 2258674121385707686}
+    cost: {fileID: 605553275569714442}
+    costValue: 0
 --- !u!1 &7330275477569919996
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,6 +824,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3412409041273788259 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4311612956634777017, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+  m_PrefabInstance: {fileID: 1481300352900043482}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &4063505439278279375 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3236639493151275029, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
@@ -947,6 +964,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+--- !u!114 &605553275569714442 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4311612956634777017, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+  m_PrefabInstance: {fileID: 3725240352535752883}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &2258674121385707686 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3236639493151275029, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
@@ -1375,6 +1403,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &6685942566543360845 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4311612956634777017, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+  m_PrefabInstance: {fileID: 7430042685417391860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &7618747988136791994 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1056070581437761870, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}

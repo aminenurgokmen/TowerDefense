@@ -25,16 +25,16 @@ public class MoneyManager : MonoBehaviour
     void AddMoney(int amount)
     {
         money += amount;
-/*
-        // Para harcadığında sıfırın altına inmesin
+        /*
+                // Para harcadığında sıfırın altına inmesin
 
-        if (money < 0)
-            money = 0;
-*/
+                if (money < 0)
+                    money = 0;
+        */
         UpdateUI();
 
     }
-    
+
     void UpdateUI()
     {
         moneyText.text = "Money: " + money.ToString();

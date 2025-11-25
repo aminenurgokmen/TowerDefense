@@ -940,6 +940,8 @@ MonoBehaviour:
   locked: 0
   ghostMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
   visualMaterial: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
+  turretID: 0
+  cost: 25
 --- !u!1 &6951526123154977788
 GameObject:
   m_ObjectHideFlags: 0

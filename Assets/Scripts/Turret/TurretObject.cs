@@ -8,6 +8,8 @@ public class TurretObject : MonoBehaviour
     public Material visualMaterial;
     private LineRenderer rangeIndicator; // 🆕
     private Turrets turretScript; // 🆕
+    public int turretID;
+    public int cost;
 
     void Start()
     {
@@ -85,7 +87,7 @@ public class TurretObject : MonoBehaviour
            if (transform.childCount > 1)
             transform.GetChild(2).gameObject.SetActive(false);
 
-        TurretSpawner.instance.towersSpawned++;
+  //      TurretSpawner.instance.towersSpawned++;
 
         // Active turret'i temizle
         if (TurretController.instance != null)

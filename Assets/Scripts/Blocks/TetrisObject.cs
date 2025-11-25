@@ -13,6 +13,7 @@ public class TetrisObject : MonoBehaviour
     public void Start()
     {
         SetColor(ghostMaterial);
+       // UIManager.TetrisData.SetTetrisID(tetrisID);
     }
     public void LockOnGrid()
     {
