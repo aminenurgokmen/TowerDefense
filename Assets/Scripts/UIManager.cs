@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     public static UIManager instance;
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
+    public GameObject tetrisCardPrefab;
 
     void Awake()
     {
@@ -24,7 +25,7 @@ public class UIManager : MonoBehaviour
             var prefab = GameManager.instance.GetTurretPrefabByID(data.turretID);
             TurretObject turret = prefab.GetComponent<TurretObject>();
             data.costValue = turret.cost; // prefab → UI
-            data.costText.text =data.costValue.ToString();
+            data.costText.text = data.costValue.ToString();
         }
 
         foreach (var data in tetrisDatas)
@@ -71,7 +72,10 @@ public class UIManager : MonoBehaviour
         if (prefab != null)
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
-
+            if (BlockController.instance.CurrentBlock != null)
+            {
+                BlockController.instance.CurrentBlock.GetComponent<TetrisObject>().linkedCard = data;
+            }
 
             // 🔒 Bu karta tekrar basılamasın
             data.button.interactable = false;
@@ -108,14 +112,7 @@ public class UIManager : MonoBehaviour
             lastSelectedButton = data.button;
         }
     }
-    public void RemoveCardByID(int tetrisID)
-    {
-        var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
-        if (card != null && card.button != null)
-        {
-            card.button.gameObject.SetActive(false);
-        }
-    }
+
     public void RemoveTurretCardByID(int turretID)
     {
         var card = turretDatas.Find(d => d.turretID == turretID);
@@ -124,10 +121,7 @@ public class UIManager : MonoBehaviour
             card.button.gameObject.SetActive(false);
         }
     }
-    public void StartAttack()
-    {
-        EnemyWaveManager.instance.StartNextWave();
-    }
+
     public void ReactivateCard(int tetrisID)
     {
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
@@ -146,6 +140,51 @@ public class UIManager : MonoBehaviour
             card.button.gameObject.SetActive(true);
         }
     }
+    public void StartAttack()
+    {
+        EnemyWaveManager.instance.StartNextWave();
+    }
+    public void DrawNewTetrisCard()
+    {
+        // 1) RANDOM bir ID seç
+        int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisPrefabs.Count);
+
+        // 2) Prefab datası bul
+        var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(randomID);
+        var tetrisObj = selectedPrefab.GetComponent<TetrisObject>();
+        int id = tetrisObj.tetrisID;
+
+        // 3) UI kart prefab'ını instantiate et
+        GameObject newObj = Instantiate(tetrisCardPrefab, tetrisDatas[0].button.transform.parent);
+
+        // 4) Elemanlarını al
+        Button btn = newObj.GetComponent<Button>();
+        Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
+
+        // 5) Yeni TetrisData oluştur
+        TetrisData newData = new TetrisData
+        {
+            tetrisID = id,
+            button = btn,
+            icon = icon
+        };
+
+        // 6) Ikonu set et
+        newData.icon.sprite = tetrisObj.icon;
+
+        // 7) Buton event bağla
+        btn.onClick.AddListener(() => OnCardClicked(id));
+
+        // 8) Listeye ekle
+        tetrisDatas.Add(newData);
+
+        // 9) Butonu aktif yap
+        btn.gameObject.SetActive(true);
+        btn.interactable = true;
+
+        Debug.Log($"🟩 Yeni kart üretildi! ID: {id}");
+    }
+
     [Serializable]
     public class TetrisData
     {

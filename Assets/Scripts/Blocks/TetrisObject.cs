@@ -9,6 +9,8 @@ public class TetrisObject : MonoBehaviour
     public Material ghostMaterial;
     public Material visualMaterial;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
+    public Sprite icon;
+public UIManager.TetrisData linkedCard;
 
     public void Start()
     {
@@ -66,7 +68,12 @@ public class TetrisObject : MonoBehaviour
         if (transform.childCount > 1)
             transform.GetChild(1).gameObject.SetActive(false);
 
-        UIManager.instance?.RemoveCardByID(tetrisID);
+       if (linkedCard != null)
+{
+    linkedCard.button.gameObject.SetActive(false);
+    linkedCard.button.interactable = false;
+}
+
 
         foreach (var cell in previousCells)
         {
