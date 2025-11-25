@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public List<GameObject> tetrisPrefabs;
+    public List<GameObject> turretPrefabs;
 
 
     private void Awake()
@@ -21,6 +22,17 @@ public class GameManager : MonoBehaviour
         }
 
         return tetrisPrefabs[id];
+    }
+
+    public GameObject GetTurretPrefabByID(int id)
+    {
+        if (id < 0 || id >= turretPrefabs.Count)
+        {
+            Debug.LogWarning($"Geçersiz Turret ID: {id}");
+            return null;
+        }
+
+        return turretPrefabs[id];
     }
 
   

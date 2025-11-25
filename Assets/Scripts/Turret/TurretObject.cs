@@ -82,6 +82,8 @@ public class TurretObject : MonoBehaviour
         mover.hasTurret[x, y] = true;
 
         Debug.Log($"✅ Taret {x},{y} konumuna yerleştirildi.");
+           if (transform.childCount > 1)
+            transform.GetChild(2).gameObject.SetActive(false);
 
         TurretSpawner.instance.towersSpawned++;
 

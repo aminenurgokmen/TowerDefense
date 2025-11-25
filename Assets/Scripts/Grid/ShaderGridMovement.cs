@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEditor; 
 
 public class ShaderGridMovement : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class ShaderGridMovement : MonoBehaviour
     public bool[,] occupied;
     public bool[,] hasTurret; // 🆕 Taret grid'i
     public Material planeMaterial;
+    public bool hideNumbersInEditor = false;
 
     void Awake()
     {
@@ -165,28 +167,50 @@ public class ShaderGridMovement : MonoBehaviour
     }
 
 
-    private void OnDrawGizmos()
+   private void OnDrawGizmos()
+{
+    if (gridWidth <= 0 || gridHeight <= 0)
+        return;
+
+    Gizmos.color = Color.yellow;
+
+    Vector3 originOffset = new Vector3(-0.5f, 0f, -0.5f);
+
+    // 🔹 Çizgiler
+    for (int x = 0; x <= gridWidth; x++)
     {
-        if (gridWidth <= 0 || gridHeight <= 0)
-            return;
+        Vector3 start = originOffset + new Vector3(x * cellSize, 0f, 0f);
+        Vector3 end = originOffset + new Vector3(x * cellSize, 0f, gridHeight * cellSize);
+        Gizmos.DrawLine(start, end);
+    }
 
-        Gizmos.color = Color.yellow;
-        Vector3 originOffset = new Vector3(-0.5f, 0f, -0.5f);
-        // Dikey çizgiler
-        for (int x = 0; x <= gridWidth; x++)
-        {
-            Vector3 start = originOffset + new Vector3(x * cellSize, 0f, 0f);
-            Vector3 end = originOffset + new Vector3(x * cellSize, 0f, gridHeight * cellSize);
-            Gizmos.DrawLine(start, end);
-        }
+    for (int y = 0; y <= gridHeight; y++)
+    {
+        Vector3 start = originOffset + new Vector3(0f, 0f, y * cellSize);
+        Vector3 end = originOffset + new Vector3(gridWidth * cellSize, 0f, y * cellSize);
+        Gizmos.DrawLine(start, end);
+    }
 
-        // Yatay çizgiler
-        for (int y = 0; y <= gridHeight; y++)
+    // 🔥 Hücrelerin içine X,Y yazmak
+    Handles.color = Color.white;
+    GUIStyle style = new GUIStyle();
+    style.normal.textColor = Color.white;
+    style.fontSize = 12;
+
+    for (int x = 0; x < gridWidth; x++)
+    {
+        for (int y = 0; y < gridHeight; y++)
         {
-            Vector3 start = originOffset + new Vector3(0f, 0f, y * cellSize);
-            Vector3 end = originOffset + new Vector3(gridWidth * cellSize, 0f, y * cellSize);
-            Gizmos.DrawLine(start, end);
+            Vector3 cellCenter = originOffset + new Vector3(
+                x * cellSize + cellSize * 0.5f,
+                0.01f,
+                y * cellSize + cellSize * 0.5f
+            );
+if (!hideNumbersInEditor) return;
+            Handles.Label(cellCenter, $"{x},{y}", style);
         }
     }
+}
+
 
 }

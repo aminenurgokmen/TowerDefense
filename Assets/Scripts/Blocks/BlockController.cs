@@ -3,6 +3,7 @@ public class BlockController : MonoBehaviour
 {
     public static BlockController instance;
     public GameObject currentBlock;
+    public Transform tetrisSpawnPoint;
 
     private void Awake()
     {
@@ -29,7 +30,7 @@ public class BlockController : MonoBehaviour
                 Destroy(currentBlock);
         }
 
-        Vector3 spawnPos = new Vector3(3, 0.5f, 3);
+        Vector3 spawnPos = tetrisSpawnPoint != null ? tetrisSpawnPoint.position : Vector3.zero;
         currentBlock = Instantiate(prefab, spawnPos, Quaternion.identity);
 
         TetrisObject tetris = currentBlock.GetComponent<TetrisObject>();

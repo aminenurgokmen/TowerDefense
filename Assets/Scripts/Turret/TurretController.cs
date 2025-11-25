@@ -4,6 +4,7 @@ public class TurretController : MonoBehaviour
 {
     public static TurretController instance;
     public GameObject currentTurret;
+    public Transform turretSpawnPoint;
 
     void Awake()
     {
@@ -33,7 +34,7 @@ public class TurretController : MonoBehaviour
         }
 
         // Yeni turret oluştur
-        Vector3 spawnPos = new Vector3(3, 0.5f, 3);
+        Vector3 spawnPos = turretSpawnPoint != null ? turretSpawnPoint.position : Vector3.zero;
         currentTurret = Instantiate(prefab, spawnPos, Quaternion.identity);
 
         TurretObject turretObj = currentTurret.GetComponent<TurretObject>();

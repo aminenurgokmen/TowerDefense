@@ -6,10 +6,10 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private List<TetrisData> tetrisDatas = new List<TetrisData>();
+    [SerializeField] private List<TurretData> turretDatas = new List<TurretData>();
     public static UIManager instance;
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
-    private Button placeButton;
 
     void Awake()
     {
@@ -24,6 +24,14 @@ public class UIManager : MonoBehaviour
             {
                 int capturedID = data.tetrisID;
                 data.button.onClick.AddListener(() => OnCardClicked(capturedID));
+            }
+        }
+        foreach (var data in turretDatas)
+        {
+            if (data.button != null)
+            {
+                int capturedID = data.turretID;
+                data.button.onClick.AddListener(() => OnTowerCardClicked(capturedID));
             }
         }
     }
@@ -62,9 +70,45 @@ public class UIManager : MonoBehaviour
             lastSelectedButton = data.button;
         }
     }
+    public void OnTowerCardClicked(int enemyID)
+    {
+        var data = turretDatas.Find(d => d.turretID == enemyID);
+        if (data == null || !data.button.interactable)
+            return;
+
+        if (TurretController.instance.CurrentTurret != null && !TurretController.instance.CurrentTurret.GetComponent<TurretObject>().locked)
+        {
+            Destroy(TurretController.instance.CurrentTurret);
+        }
+
+        if (lastSelectedButton != null)
+        {
+            lastSelectedButton.interactable = true;
+        }
+
+        currentSelectedID = enemyID;
+        var prefab = GameManager.instance.GetTurretPrefabByID(enemyID);
+
+        if (prefab != null)
+        {
+            TurretController.instance.SpawnTurret(prefab.gameObject);
+
+            data.button.interactable = false;
+
+            lastSelectedButton = data.button;
+        }
+    }
     public void RemoveCardByID(int tetrisID)
     {
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
+        if (card != null && card.button != null)
+        {
+            card.button.gameObject.SetActive(false);
+        }
+    }
+    public void RemoveTurretCardByID(int turretID)
+    {
+        var card = turretDatas.Find(d => d.turretID == turretID);
         if (card != null && card.button != null)
         {
             card.button.gameObject.SetActive(false);
@@ -74,20 +118,6 @@ public class UIManager : MonoBehaviour
     {
         EnemyWaveManager.instance.StartNextWave();
     }
-
-    public int GetCurrentSelectedID()
-    {
-        return currentSelectedID;
-    }
-
-    [Serializable]
-    public class TetrisData
-    {
-        public int tetrisID;
-        public Button button;
-        public Image icon;
-    }
-
     public void ReactivateCard(int tetrisID)
     {
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
@@ -97,4 +127,29 @@ public class UIManager : MonoBehaviour
             card.button.gameObject.SetActive(true);
         }
     }
+    public void ReactivateTurretCard(int turretID)
+    {
+        var card = turretDatas.Find(d => d.turretID == turretID);
+        if (card != null)
+        {
+            card.button.interactable = true;
+            card.button.gameObject.SetActive(true);
+        }
+    }
+    [Serializable]
+    public class TetrisData
+    {
+        public int tetrisID;
+        public Button button;
+        public Image icon;
+    }
+    [Serializable]
+    public class TurretData
+    {
+        public int turretID;
+        public Button button;
+        public Image icon;
+    }
+
+
 }
