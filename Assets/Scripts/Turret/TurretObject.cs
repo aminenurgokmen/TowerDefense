@@ -36,6 +36,7 @@ public class TurretObject : MonoBehaviour
 
     public void LockOnGrid()
     {
+        if (MoneyManager.instance.money <= 0 || MoneyManager.instance.money < cost) return;
         if (locked) return;
 
         ShaderGridMovement mover = ShaderGridMovement.instance;
@@ -94,6 +95,9 @@ public class TurretObject : MonoBehaviour
         {
             TurretController.instance.ClearActiveTurret();
         }
+
+        MoneyManager.instance.money -= cost;
+        MoneyManager.instance.UpdateUI();
     }
 
     void SetColor(Material mat)

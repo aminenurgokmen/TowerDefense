@@ -198,6 +198,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2d7151c365591b4186d2875ea066ef3, type: 3}
+--- !u!1 &144172182 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &144172188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144172182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9058ab02edef25e40a288e2c73c7f3b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoneyManager
+  moneyText: {fileID: 1281100243}
+  money: 20
 --- !u!1 &156218131
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,6 +798,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5782221719921698084, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5852035501906531575, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -898,7 +921,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 144172188}
   m_SourcePrefab: {fileID: 100100000, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
 --- !u!4 &332064052 stripped
 Transform:
@@ -2914,7 +2940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3096c4607e4feed40b97451b756b6319, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamController
-  dragSpeed: 0.25
+  dragSpeed: 0.03
   canMove: 1
   lastMousePos: {x: 0, y: 0, z: 0}
   delta: {x: 0, y: 0, z: 0}
@@ -2987,6 +3013,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb102d33a14c19c408705f9489a350ee, type: 3}
+--- !u!114 &1281100243 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5782221719921698084, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1287200938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3487,11 +3524,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 475f63c5f3a1d364f8bd813994e97380, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerSpawner
-  towerPrefab: {fileID: 5146683242053972790, guid: e02bd55676d47df43a28294080034e56, type: 3}
-  spawnKey: 113
-  unlimitedSpawns: 0
-  maxTowers: 5
-  towersSpawned: 0
 --- !u!4 &1450908945
 Transform:
   m_ObjectHideFlags: 0

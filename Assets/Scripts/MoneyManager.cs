@@ -4,39 +4,53 @@ using TMPro;
 
 public class MoneyManager : MonoBehaviour
 {
-    public TMP_Text moneyText;
+  public static MoneyManager instance;
+  public TMP_Text moneyText;
 
-    private int money = 0;
+  public int money = 0;
 
-    // Update is called once per frame
-    void Update()
+  void Awake()
+  {
+    instance = this;
+  }
+  void Start()
+  {
+    UpdateUI();
+  }
+
+  // Update is called once per frame
+  void Update()
+  {
+    if (Input.GetKeyDown(KeyCode.Q))
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            AddMoney(30);
-        }
-
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            AddMoney(15);
-        }
+      AddMoney(30);
     }
 
-    void AddMoney(int amount)
+    if (Input.GetKeyDown(KeyCode.E))
     {
-        money += amount;
-        /*
-                // Para harcadığında sıfırın altına inmesin
-
-                if (money < 0)
-                    money = 0;
-        */
-        UpdateUI();
-
+      AddMoney(15);
     }
+  }
 
-    void UpdateUI()
+  void AddMoney(int amount)
+  {
+    money += amount;
+    /*
+            // Para harcadığında sıfırın altına inmesin
+
+            if (money < 0)
+                money = 0;
+    */
+    UpdateUI();
+
+  }
+
+  public void UpdateUI()
+  {
+    moneyText.text = "Money: " + money.ToString();
+    if(money <= 0)
     {
-        moneyText.text = "Money: " + money.ToString();
+      money = 0;
     }
+  }
 }
