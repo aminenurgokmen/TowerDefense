@@ -8,7 +8,7 @@ public class TetrisObject : MonoBehaviour
     public bool locked = false;
     public int tetrisID;
     public Material cantPlaceMaterial, dragMaterial, ownedMaterial;
-    public Material invalidPlacementMaterial; // 🆕 Drag sırasında geçersiz konumlar için
+   
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Sprite icon;
     public UIManager.TetrisData linkedCard;
@@ -42,7 +42,7 @@ public class TetrisObject : MonoBehaviour
 
             if (x < 0 || y < 0 || x >= gridWidth || y >= gridHeight)
             {
-                SetColor(invalidPlacementMaterial);
+                SetColor(cantPlaceMaterial);
                 return false;
             }
 
@@ -50,7 +50,7 @@ public class TetrisObject : MonoBehaviour
 
             if (mover.occupied[x, y])
             {
-                SetColor(invalidPlacementMaterial);
+                SetColor(cantPlaceMaterial);
                 return false;
             }
         }
@@ -58,7 +58,7 @@ public class TetrisObject : MonoBehaviour
         // Path kontrolü
         if (!CanAllSpawnsReachBase(mover, tempCells))
         {
-            SetColor(invalidPlacementMaterial);
+            SetColor(cantPlaceMaterial);
             return false;
         }
 
@@ -182,6 +182,7 @@ public class TetrisObject : MonoBehaviour
 
         return true;
     }
+    
 
     private IEnumerator FlashRed()
     {
