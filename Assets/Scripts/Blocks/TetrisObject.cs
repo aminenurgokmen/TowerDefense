@@ -1,12 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class TetrisObject : MonoBehaviour
 {
     public float heightOffset = 0.5f;
     public bool locked = false;
     public int tetrisID;
-    public Material ghostMaterial;
+    public Material ghostMaterial, ownedMaterial;
     public Material visualMaterial;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Sprite icon;
@@ -15,8 +16,11 @@ public class TetrisObject : MonoBehaviour
     public void Start()
     {
         SetColor(ghostMaterial);
+        Transform cubesParent = transform.GetChild(0);
+        foreach (Transform cube in cubesParent)
+            cube.GetChild(0).GetComponent<MeshRenderer>().material = ownedMaterial;
     }
-    
+
     public void LockOnGrid()
     {
         if (locked) return;
@@ -35,7 +39,7 @@ public class TetrisObject : MonoBehaviour
 
         previousCells.Clear();
         Transform cubesParent = transform.GetChild(0);
-        
+
         foreach (Transform cube in cubesParent)
         {
             Vector3 wp = cube.position;
@@ -57,21 +61,22 @@ public class TetrisObject : MonoBehaviour
             if (mover.occupied[cell.x, cell.y])
             {
                 Debug.Log(cell.x + " " + cell.y + " konumu zaten dolu! Lock iptal.");
+                StartCoroutine(FlashRed());
                 return;
             }
         }
-        
+
         // 🆕 PATH KONTROLÜ - Bu tetris yerleştirilirse tüm spawn'lar base'e ulaşabilir mi?
         if (!CanAllSpawnsReachBase(mover, previousCells))
         {
             Debug.Log("⛔ Bu tetris yerleştirilirse bir veya daha fazla spawn base'e ulaşamaz! Lock iptal.");
-            
+
             // 🎨 Görsel feedback (opsiyonel - kırmızı yanıp sönme gibi)
             StartCoroutine(FlashRed());
-            
+
             return;
         }
-        
+
         locked = true;
         SetColor(visualMaterial);
         SetLayer(gameObject, 0);
@@ -91,7 +96,7 @@ public class TetrisObject : MonoBehaviour
             mover.occupied[cell.x, cell.y] = true;
             Debug.Log("✅ " + cell.x + " " + cell.y + " konumu artık dolu.");
         }
-        
+
         // 🆕 TetrisTracker'a kaydet (OPTIMIZASYON)
         if (TetrisTracker.instance != null)
         {
@@ -102,7 +107,7 @@ public class TetrisObject : MonoBehaviour
         {
             CamController.instance.canMove = true;
         }
-        
+
         PathManager.instance.RecalculateAllPaths();
     }
 
@@ -112,25 +117,25 @@ public class TetrisObject : MonoBehaviour
         // Geçici grid oluştur (bu tetris yerleşmiş gibi)
         bool[,] tempGrid = new bool[mover.gridWidth, mover.gridHeight];
         System.Array.Copy(mover.occupied, tempGrid, mover.occupied.Length);
-        
+
         // Bu tetrisin dolduracağı hücreleri işaretle
         foreach (var cell in cellsToBlock)
         {
             tempGrid[cell.x, cell.y] = true;
         }
-        
+
         PathManager pm = PathManager.instance;
         if (pm == null || pm.spawns == null || pm.spawns.Count == 0)
         {
             Debug.LogWarning("PathManager veya spawn'lar bulunamadı!");
             return true; // Güvenli tarafta ol, yerleştirmeye izin ver
         }
-        
+
         // Her spawn için path kontrol et
         foreach (var spawn in pm.spawns)
         {
             var path = GridPathfinding.FindPath(tempGrid, spawn.cell, pm.goalCell, null);
-            
+
             // Eğer herhangi bir spawn base'e ulaşamazsa False döndür
             if (path == null || path.Count == 0)
             {
@@ -138,26 +143,34 @@ public class TetrisObject : MonoBehaviour
                 return false;
             }
         }
-        
+
         // Tüm spawn'lar base'e ulaşabiliyorsa True döndür
         return true;
     }
 
     // 🎨 Kırmızı yanıp sönme efekti (opsiyonel)
-    private System.Collections.IEnumerator FlashRed()
+    private IEnumerator FlashRed()
     {
-        Material originalMat = ghostMaterial;
-        Material redMat = new Material(ghostMaterial);
-        redMat.color = Color.red;
-        
-        for (int i = 0; i < 3; i++)
+        Transform cubesParent = transform.GetChild(0);
+
+        int blinkCount = 2;
+        float totalDuration = .3f;
+        float singleBlinkTime = totalDuration / (blinkCount * 2f);
+
+        for (int b = 0; b < blinkCount; b++)
         {
-            SetColor(redMat);
-            yield return new WaitForSeconds(0.1f);
-            SetColor(originalMat);
-            yield return new WaitForSeconds(0.1f);
+            foreach (Transform cube in cubesParent)
+                cube.GetChild(0).GetComponent<MeshRenderer>().material = GameManager.instance.cantPlaceMaterial;
+
+            yield return new WaitForSeconds(singleBlinkTime);
+
+            foreach (Transform cube in cubesParent)
+                cube.GetChild(0).GetComponent<MeshRenderer>().material = ownedMaterial;
+
+            yield return new WaitForSeconds(singleBlinkTime);
         }
     }
+
 
     void SetColor(Material mat)
     {
@@ -168,7 +181,7 @@ public class TetrisObject : MonoBehaviour
                 rend.material = mat;
         }
     }
-    
+
     void SetLayer(GameObject obj, int layer)
     {
         obj.layer = layer;
