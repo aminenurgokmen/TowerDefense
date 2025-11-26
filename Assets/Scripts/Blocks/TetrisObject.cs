@@ -8,15 +8,41 @@ public class TetrisObject : MonoBehaviour
     public bool locked = false;
     public int tetrisID;
     public Material cantPlaceMaterial, dragMaterial, ownedMaterial;
-   
+
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Sprite icon;
     public UIManager.TetrisData linkedCard;
+    public float rotateSpeed = 10f;
+    private bool rotating = false;
+    private Quaternion targetRotation;
+    float currentAngle = 0f;
 
     public void Start()
     {
         SetColor(dragMaterial);
     }
+
+    void Update()
+    {
+        if (rotating)
+        {
+            transform.GetChild(0).rotation = Quaternion.Lerp(
+                transform.GetChild(0).rotation,
+                targetRotation,
+                rotateSpeed * Time.deltaTime * 2
+            );
+
+            if (Quaternion.Angle(transform.GetChild(0).rotation, targetRotation) < 0.1f)
+            {
+                transform.GetChild(0).rotation = targetRotation;
+                rotating = false;
+
+                PathManager.instance.RecalculateTemporaryPaths(this);
+            }
+
+        }
+    }
+
 
     // 🆕 Dışarıdan çağrılabilir validation metodu
     public bool IsCurrentPositionValid()
@@ -151,6 +177,16 @@ public class TetrisObject : MonoBehaviour
 
         PathManager.instance.RecalculateAllPaths();
     }
+    public void RotateTetris()
+    {
+        if (locked || rotating) return;
+
+        currentAngle += 90f;
+        if (currentAngle >= 360f) currentAngle -= 360f;
+
+        targetRotation = Quaternion.Euler(0, currentAngle, 0);
+        rotating = true;
+    }
 
     private bool CanAllSpawnsReachBase(ShaderGridMovement mover, List<Vector2Int> cellsToBlock)
     {
@@ -182,7 +218,7 @@ public class TetrisObject : MonoBehaviour
 
         return true;
     }
-    
+
 
     private IEnumerator FlashRed()
     {
@@ -192,9 +228,9 @@ public class TetrisObject : MonoBehaviour
 
         for (int b = 0; b < blinkCount; b++)
         {
-            SetColor(cantPlaceMaterial);
-            yield return new WaitForSeconds(singleBlinkTime);
             SetColor(dragMaterial);
+            yield return new WaitForSeconds(singleBlinkTime);
+            SetColor(cantPlaceMaterial);
             yield return new WaitForSeconds(singleBlinkTime);
         }
     }
