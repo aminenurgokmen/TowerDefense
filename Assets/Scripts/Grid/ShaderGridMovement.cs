@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.EventSystems;
 
 public class ShaderGridMovement : MonoBehaviour
 {
@@ -53,10 +54,16 @@ public class ShaderGridMovement : MonoBehaviour
 
     void HandleDrag()
     {
+
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
         if (Input.GetMouseButtonDown(0))
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+            
             CamController.instance.lastMousePos = Input.mousePosition;
 
             bool hitObject = Physics.Raycast(ray, out RaycastHit hit, 100f, 1 << 6);

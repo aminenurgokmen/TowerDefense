@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class CamController : MonoBehaviour
 {
@@ -34,6 +35,11 @@ public class CamController : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+            
             isDragging = true;
             lastMousePos = Input.mousePosition;
         }
@@ -41,6 +47,7 @@ public class CamController : MonoBehaviour
         if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
+            canMove = true;
         }
 
         if (isDragging)

@@ -108,6 +108,11 @@ public class TurretObject : MonoBehaviour
             TurretController.instance.ClearActiveTurret();
         }
 
+        if (CamController.instance != null)
+        {
+            CamController.instance.canMove = true;
+        }
+
         MoneyManager.instance.money -= cost;
         MoneyManager.instance.UpdateUI();
     }

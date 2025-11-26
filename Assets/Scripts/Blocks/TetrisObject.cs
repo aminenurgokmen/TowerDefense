@@ -56,9 +56,20 @@ public class TetrisObject : MonoBehaviour
         {
             if (mover.occupied[cell.x, cell.y])
             {
-                Debug.Log(cell.x + "" + "" + cell.y + " konumu zaten dolu! Lock iptal.");
+                Debug.Log(cell.x + " " + cell.y + " konumu zaten dolu! Lock iptal.");
                 return;
             }
+        }
+        
+        // 🆕 PATH KONTROLÜ - Bu tetris yerleştirilirse tüm spawn'lar base'e ulaşabilir mi?
+        if (!CanAllSpawnsReachBase(mover, previousCells))
+        {
+            Debug.Log("⛔ Bu tetris yerleştirilirse bir veya daha fazla spawn base'e ulaşamaz! Lock iptal.");
+            
+            // 🎨 Görsel feedback (opsiyonel - kırmızı yanıp sönme gibi)
+            StartCoroutine(FlashRed());
+            
+            return;
         }
         
         locked = true;
@@ -78,7 +89,7 @@ public class TetrisObject : MonoBehaviour
         foreach (var cell in previousCells)
         {
             mover.occupied[cell.x, cell.y] = true;
-            Debug.Log("✅ " + cell.x + "" + "" + cell.y + " konumu artık dolu.");
+            Debug.Log("✅ " + cell.x + " " + cell.y + " konumu artık dolu.");
         }
         
         // 🆕 TetrisTracker'a kaydet (OPTIMIZASYON)
@@ -86,15 +97,73 @@ public class TetrisObject : MonoBehaviour
         {
             TetrisTracker.instance.RegisterLockedTetris(this, previousCells);
         }
+
+        if (CamController.instance != null)
+        {
+            CamController.instance.canMove = true;
+        }
         
         PathManager.instance.RecalculateAllPaths();
+    }
+
+    // 🆕 Tüm spawn'ların base'e ulaşıp ulaşamayacağını kontrol et
+    private bool CanAllSpawnsReachBase(ShaderGridMovement mover, List<Vector2Int> cellsToBlock)
+    {
+        // Geçici grid oluştur (bu tetris yerleşmiş gibi)
+        bool[,] tempGrid = new bool[mover.gridWidth, mover.gridHeight];
+        System.Array.Copy(mover.occupied, tempGrid, mover.occupied.Length);
+        
+        // Bu tetrisin dolduracağı hücreleri işaretle
+        foreach (var cell in cellsToBlock)
+        {
+            tempGrid[cell.x, cell.y] = true;
+        }
+        
+        PathManager pm = PathManager.instance;
+        if (pm == null || pm.spawns == null || pm.spawns.Count == 0)
+        {
+            Debug.LogWarning("PathManager veya spawn'lar bulunamadı!");
+            return true; // Güvenli tarafta ol, yerleştirmeye izin ver
+        }
+        
+        // Her spawn için path kontrol et
+        foreach (var spawn in pm.spawns)
+        {
+            var path = GridPathfinding.FindPath(tempGrid, spawn.cell, pm.goalCell, null);
+            
+            // Eğer herhangi bir spawn base'e ulaşamazsa False döndür
+            if (path == null || path.Count == 0)
+            {
+                Debug.Log($"⚠️ Spawn {spawn.sphere.name} base'e ulaşamıyor!");
+                return false;
+            }
+        }
+        
+        // Tüm spawn'lar base'e ulaşabiliyorsa True döndür
+        return true;
+    }
+
+    // 🎨 Kırmızı yanıp sönme efekti (opsiyonel)
+    private System.Collections.IEnumerator FlashRed()
+    {
+        Material originalMat = ghostMaterial;
+        Material redMat = new Material(ghostMaterial);
+        redMat.color = Color.red;
+        
+        for (int i = 0; i < 3; i++)
+        {
+            SetColor(redMat);
+            yield return new WaitForSeconds(0.1f);
+            SetColor(originalMat);
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 
     void SetColor(Material mat)
     {
         foreach (Transform cube in transform.GetChild(0))
         {
-            var rend = cube.GetComponent<Renderer>();
+            var rend = cube.GetComponent<MeshRenderer>();
             if (rend != null)
                 rend.material = mat;
         }

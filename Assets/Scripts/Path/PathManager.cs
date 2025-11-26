@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,6 +20,16 @@ public class PathManager : MonoBehaviour
 
     void Start()
     {
+        // ✅ Obstacle'ların grid'i doldurmasını beklemek için Coroutine kullan
+        StartCoroutine(InitializePathsAfterObstacles());
+    }
+
+    // 🆕 Obstacle'lar grid'i doldurduktan sonra path hesapla
+    private IEnumerator InitializePathsAfterObstacles()
+    {
+        // 1 frame bekle - bu sürede tüm Start() metodları çalışmış olur
+        yield return null;
+
         CollectSpawnPointsFromEnemyWaveManager();
         CreateLineRenderers();
 
@@ -38,6 +49,7 @@ public class PathManager : MonoBehaviour
 
         UpdateSpawnCells();
     }
+    
     public void RecalculateAllPaths()
     {
         if (grid == null) return;
@@ -60,6 +72,7 @@ public class PathManager : MonoBehaviour
             UpdateSingleLine(spawn);
         }
     }
+    
     public void RecalculateTemporaryPaths(TetrisObject t)
     {
         if (grid == null || t == null) return;
