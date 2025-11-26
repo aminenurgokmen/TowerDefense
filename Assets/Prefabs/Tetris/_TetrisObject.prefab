@@ -45,6 +45,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8239554398969654172}
   - component: {fileID: 2645050459372175657}
+  - component: {fileID: 1588812198155180685}
   m_Layer: 6
   m_Name: _TetrisObject
   m_TagString: Untagged
@@ -94,7 +95,28 @@ MonoBehaviour:
     button: {fileID: 0}
     icon: {fileID: 0}
   rotateSpeed: 10
-  canvas: {fileID: 3201393991819612250}
+--- !u!95 &1588812198155180685
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617397982401502757}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b24bb940b88693c4f8d9127053c426c5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1430958932529170732
 GameObject:
   m_ObjectHideFlags: 0

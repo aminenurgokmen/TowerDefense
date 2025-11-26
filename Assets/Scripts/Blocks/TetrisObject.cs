@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEditor.Animations;
 
 public class TetrisObject : MonoBehaviour
 {
@@ -38,6 +39,7 @@ public class TetrisObject : MonoBehaviour
                 rotating = false;
 
                 PathManager.instance.RecalculateTemporaryPaths(this);
+                IsCurrentPositionValid();
             }
 
         }
@@ -222,6 +224,7 @@ public class TetrisObject : MonoBehaviour
 
     private IEnumerator FlashRed()
     {
+        GetComponent<Animator>().SetTrigger("cantplace");
         int blinkCount = 2;
         float totalDuration = .3f;
         float singleBlinkTime = totalDuration / (blinkCount * 2f);
@@ -233,6 +236,7 @@ public class TetrisObject : MonoBehaviour
             SetColor(cantPlaceMaterial);
             yield return new WaitForSeconds(singleBlinkTime);
         }
+
     }
 
     void SetColor(Material mat)
