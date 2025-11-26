@@ -7,18 +7,15 @@ public class TetrisObject : MonoBehaviour
     public float heightOffset = 0.5f;
     public bool locked = false;
     public int tetrisID;
-    public Material ghostMaterial, ownedMaterial;
-    public Material visualMaterial;
+    public Material cantPlaceMaterial, dragMaterial, ownedMaterial;
     private List<Vector2Int> previousCells = new List<Vector2Int>();
     public Sprite icon;
     public UIManager.TetrisData linkedCard;
 
     public void Start()
     {
-        SetColor(ghostMaterial);
-        Transform cubesParent = transform.GetChild(0);
-        foreach (Transform cube in cubesParent)
-            cube.GetChild(0).GetComponent<MeshRenderer>().material = ownedMaterial;
+        SetColor(dragMaterial);
+
     }
 
     public void LockOnGrid()
@@ -78,7 +75,7 @@ public class TetrisObject : MonoBehaviour
         }
 
         locked = true;
-        SetColor(visualMaterial);
+        SetColor(ownedMaterial);
         SetLayer(gameObject, 0);
 
         if (transform.childCount > 1)
@@ -151,7 +148,7 @@ public class TetrisObject : MonoBehaviour
     // 🎨 Kırmızı yanıp sönme efekti (opsiyonel)
     private IEnumerator FlashRed()
     {
-        Transform cubesParent = transform.GetChild(0);
+
 
         int blinkCount = 2;
         float totalDuration = .3f;
@@ -159,13 +156,11 @@ public class TetrisObject : MonoBehaviour
 
         for (int b = 0; b < blinkCount; b++)
         {
-            foreach (Transform cube in cubesParent)
-                cube.GetChild(0).GetComponent<MeshRenderer>().material = GameManager.instance.cantPlaceMaterial;
+            SetColor(cantPlaceMaterial);
 
             yield return new WaitForSeconds(singleBlinkTime);
 
-            foreach (Transform cube in cubesParent)
-                cube.GetChild(0).GetComponent<MeshRenderer>().material = ownedMaterial;
+            SetColor(dragMaterial);
 
             yield return new WaitForSeconds(singleBlinkTime);
         }
@@ -174,12 +169,9 @@ public class TetrisObject : MonoBehaviour
 
     void SetColor(Material mat)
     {
-        foreach (Transform cube in transform.GetChild(0))
-        {
-            var rend = cube.GetComponent<MeshRenderer>();
-            if (rend != null)
-                rend.material = mat;
-        }
+        Transform cubesParent = transform.GetChild(0);
+        foreach (Transform cube in cubesParent)
+            cube.GetChild(0).GetComponent<MeshRenderer>().material = mat;
     }
 
     void SetLayer(GameObject obj, int layer)

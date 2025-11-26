@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public List<GameObject> tetrisPrefabs;
     public List<GameObject> turretPrefabs;
-    public Material cantPlaceMaterial;
+
 
 
     private void Awake()

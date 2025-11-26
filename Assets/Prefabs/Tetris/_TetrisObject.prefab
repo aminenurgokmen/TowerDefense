@@ -85,9 +85,9 @@ MonoBehaviour:
   heightOffset: 0.5
   locked: 0
   tetrisID: 0
-  ghostMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
+  cantPlaceMaterial: {fileID: 2100000, guid: 83c4e574901b16c43946db043115c72c, type: 2}
+  dragMaterial: {fileID: 2100000, guid: f2bd9a8d6e5e75f47a728ac08fcb3c05, type: 2}
   ownedMaterial: {fileID: 2100000, guid: 9def3daee9fb409438977b600f78c925, type: 2}
-  visualMaterial: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
   icon: {fileID: 21300000, guid: 7ab74e659e1f0a34d9cfec21c478fc12, type: 3}
   linkedCard:
     tetrisID: 0
