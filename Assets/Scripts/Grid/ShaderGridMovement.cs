@@ -179,6 +179,9 @@ public class ShaderGridMovement : MonoBehaviour
 
             PathManager.instance.RecalculateTemporaryPaths(activeTetris);
 
+            // 🆕 Drag sırasında sürekli validation kontrol et
+            activeTetris.IsCurrentPositionValid();
+
             planeMaterial.SetFloat("_SphereMaskRadius", 0f);
             Vector3 center = GetBlockCenter(activeTetris);
             planeMaterial.SetVector("_SphereMaskPosition", center);
