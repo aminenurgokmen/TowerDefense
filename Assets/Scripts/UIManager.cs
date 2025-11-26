@@ -147,12 +147,77 @@ public class UIManager : MonoBehaviour
 
     public void ReactivateCard(int tetrisID)
     {
+        // Önce var olan kartı bul
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
+        
         if (card != null)
         {
+            // Kart zaten var, sadece aktif et
             card.button.interactable = true;
             card.button.gameObject.SetActive(true);
+            Debug.Log($"♻️ Kart tekrar aktif edildi! (Tetris ID: {tetrisID})");
         }
+        else
+        {
+            // Kart silinmişse yeniden oluştur
+            Debug.Log($"⚠️ Kart bulunamadı, yeniden oluşturuluyor... (ID: {tetrisID})");
+            RecreateCard(tetrisID);
+        }
+    }
+
+    // 🆕 Kartı yeniden oluştur
+    private void RecreateCard(int tetrisID)
+    {
+        var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(tetrisID);
+        if (selectedPrefab == null)
+        {
+            Debug.LogError("❌ Tetris prefab bulunamadı!");
+            return;
+        }
+
+        var tetrisObj = selectedPrefab.GetComponent<TetrisObject>();
+        if (tetrisObj == null)
+        {
+            Debug.LogError("❌ TetrisObject component bulunamadı!");
+            return;
+        }
+
+        if (tetrisCardContainer == null)
+        {
+            Debug.LogError("❌ Tetris Card Container atanmamış!");
+            return;
+        }
+
+        GameObject newObj = Instantiate(tetrisCardPrefab, tetrisCardContainer);
+
+        Button btn = newObj.GetComponent<Button>();
+        Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
+
+        if (btn == null || icon == null)
+        {
+            Debug.LogError("❌ Button veya Icon bulunamadı!");
+            Destroy(newObj);
+            return;
+        }
+
+        TetrisData newData = new TetrisData
+        {
+            tetrisID = tetrisID,
+            button = btn,
+            icon = icon
+        };
+
+        newData.icon.sprite = tetrisObj.icon;
+
+        // ✅ DATA'yı gönder
+        btn.onClick.AddListener(() => OnCardClicked(newData));
+
+        tetrisDatas.Add(newData);
+
+        btn.gameObject.SetActive(true);
+        btn.interactable = true;
+
+        Debug.Log($"🟩 Kart yeniden oluşturuldu! ID: {tetrisID}");
     }
     public void ReactivateTurretCard(int turretID)
     {
@@ -170,6 +235,31 @@ public class UIManager : MonoBehaviour
     }
     public void StartAttack()
     {
+        // 🆕 Eğer sahnede lock olmamış tetris varsa, kartına geri koy
+        if (BlockController.instance != null && BlockController.instance.CurrentBlock != null)
+        {
+            TetrisObject tetris = BlockController.instance.CurrentBlock.GetComponent<TetrisObject>();
+            if (tetris != null && !tetris.locked)
+            {
+                tetris.DemolishTetris();
+            }
+        }
+        
+        // 🆕 Aynı şekilde lock olmamış turret varsa temizle
+        if (TurretController.instance != null && TurretController.instance.CurrentTurret != null)
+        {
+            TurretObject turret = TurretController.instance.CurrentTurret.GetComponent<TurretObject>();
+            if (turret != null && !turret.locked)
+            {
+                // Kartı tekrar aktif et
+                ReactivateTurretCard(turret.turretID);
+                
+                // Turret'i yok et
+                Destroy(TurretController.instance.CurrentTurret);
+                TurretController.instance.ClearActiveTurret();
+            }
+        }
+        
         EnemyWaveManager.instance.StartNextWave();
     }
     public void DrawNewTetrisCard()

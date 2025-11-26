@@ -780,6 +780,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2645050459372175657, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: DemolishTetris
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: TetrisObject, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -41,11 +41,14 @@ public class TetrisObject : MonoBehaviour
                 PathManager.instance.RecalculateTemporaryPaths(this);
                 IsCurrentPositionValid();
             }
+        }
 
+        // 🆕 D tuşu ile demolish (sadece lock edilmemişse)
+        if (Input.GetKeyDown(KeyCode.D) && !locked)
+        {
+            DemolishTetris();
         }
     }
-
-
     // 🆕 Dışarıdan çağrılabilir validation metodu
     public bool IsCurrentPositionValid()
     {
@@ -189,6 +192,46 @@ public class TetrisObject : MonoBehaviour
         targetRotation = Quaternion.Euler(0, currentAngle, 0);
         rotating = true;
     }
+
+    public void DemolishTetris()
+{
+    if (locked)
+    {
+        Debug.Log("❌ Lock edilmiş tetrisler demolish edilemez!");
+        return;
+    }
+
+    // ✅ Kartı geri aktif et
+    if (linkedCard != null)
+    {
+        linkedCard.button.interactable = true;
+        linkedCard.button.gameObject.SetActive(true);
+        Debug.Log($"♻️ Kart tekrar aktif edildi! (Tetris ID: {tetrisID})");
+        linkedCard = null;
+    }
+    else if (UIManager.instance != null)
+    {
+        // Fallback: linkedCard yoksa manuel aktif et
+        UIManager.instance.ReactivateCard(tetrisID);
+    }
+
+    // ✅ BlockController'dan temizle
+    if (BlockController.instance != null && BlockController.instance.CurrentBlock == gameObject)
+    {
+        BlockController.instance.currentBlock = null;
+    }
+
+    // ✅ ShaderGridMovement'dan temizle
+    if (ShaderGridMovement.instance != null && ShaderGridMovement.instance.activeTetris == this)
+    {
+        ShaderGridMovement.instance.activeTetris = null;
+    }
+
+    Debug.Log($"🗑️ Tetris (ID: {tetrisID}) demolish edildi!");
+
+    // ✅ Objeyi yok et
+    Destroy(gameObject);
+}
 
     private bool CanAllSpawnsReachBase(ShaderGridMovement mover, List<Vector2Int> cellsToBlock)
     {

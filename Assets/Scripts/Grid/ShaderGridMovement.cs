@@ -11,7 +11,9 @@ public class ShaderGridMovement : MonoBehaviour
     public int gridHeight = 10;
     private Plane groundPlane;
     private bool isDragging = false;
-    private TetrisObject activeTetris;
+    [HideInInspector]
+    public TetrisObject activeTetris;
+    
     private TurretObject activeTurret;
     public bool[,] occupied;
     public bool[,] hasTurret; // 🆕 Taret grid'i
