@@ -7,7 +7,7 @@ public class EnemyWaveManager : MonoBehaviour
     public static EnemyWaveManager instance;
     public List<Wave> waves = new List<Wave>();
     private int currentWaveIndex = -1;
-    private bool waveRunning = false;
+    public bool waveRunning = false;
     private PathManager pathManager => PathManager.instance;
 
     void Awake()

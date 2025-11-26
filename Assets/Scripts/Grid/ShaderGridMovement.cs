@@ -106,7 +106,7 @@ public class ShaderGridMovement : MonoBehaviour
                 else if (activeTurret != null && !activeTurret.locked)
                 {
                     float distance = Vector3.Distance(new Vector3(clickPoint.x, 0, clickPoint.z), 
-                                                    new Vector3(activeTurret.transform.position.x, 0, activeTurret.transform.position.z));
+                      new Vector3(activeTurret.transform.position.x, 0, activeTurret.transform.position.z));
                     
                     // Eğer turret'e 1.5 birim yakınsa tut
                     if (distance < 1.5f)

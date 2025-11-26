@@ -13,6 +13,8 @@ public class UIManager : MonoBehaviour
     private Button lastSelectedButton = null;
     public GameObject tetrisCardPrefab;
     public Transform tetrisCardContainer;
+    public int drawCost = 5;
+    public Text drawCostText;
 
     void Awake()
     {
@@ -50,6 +52,7 @@ public class UIManager : MonoBehaviour
 
     private void OnCardClicked(TetrisData data)
     {
+        if(EnemyWaveManager.instance.waveRunning) return;
         // 🔒 Eğer bu karta daha önce basıldıysa tekrar çalışmasın
         if (data == null || !data.button.interactable)
             return;
@@ -171,6 +174,9 @@ public class UIManager : MonoBehaviour
     }
     public void DrawNewTetrisCard()
     {
+        if (MoneyManager.instance.money <= 0 || MoneyManager.instance.money < drawCost) return;
+        MoneyManager.instance.money -= drawCost;
+        MoneyManager.instance.UpdateUI();
         int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisPrefabs.Count);
 
         var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(randomID);
