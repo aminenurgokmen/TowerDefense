@@ -10,12 +10,87 @@ public class EnemyWaveManager : MonoBehaviour
     public bool waveRunning = false;
     private PathManager pathManager => PathManager.instance;
     
+    [Header("Line Materials")]
+    public Material idleLineMaterial;  // Beyaz - düşman yoksa
+    public Material activeLineMaterial; // Kırmızı - düşman varsa
+    
     // ✅ Wave'deki tüm düşmanları takip etmek için liste
-    private List<GameObject> activeEnemies = new List<GameObject>();
+    private HashSet<EnemyScript> activeEnemiesSet = new HashSet<EnemyScript>(); // 🔥 HashSet ile takip
 
     void Awake()
     {
         instance = this;
+    }
+
+    void Start()
+    {
+        // ✅ PathManager'ın spawn'ları toplaması için bekle
+        StartCoroutine(InitializeLineColors());
+    }
+
+    private IEnumerator InitializeLineColors()
+    {
+        // 🔥 1 frame bekle - PathManager spawn'ları toplasın
+        yield return null;
+        
+        // ✅ İlk wave için line'ları ayarla
+        UpdateLineColorsForCurrentWave();
+    }
+
+    // 🔥 SADECE MEVCUT WAVE'E GÖRE LINE RENKLERİNİ GÜNCELLE
+    private void UpdateLineColorsForCurrentWave()
+    {
+        if (pathManager == null || pathManager.spawns == null) return;
+        
+        // 🔥 Bir sonraki wave'in index'ini hesapla
+        int nextWaveIndex = currentWaveIndex + 1;
+        
+        // Eğer wave index geçersizse, tüm line'ları idle yap
+        if (nextWaveIndex >= waves.Count || nextWaveIndex < 0)
+        {
+            foreach (var spawnPoint in pathManager.spawns)
+            {
+                if (spawnPoint.line != null && idleLineMaterial != null)
+                    spawnPoint.line.material = idleLineMaterial;
+            }
+            Debug.Log("🏁 Tüm wave'ler bitti veya henüz başlamadı - Line'lar idle");
+            return;
+        }
+
+        // 🔥 BİR SONRAKİ WAVE'İ AL
+        Wave nextWave = waves[nextWaveIndex];
+        Debug.Log($"📋 Line renkleri güncelleniyor: {nextWave.waveName} için hazırlanıyor");
+
+        // Önce tüm spawn noktalarını beyaz yap
+        foreach (var spawnPoint in pathManager.spawns)
+        {
+            if (spawnPoint.line != null && idleLineMaterial != null)
+                spawnPoint.line.material = idleLineMaterial;
+        }
+
+        // 🔥 SADECE BU WAVE'DEKİ SPAWN POINTLERİ YEŞİL YAP
+        foreach (var spawnConfig in nextWave.spawns)
+        {
+            if (spawnConfig.spawnTransform == null) continue;
+            
+            // Bu spawn'da düşman var mı kontrol et
+            int enemyCount = 0;
+            foreach (var enemyData in spawnConfig.enemySpawns)
+            {
+                enemyCount += enemyData.count;
+            }
+
+            // Eğer düşman varsa, bu spawn'ın line'ını yeşil yap
+            if (enemyCount > 0)
+            {
+                var spawnPoint = pathManager.spawns.Find(s => s.sphere == spawnConfig.spawnTransform);
+                if (spawnPoint != null && spawnPoint.line != null && activeLineMaterial != null)
+                {
+                    spawnPoint.line.material = activeLineMaterial;
+                    Debug.Log($"✅ {spawnConfig.spawnTransform.name} line'ı ACTIVE olarak ayarlandı ({enemyCount} düşman)");
+                }
+            }
+        }
     }
 
     public void StartNextWave()
@@ -25,7 +100,7 @@ public class EnemyWaveManager : MonoBehaviour
         currentWaveIndex++;
         if (currentWaveIndex >= waves.Count)
         {
-            Debug.Log("TÜM WAVELER BİTTİ!");
+            Debug.Log("TÜÜM WAVELER BİTTİ!");
             return;
         }
 
@@ -35,7 +110,7 @@ public class EnemyWaveManager : MonoBehaviour
     private IEnumerator RunWave(int index)
     {
         waveRunning = true;
-        activeEnemies.Clear(); // ✅ Yeni wave için listeyi temizle
+        activeEnemiesSet.Clear(); // 🔥 HashSet'i temizle
 
         Wave wave = waves[index];
         Debug.Log($"--- {wave.waveName} başladı ---");
@@ -50,7 +125,7 @@ public class EnemyWaveManager : MonoBehaviour
                 continue;
             }
 
-            if (spawn.enemies.Count == 0)
+            if (spawn.enemySpawns.Count == 0)
                 continue;
                 
             Coroutine c = StartCoroutine(SpawnLoop(spawn));
@@ -61,20 +136,23 @@ public class EnemyWaveManager : MonoBehaviour
         foreach (var c in runningSpawns)
             yield return c;
 
-        Debug.Log($"✅ Tüm düşmanlar spawn oldu. Toplam: {activeEnemies.Count}");
+        Debug.Log($"✅ Tüm düşmanlar spawn oldu. Toplam: {activeEnemiesSet.Count}");
 
-        // ✅ Tüm düşmanlar ölene kadar bekle
-        while (activeEnemies.Count > 0)
+        // 🔥 HashSet boşalana kadar bekle - null kontrolü otomatik
+        while (activeEnemiesSet.Count > 0)
         {
-            // Null (ölmüş) düşmanları temizle
-            activeEnemies.RemoveAll(enemy => enemy == null);
-            yield return new WaitForSeconds(0.5f); // Her 0.5 saniyede kontrol et
+            // 🔥 Null olanları temizle (destroyed düşmanlar)
+            activeEnemiesSet.RemoveWhere(enemy => enemy == null);
+            
+            yield return null; // Frame bekle
         }
 
         Debug.Log($"--- {wave.waveName} tamamlandı (tüm düşmanlar öldü) ---");
-        waves.RemoveAt(index);
-        currentWaveIndex--;
+        
         waveRunning = false;
+
+        // Wave bittikten sonra BİR SONRAKİ WAVE'İN line renklerini güncelle
+        UpdateLineColorsForCurrentWave();
     }
     
     private IEnumerator SpawnLoop(SpawnConfig spawn)
@@ -94,34 +172,44 @@ public class EnemyWaveManager : MonoBehaviour
             yield break;
         }
         
-        if (spawn.lineMaterial != null)
+        // ✅ Her EnemySpawnData için döngü
+        foreach (var enemyData in spawn.enemySpawns)
         {
-            if (spawnPoint.line != null)
-                spawnPoint.line.material = spawn.lineMaterial;
+            // ✅ Belirtilen sayı kadar spawn et
+            for (int i = 0; i < enemyData.count; i++)
+            {
+                Vector3 pos = spawn.spawnTransform.position;
+                GameObject enemyObj = Instantiate(enemyData.enemyPrefab, pos, Quaternion.identity);
+
+                // 🔥 EnemyScript referansını HashSet'e ekle
+                var enemyScript = enemyObj.GetComponent<EnemyScript>();
+                if (enemyScript != null)
+                {
+                    activeEnemiesSet.Add(enemyScript);
+                    enemyScript.SetPath(path);
+                }
+
+                yield return new WaitForSeconds(spawn.duration);
+            }
         }
-        
-        foreach (var prefab in spawn.enemies)
-        {
-            Vector3 pos = spawn.spawnTransform.position;
-            GameObject enemy = Instantiate(prefab, pos, Quaternion.identity);
+    }
 
-            // ✅ Spawn edilen düşmanı listeye ekle
-            activeEnemies.Add(enemy);
+    // 🔥 KALDIRILDI - Artık gerek yok, HashSet otomatik temizliyor
+    // public void OnEnemyKilled() { ... }
 
-            var mover = enemy.GetComponent<EnemyScript>();
-            if (mover != null)
-                mover.SetPath(path);
-
-            yield return new WaitForSeconds(spawn.duration);
-        }
+    // ✅ YENİ SINIF: Enemy Type + Count
+    [System.Serializable]
+    public class EnemySpawnData
+    {
+        public GameObject enemyPrefab;
+        public int count = 1;
     }
 
     [System.Serializable]
     public class SpawnConfig
     {
         public Transform spawnTransform;
-        public Material lineMaterial;
-        public List<GameObject> enemies;
+        public List<EnemySpawnData> enemySpawns = new List<EnemySpawnData>();
         public float duration = 1f;
     }
 

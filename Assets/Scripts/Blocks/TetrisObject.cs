@@ -194,45 +194,50 @@ public class TetrisObject : MonoBehaviour
     }
 
     public void DemolishTetris()
-{
-    if (locked)
     {
-        Debug.Log("❌ Lock edilmiş tetrisler demolish edilemez!");
-        return;
+        if (locked)
+        {
+            Debug.Log("❌ Lock edilmiş tetrisler demolish edilemez!");
+            return;
+        }
+
+        // ✅ Kartı geri aktif et
+        if (linkedCard != null)
+        {
+            linkedCard.button.interactable = true;
+            linkedCard.button.gameObject.SetActive(true);
+            Debug.Log($"♻️ Kart tekrar aktif edildi! (Tetris ID: {tetrisID})");
+            linkedCard = null;
+        }
+        else if (UIManager.instance != null)
+        {
+            // Fallback: linkedCard yoksa manuel aktif et
+            UIManager.instance.ReactivateCard(tetrisID);
+        }
+
+        // ✅ BlockController'dan temizle
+        if (BlockController.instance != null && BlockController.instance.CurrentBlock == gameObject)
+        {
+            BlockController.instance.currentBlock = null;
+        }
+
+        // ✅ ShaderGridMovement'dan temizle
+        if (ShaderGridMovement.instance != null && ShaderGridMovement.instance.activeTetris == this)
+        {
+            ShaderGridMovement.instance.activeTetris = null;
+        }
+
+        // 🆕 Path'leri yeniden hesapla - tetris kaldırıldığı için line'lar eski haline dönsün
+        if (PathManager.instance != null)
+        {
+            PathManager.instance.RecalculateAllPaths();
+        }
+
+        Debug.Log($"🗑️ Tetris (ID: {tetrisID}) demolish edildi ve path'ler güncellendi!");
+
+        // ✅ Objeyi yok et
+        Destroy(gameObject);
     }
-
-    // ✅ Kartı geri aktif et
-    if (linkedCard != null)
-    {
-        linkedCard.button.interactable = true;
-        linkedCard.button.gameObject.SetActive(true);
-        Debug.Log($"♻️ Kart tekrar aktif edildi! (Tetris ID: {tetrisID})");
-        linkedCard = null;
-    }
-    else if (UIManager.instance != null)
-    {
-        // Fallback: linkedCard yoksa manuel aktif et
-        UIManager.instance.ReactivateCard(tetrisID);
-    }
-
-    // ✅ BlockController'dan temizle
-    if (BlockController.instance != null && BlockController.instance.CurrentBlock == gameObject)
-    {
-        BlockController.instance.currentBlock = null;
-    }
-
-    // ✅ ShaderGridMovement'dan temizle
-    if (ShaderGridMovement.instance != null && ShaderGridMovement.instance.activeTetris == this)
-    {
-        ShaderGridMovement.instance.activeTetris = null;
-    }
-
-    Debug.Log($"🗑️ Tetris (ID: {tetrisID}) demolish edildi!");
-
-    // ✅ Objeyi yok et
-    Destroy(gameObject);
-}
-
     private bool CanAllSpawnsReachBase(ShaderGridMovement mover, List<Vector2Int> cellsToBlock)
     {
         bool[,] tempGrid = new bool[mover.gridWidth, mover.gridHeight];

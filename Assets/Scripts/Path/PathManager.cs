@@ -109,8 +109,11 @@ public class PathManager : MonoBehaviour
             lr.widthMultiplier = 0.08f;
             lr.positionCount = 0;
 
-            if (s.lineMaterial != null)
-                lr.material = new Material(s.lineMaterial);
+            // ✅ Başlangıç material'ını EnemyWaveManager'dan al
+            if (EnemyWaveManager.instance != null && EnemyWaveManager.instance.idleLineMaterial != null)
+            {
+                lr.material = new Material(EnemyWaveManager.instance.idleLineMaterial);
+            }
 
             lr.useWorldSpace = true;
             lr.numCapVertices = 4;
@@ -176,10 +179,10 @@ public class PathManager : MonoBehaviour
                 if (!added.Add(s.spawnTransform))
                     continue;
 
+                // ✅ lineMaterial kaldırıldı - artık SpawnPoint'te sadece sphere var
                 SpawnPoint sp = new SpawnPoint
                 {
-                    sphere = s.spawnTransform,
-                    lineMaterial = s.lineMaterial
+                    sphere = s.spawnTransform
                 };
 
                 spawns.Add(sp);
@@ -197,7 +200,7 @@ public class PathManager : MonoBehaviour
     public class SpawnPoint
     {
         public Transform sphere;
-        public Material lineMaterial;
+        // ✅ lineMaterial kaldırıldı - artık EnemyWaveManager'dan alınıyor
         public Vector2Int cell;
         public LineRenderer line;
         public List<Vector2Int> path;

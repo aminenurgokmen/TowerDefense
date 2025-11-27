@@ -4006,30 +4006,46 @@ MonoBehaviour:
   - waveName: 0
     spawns:
     - spawnTransform: {fileID: 301572632}
-      lineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
-      enemies:
-      - {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-      - {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-      duration: 5
+      enemySpawns:
+      - enemyPrefab: {fileID: 1203862388232513745, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+        count: 5
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 10
+      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
+        count: 6
+      duration: 0.5
     - spawnTransform: {fileID: 156218135}
-      lineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
-      enemies:
-      - {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-      - {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
+      enemySpawns:
+      - enemyPrefab: {fileID: 1203862388232513745, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+        count: 10
+      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
+        count: 9
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 6
       duration: 1
   - waveName: 1
     spawns:
     - spawnTransform: {fileID: 301572632}
-      lineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
-      enemies:
-      - {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-      duration: 5
+      enemySpawns:
+      - enemyPrefab: {fileID: 1203862388232513745, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+        count: 7
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 10
+      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
+        count: 15
+      duration: 1
     - spawnTransform: {fileID: 156218135}
-      lineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
-      enemies:
-      - {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
+      enemySpawns:
+      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
+        count: 10
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 15
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 7
       duration: 1
   waveRunning: 0
+  idleLineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
+  activeLineMaterial: {fileID: 2100000, guid: c432e4456cafd4945b4daec2aefa97fb, type: 2}
 --- !u!4 &1601667311
 Transform:
   m_ObjectHideFlags: 0

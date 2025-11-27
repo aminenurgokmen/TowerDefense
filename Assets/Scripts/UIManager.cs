@@ -241,7 +241,13 @@ public class UIManager : MonoBehaviour
             TetrisObject tetris = BlockController.instance.CurrentBlock.GetComponent<TetrisObject>();
             if (tetris != null && !tetris.locked)
             {
-                tetris.DemolishTetris();
+                tetris.DemolishTetris(); // Bu zaten içinde RecalculateAllPaths() çağırıyor
+                
+                // ✅ Kamera hareketini tekrar aktif et
+                if (CamController.instance != null)
+                {
+                    CamController.instance.canMove = true;
+                }
             }
         }
         
@@ -257,6 +263,12 @@ public class UIManager : MonoBehaviour
                 // Turret'i yok et
                 Destroy(TurretController.instance.CurrentTurret);
                 TurretController.instance.ClearActiveTurret();
+                
+                // ✅ Kamera hareketini tekrar aktif et
+                if (CamController.instance != null)
+                {
+                    CamController.instance.canMove = true;
+                }
             }
         }
         
