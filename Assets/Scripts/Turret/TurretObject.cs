@@ -1,18 +1,25 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class TurretObject : MonoBehaviour
 {
     public float heightOffset = 0.5f;
     public bool locked = false;
     public Material ghostMaterial;
-    public Material visualMaterial;
     private LineRenderer rangeIndicator;
     private Turrets turretScript;
     public int turretID;
     public int cost;
+    
+    // ✅ Her renderer'ın orijinal material'ını sakla
+    private Dictionary<Renderer, Material> originalMaterials = new Dictionary<Renderer, Material>();
 
     void Start()
     {
+        // ✅ Önce orijinal material'ları kaydet
+        SaveOriginalMaterials();
+        
+        // Sonra ghost material'a çevir
         SetColor(ghostMaterial);
         SetLayer(gameObject, 6); // Drag için Layer 6
         
@@ -22,6 +29,37 @@ public class TurretObject : MonoBehaviour
         {
             rangeIndicator = turretScript.rangeIndicator;
             rangeIndicator.enabled = true; // Başlangıçta göster
+        }
+    }
+    
+    // ✅ Tüm renderer'ların orijinal material'larını kaydet
+    void SaveOriginalMaterials()
+    {
+        originalMaterials.Clear();
+        
+        // Kendi renderer'ı
+        var rend = GetComponent<Renderer>();
+        if (rend != null)
+            originalMaterials[rend] = rend.material;
+        
+        // Child renderer'lar
+        foreach (Transform child in transform)
+        {
+            var childRend = child.GetComponent<Renderer>();
+            if (childRend != null)
+                originalMaterials[childRend] = childRend.material;
+        }
+    }
+    
+    // ✅ Orijinal material'lara geri dön
+    void RestoreOriginalMaterials()
+    {
+        foreach (var kvp in originalMaterials)
+        {
+            if (kvp.Key != null) // Renderer hala varsa
+            {
+                kvp.Key.material = kvp.Value; // Orijinal material'ı geri yükle
+            }
         }
     }
 
@@ -54,7 +92,7 @@ public class TurretObject : MonoBehaviour
             return;
         }
 
-        // ✅ SADECE occupied olan yerlere (tetris blokları) yerleştirilebilir
+        // ✅ SADECE occupied olan yerlere (tetris bloklarına) yerleştirilebilir
         if (!mover.occupied[x, y])
         {
             Debug.Log($"❌ {x},{y} boş! Sadece tetris bloklarının üstüne yerleştirebilirsin.");
@@ -81,7 +119,10 @@ public class TurretObject : MonoBehaviour
 
         // Lock işlemi
         locked = true;
-        SetColor(visualMaterial);
+        
+        // ✅ Orijinal material'lara geri dön (visualMaterial yerine)
+        RestoreOriginalMaterials();
+        
         SetLayer(gameObject, 0);
 
         // Taret grid'ini güncelle
@@ -96,7 +137,7 @@ public class TurretObject : MonoBehaviour
         if (transform.childCount > 1)
             transform.GetChild(2).gameObject.SetActive(false);
 
-        // 🆕 BURAYA EKLE - Kartı tekrar aktif et
+        // 🆕 Kartı tekrar aktif et
         if (UIManager.instance != null)
         {
             UIManager.instance.ReactivateTurretCard(turretID);
