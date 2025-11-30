@@ -11,41 +11,48 @@ public class EnemyWaveManager : MonoBehaviour
     private PathManager pathManager => PathManager.instance;
     
     [Header("Line Materials")]
-    public Material idleLineMaterial;  // Beyaz - düşman yoksa
-    public Material activeLineMaterial; // Kırmızı - düşman varsa
+    public Material idleLineMaterial;
+    public Material activeLineMaterial;
     
-    // ✅ Wave'deki tüm düşmanları takip etmek için liste
-    private HashSet<EnemyScript> activeEnemiesSet = new HashSet<EnemyScript>(); // 🔥 HashSet ile takip
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip allWavesCompletedClip;
+    
+    private HashSet<EnemyScript> activeEnemiesSet = new HashSet<EnemyScript>();
+    private bool baseDestroyed = false; // 🚨 Base yıkıldı mı?
 
     void Awake()
     {
         instance = this;
+        
+        // AudioSource yoksa otomatik ekle
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
+        }
     }
 
     void Start()
     {
-        // ✅ PathManager'ın spawn'ları toplaması için bekle
         StartCoroutine(InitializeLineColors());
     }
 
     private IEnumerator InitializeLineColors()
     {
-        // 🔥 1 frame bekle - PathManager spawn'ları toplasın
         yield return null;
-        
-        // ✅ İlk wave için line'ları ayarla
         UpdateLineColorsForCurrentWave();
     }
 
-    // 🔥 SADECE MEVCUT WAVE'E GÖRE LINE RENKLERİNİ GÜNCELLE
     private void UpdateLineColorsForCurrentWave()
     {
         if (pathManager == null || pathManager.spawns == null) return;
         
-        // 🔥 Bir sonraki wave'in index'ini hesapla
         int nextWaveIndex = currentWaveIndex + 1;
         
-        // Eğer wave index geçersizse, tüm line'ları idle yap
         if (nextWaveIndex >= waves.Count || nextWaveIndex < 0)
         {
             foreach (var spawnPoint in pathManager.spawns)
@@ -57,30 +64,25 @@ public class EnemyWaveManager : MonoBehaviour
             return;
         }
 
-        // 🔥 BİR SONRAKİ WAVE'İ AL
         Wave nextWave = waves[nextWaveIndex];
         Debug.Log($"📋 Line renkleri güncelleniyor: {nextWave.waveName} için hazırlanıyor");
 
-        // Önce tüm spawn noktalarını beyaz yap
         foreach (var spawnPoint in pathManager.spawns)
         {
             if (spawnPoint.line != null && idleLineMaterial != null)
                 spawnPoint.line.material = idleLineMaterial;
         }
 
-        // 🔥 SADECE BU WAVE'DEKİ SPAWN POINTLERİ YEŞİL YAP
         foreach (var spawnConfig in nextWave.spawns)
         {
             if (spawnConfig.spawnTransform == null) continue;
             
-            // Bu spawn'da düşman var mı kontrol et
             int enemyCount = 0;
             foreach (var enemyData in spawnConfig.enemySpawns)
             {
                 enemyCount += enemyData.count;
             }
 
-            // Eğer düşman varsa, bu spawn'ın line'ını yeşil yap
             if (enemyCount > 0)
             {
                 var spawnPoint = pathManager.spawns.Find(s => s.sphere == spawnConfig.spawnTransform);
@@ -96,11 +98,23 @@ public class EnemyWaveManager : MonoBehaviour
     public void StartNextWave()
     {
         if (waveRunning) return;
+        
+        // 🚨 Base yıkıldıysa yeni wave başlatma
+        if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))
+        {
+            Debug.Log("❌ Base yıkıldı, yeni wave başlatılamıyor!");
+            return;
+        }
 
         currentWaveIndex++;
         if (currentWaveIndex >= waves.Count)
         {
-            Debug.Log("TÜÜM WAVELER BİTTİ!");
+            Debug.Log("🎉 TÜÜÜM WAVELER BİTTİ!");
+            // 🚨 Base hala ayaktaysa WIN
+            if (!baseDestroyed && BaseScript.instance != null && !BaseScript.instance.IsDestroyed())
+            {
+                PlayAllWavesCompletedAudio();
+            }
             return;
         }
 
@@ -110,7 +124,7 @@ public class EnemyWaveManager : MonoBehaviour
     private IEnumerator RunWave(int index)
     {
         waveRunning = true;
-        activeEnemiesSet.Clear(); // 🔥 HashSet'i temizle
+        activeEnemiesSet.Clear();
 
         Wave wave = waves[index];
         Debug.Log($"--- {wave.waveName} başladı ---");
@@ -132,27 +146,48 @@ public class EnemyWaveManager : MonoBehaviour
             runningSpawns.Add(c);
         }
         
-        // ✅ Tüm spawn işlemleri bitene kadar bekle
         foreach (var c in runningSpawns)
             yield return c;
 
         Debug.Log($"✅ Tüm düşmanlar spawn oldu. Toplam: {activeEnemiesSet.Count}");
 
-        // 🔥 HashSet boşalana kadar bekle - null kontrolü otomatik
+        // 🚨 Düşmanlar ölene kadar bekle VEYA base yıkılana kadar
         while (activeEnemiesSet.Count > 0)
         {
-            // 🔥 Null olanları temizle (destroyed düşmanlar)
-            activeEnemiesSet.RemoveWhere(enemy => enemy == null);
+            // Base yıkıldıysa döngüden çık
+            if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))
+            {
+                Debug.Log("💥 Base wave sırasında yıkıldı - Wave sonlandırılıyor");
+                waveRunning = false;
+                yield break; // Wave'i sonlandır
+            }
             
-            yield return null; // Frame bekle
+            activeEnemiesSet.RemoveWhere(enemy => enemy == null);
+            yield return null;
         }
 
         Debug.Log($"--- {wave.waveName} tamamlandı (tüm düşmanlar öldü) ---");
         
         waveRunning = false;
 
-        // Wave bittikten sonra BİR SONRAKİ WAVE'İN line renklerini güncelle
-        UpdateLineColorsForCurrentWave();
+        // 🚨 Wave bittikten sonra base kontrolü - ÖNCELİK 1
+        if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))
+        {
+            Debug.Log("💀 Base yıkıldı - LOSE!");
+            // Lose müziği BaseScript'te zaten çalıyor
+            yield break;
+        }
+
+        // 🎊 Tüm wave'ler bitti mi kontrolü - ÖNCELİK 2
+        if (currentWaveIndex >= waves.Count - 1)
+        {
+            Debug.Log("🎊 TÜM WAVELER TAMAMLANDI - WIN!");
+            PlayAllWavesCompletedAudio();
+        }
+        else
+        {
+            UpdateLineColorsForCurrentWave();
+        }
     }
     
     private IEnumerator SpawnLoop(SpawnConfig spawn)
@@ -172,16 +207,20 @@ public class EnemyWaveManager : MonoBehaviour
             yield break;
         }
         
-        // ✅ Her EnemySpawnData için döngü
         foreach (var enemyData in spawn.enemySpawns)
         {
-            // ✅ Belirtilen sayı kadar spawn et
             for (int i = 0; i < enemyData.count; i++)
             {
+                // 🚨 Base yıkıldıysa spawn'ı durdur
+                if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))
+                {
+                    Debug.Log("⚠️ Base yıkıldı - Spawn durduruldu");
+                    yield break;
+                }
+                
                 Vector3 pos = spawn.spawnTransform.position;
                 GameObject enemyObj = Instantiate(enemyData.enemyPrefab, pos, Quaternion.identity);
 
-                // 🔥 EnemyScript referansını HashSet'e ekle
                 var enemyScript = enemyObj.GetComponent<EnemyScript>();
                 if (enemyScript != null)
                 {
@@ -194,10 +233,57 @@ public class EnemyWaveManager : MonoBehaviour
         }
     }
 
-    // 🔥 KALDIRILDI - Artık gerek yok, HashSet otomatik temizliyor
-    // public void OnEnemyKilled() { ... }
+    // 🚨 BaseScript'ten çağrılacak metod
+    public void OnBaseDestroyed()
+    {
+        baseDestroyed = true;
+        Debug.Log("🚨 EnemyWaveManager: Base yıkıldı sinyali alındı!");
+        
+        // Ana müziği durdur (opsiyonel)
+        if (GameManager.instance != null)
+        {
+            AudioSource mainMusic = GameManager.instance.GetComponent<AudioSource>();
+            if (mainMusic != null && mainMusic.isPlaying)
+            {
+                mainMusic.Stop();
+            }
+        }
+        
+        // Win müziğini çalma çünkü kaybettik
+        // Lose müziği zaten BaseScript'te çalıyor
+    }
 
-    // ✅ YENİ SINIF: Enemy Type + Count
+    // 🎵 Tüm wave'ler bittiğinde müzik çal (sadece kazanırsa)
+    private void PlayAllWavesCompletedAudio()
+    {
+        // 🚨 Base yıkıldıysa müzik çalma
+        if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))
+        {
+            Debug.Log("⚠️ Base yıkık - Win müziği çalmıyor");
+            return;
+        }
+        
+        // Ana müziği durdur (opsiyonel)
+        if (GameManager.instance != null)
+        {
+            AudioSource mainMusic = GameManager.instance.GetComponent<AudioSource>();
+            if (mainMusic != null && mainMusic.isPlaying)
+            {
+                mainMusic.Stop();
+            }
+        }
+        
+        if (audioSource != null && allWavesCompletedClip != null)
+        {
+            audioSource.PlayOneShot(allWavesCompletedClip);
+            Debug.Log("🎵 Kazanma müziği çalıyor!");
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ AudioSource veya AudioClip atanmamış!");
+        }
+    }
+
     [System.Serializable]
     public class EnemySpawnData
     {

@@ -8,10 +8,26 @@ public class BaseScript : MonoBehaviour
     private int currentHealth;
     public Slider healthBarSlider;
     public Transform attackPoint;
+    
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip loseAudioClip;
+    
+    private bool isDestroyed = false;
 
     void Awake()
     {
         instance = this;
+        
+        // AudioSource yoksa otomatik ekle
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
+        }
     }
 
     void Start()
@@ -27,6 +43,8 @@ public class BaseScript : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        if (isDestroyed) return; // Zaten yıkıldıysa tekrar hasar alma
+        
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
@@ -43,7 +61,39 @@ public class BaseScript : MonoBehaviour
 
     void Die()
     {
-        Debug.Log("💥 Base destroyed!");
-        // Buraya oyun bitiş animasyonu veya efekt ekleyebilirsin
+        if (isDestroyed) return; // Tekrar ölmeyi engelle
+        
+        isDestroyed = true;
+        Debug.Log("💥 BASE DESTROYED!");
+        
+        // 🚨 EnemyWaveManager'a base yıkıldı sinyali gönder
+        if (EnemyWaveManager.instance != null)
+        {
+            EnemyWaveManager.instance.OnBaseDestroyed();
+        }
+        
+        // 🎵 Kaybetme müziğini çal
+        PlayLoseAudio();
+        
+        // TODO: Buraya oyun bitiş animasyonu, UI paneli vs. ekleyebilirsin
+    }
+    
+    private void PlayLoseAudio()
+    {
+        if (audioSource != null && loseAudioClip != null)
+        {
+            audioSource.PlayOneShot(loseAudioClip);
+            Debug.Log("🎵 Kaybetme müziği çalıyor!");
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ AudioSource veya LoseAudioClip atanmamış!");
+        }
+    }
+    
+    // Dışarıdan kontrol için
+    public bool IsDestroyed()
+    {
+        return isDestroyed;
     }
 }
