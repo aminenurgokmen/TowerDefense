@@ -819,7 +819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338661876528392783, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: money
-      value: 50
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_Name
@@ -4074,33 +4074,60 @@ MonoBehaviour:
     - spawnTransform: {fileID: 301572632}
       enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 10
+        count: 8
       duration: 3
     - spawnTransform: {fileID: 156218135}
       enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 5
+        count: 6
       duration: 3
     - spawnTransform: {fileID: 156218135}
       enemySpawns:
       - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 5
+        count: 3
       duration: 4
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 3
+      duration: 8
   - waveName: Wave_2
     spawns:
     - spawnTransform: {fileID: 156218135}
       enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 5
+        count: 8
       duration: 4
     - spawnTransform: {fileID: 156218135}
       enemySpawns:
       - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
+        count: 4
+      duration: 4
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 9
+      duration: 4
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
         count: 5
       duration: 4
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 5
+      duration: 6
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 2
+      duration: 6
   waveRunning: 0
   idleLineMaterial: {fileID: 2100000, guid: 19769fa0c27e2714faa25d16fb3861c2, type: 2}
   activeLineMaterial: {fileID: 2100000, guid: c432e4456cafd4945b4daec2aefa97fb, type: 2}
+  audioSource: {fileID: 0}
+  allWavesCompletedClip: {fileID: 0}
 --- !u!4 &1601667311
 Transform:
   m_ObjectHideFlags: 0
@@ -6170,15 +6197,15 @@ PrefabInstance:
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'turretPrefabs.Array.data[0]'
       value: 
-      objectReference: {fileID: 5146683242053972790, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      objectReference: {fileID: 5067928187971979378, guid: dd2c4b72e850b394c958d896f34cb844, type: 3}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'turretPrefabs.Array.data[1]'
       value: 
-      objectReference: {fileID: 5067928187971979378, guid: dd2c4b72e850b394c958d896f34cb844, type: 3}
+      objectReference: {fileID: 8017107532286222526, guid: abd7fc7a76d164a48ab80c684411ca49, type: 3}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'turretPrefabs.Array.data[2]'
       value: 
-      objectReference: {fileID: 8017107532286222526, guid: abd7fc7a76d164a48ab80c684411ca49, type: 3}
+      objectReference: {fileID: 8017107532286222526, guid: f17315d835ac3d54a99dc007210f8570, type: 3}
     - target: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: m_Name
       value: GameManager

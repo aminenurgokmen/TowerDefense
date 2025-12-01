@@ -17,6 +17,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: f581aac4f3923b042b7a82bf7de5bf8b, type: 2}
     - target: {fileID: 7258432315958093956, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258432315958093956, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
       propertyPath: damage
       value: 15
       objectReference: {fileID: 0}
