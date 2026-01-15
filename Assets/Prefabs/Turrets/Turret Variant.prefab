@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 030b700ae9a885a4297b7512706d2d7c, type: 2}
+  - {fileID: 2100000, guid: 8e4c7538863abc449955cef4d9e9557e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,8 +117,8 @@ Transform:
   m_GameObject: {fileID: 6199970667056682782}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: -3.7599998, z: -0.0030635}
-  m_LocalScale: {x: 0.024294611, y: 0.02429461, z: 0.032392815}
+  m_LocalPosition: {x: -0.0000000093132, y: -4.057, z: 0.071562}
+  m_LocalScale: {x: 0.035676636, y: 0.035676636, z: 0.04756885}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6774530691722803556}
@@ -156,10 +156,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 030b700ae9a885a4297b7512706d2d7c, type: 2}
-  - {fileID: 2100000, guid: 4b7472c837859ca4b896a220a4a40274, type: 2}
-  - {fileID: 2100000, guid: 4c1a96bf2f1956844a81a97d32d9c2c8, type: 2}
+  - {fileID: 2100000, guid: 8e4c7538863abc449955cef4d9e9557e, type: 2}
   - {fileID: 2100000, guid: 3b14cbd013ac4344bbb536f2949abe86, type: 2}
+  - {fileID: 2100000, guid: 4c1a96bf2f1956844a81a97d32d9c2c8, type: 2}
+  - {fileID: 2100000, guid: 030b700ae9a885a4297b7512706d2d7c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -254,6 +254,14 @@ PrefabInstance:
     - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: damage
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8259490657286829304, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8259490657286829304, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.53
       objectReference: {fileID: 0}
     - target: {fileID: 8698678251308558779, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: cost

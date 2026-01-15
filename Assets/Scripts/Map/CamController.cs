@@ -10,6 +10,12 @@ public class CamController : MonoBehaviour
     public float zoomSpeed = 2f;
     public float minSize = 3f;
     public float maxSize = 15f;
+
+    [Header("Boundary Settings")]
+    public float minX = 7f;
+    public float maxX = 20f;
+    public float minZ = 7f;
+    public float maxZ = 20f;
     
     private Camera cam;
     private bool isDragging = false;
@@ -65,7 +71,10 @@ public class CamController : MonoBehaviour
 
             Vector3 move = (-delta.x * camRight + -delta.y * camForward) * dragSpeed;
 
-            transform.position += move;
+            Vector3 newPos = transform.position + move;
+            newPos.x = Mathf.Clamp(newPos.x, minX, maxX);
+            newPos.z = Mathf.Clamp(newPos.z, minZ, maxZ);
+            transform.position = newPos;
 
             lastMousePos = Input.mousePosition;
         }
