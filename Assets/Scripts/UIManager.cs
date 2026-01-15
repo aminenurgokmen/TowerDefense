@@ -11,10 +11,15 @@ public class UIManager : MonoBehaviour
     public static UIManager instance;
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
+    private RectTransform lastSelectedIcon = null;
+    public float cardLiftY = 40f;
+    public float cardLiftX = 0f;
+    public float cardLiftRotationZ = -5f;
     public GameObject tetrisCardPrefab;
     public Transform tetrisCardContainer;
     public int drawCost = 5;
     public Text drawCostText;
+
 
     void Awake()
     {
@@ -63,10 +68,11 @@ public class UIManager : MonoBehaviour
             Destroy(BlockController.instance.CurrentBlock);
         }
 
-        // ♻️ Eğer daha önce bir karta basılmışsa, onu tekrar aktif et
+        // ♻️ Eğer daha önce bir karta basılmışsa, onu tekrar aktif et ve aşağı indir
         if (lastSelectedButton != null)
         {
             lastSelectedButton.interactable = true;
+            LowerCard(lastSelectedIcon);
         }
 
         // ✅ Yeni block oluştur
@@ -86,10 +92,37 @@ public class UIManager : MonoBehaviour
             // 🔒 Bu karta tekrar basılamasın
             data.button.interactable = false;
 
-            // 🔄 Bu kartı "son seçilen" olarak kaydet
+            // 🔄 Bu kartı "son seçilen" olarak kaydet ve yukarı kaldır
             lastSelectedButton = data.button;
+            lastSelectedIcon = data.icon.rectTransform;
+            LiftCard(lastSelectedIcon);
         }
     }
+
+    private void LiftCard(RectTransform icon)
+    {
+        if (icon == null) return;
+        icon.anchoredPosition = new Vector2(cardLiftX, cardLiftY);
+
+        // Parent'ın rotasyonunu değiştir
+        if (icon.parent != null)
+        {
+            icon.parent.localRotation = Quaternion.Euler(0, 0, cardLiftRotationZ);
+        }
+    }
+
+    private void LowerCard(RectTransform icon)
+    {
+        if (icon == null) return;
+        icon.anchoredPosition = Vector2.zero;
+
+        // Parent'ın rotasyonunu sıfırla
+        if (icon.parent != null)
+        {
+            icon.parent.localRotation = Quaternion.identity;
+        }
+    }
+
     public void OnTowerCardClicked(int turretID)
     {
         var data = turretDatas.Find(d => d.turretID == turretID);
@@ -152,9 +185,16 @@ public class UIManager : MonoBehaviour
         
         if (card != null)
         {
-            // Kart zaten var, sadece aktif et
+            // Kart zaten var, sadece aktif et ve aşağı indir
             card.button.interactable = true;
             card.button.gameObject.SetActive(true);
+            LowerCard(card.icon.rectTransform);
+
+            if (lastSelectedButton == card.button)
+            {
+                lastSelectedButton = null;
+                lastSelectedIcon = null;
+            }
             Debug.Log($"♻️ Kart tekrar aktif edildi! (Tetris ID: {tetrisID})");
         }
         else
@@ -192,6 +232,8 @@ public class UIManager : MonoBehaviour
 
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
+        Image firstChild = newObj.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+
 
         if (btn == null || icon == null)
         {
@@ -204,10 +246,17 @@ public class UIManager : MonoBehaviour
         {
             tetrisID = tetrisID,
             button = btn,
-            icon = icon
+            icon = icon,
+            firstChild = firstChild
         };
 
-        newData.icon.sprite = tetrisObj.icon;
+        // tetrisCardImages listesinden ID'ye göre image al
+        Sprite cardImage = GameManager.instance.GetTetrisCardImageByID(tetrisID);
+        if (cardImage != null)
+        {
+            newData.icon.sprite = cardImage;
+            newData.firstChild.sprite = cardImage;
+        }
 
         // ✅ DATA'yı gönder
         btn.onClick.AddListener(() => OnCardClicked(newData));
@@ -307,6 +356,8 @@ public class UIManager : MonoBehaviour
 
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
+        Image firstChild = newObj.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+
 
         if (btn == null || icon == null)
         {
@@ -319,10 +370,18 @@ public class UIManager : MonoBehaviour
         {
             tetrisID = id,
             button = btn,
-            icon = icon
+            icon = icon,
+            firstChild = firstChild
         };
 
-        newData.icon.sprite = tetrisObj.icon;
+        // tetrisCardImages listesinden ID'ye göre image al
+        Sprite cardImage = GameManager.instance.GetTetrisCardImageByID(id);
+        if (cardImage != null)
+        {
+            newData.icon.sprite = cardImage;
+            newData.firstChild.sprite = cardImage;
+
+        }
 
         // ✅ DATA'yı gönder, ID değil
         btn.onClick.AddListener(() => OnCardClicked(newData));
@@ -341,6 +400,7 @@ public class UIManager : MonoBehaviour
         public int tetrisID;
         public Button button;
         public Image icon;
+        public Image firstChild;
     }
     [Serializable]
     public class TurretData

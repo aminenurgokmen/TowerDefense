@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9064375668128758370}
   - component: {fileID: 8157238243308103084}
   m_Layer: 5
-  m_Name: Image_3
+  m_Name: pin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,12 +25,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872729555085486575}
-  m_LocalRotation: {x: -0, y: -0, z: -0.23360586, w: 0.9723314}
+  m_LocalRotation: {x: -0, y: -0, z: -0.23360585, w: 0.97233135}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1194657, y: 0.1194657, z: 0.1194657}
+  m_LocalScale: {x: 0.119465716, y: 0.119465716, z: 0.1194657}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5771490148772474938}
+  m_Father: {fileID: 8942655699079628712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -27.019}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 8147804267669060943}
   - component: {fileID: 932817616956924163}
   m_Layer: 5
-  m_Name: Image
+  m_Name: SecondCard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104,7 +104,10 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5743184621283780508}
+  - {fileID: 7964558940711720506}
+  - {fileID: 3224019632642258446}
   m_Father: {fileID: 5771490148772474938}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -140,7 +143,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: afda32ebad5191f46b8636def40d2e79, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e4a32c0776955ca45a6eaa0ea7191b3c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -162,7 +165,7 @@ GameObject:
   - component: {fileID: 5651238243846274459}
   - component: {fileID: 1257544892380495903}
   m_Layer: 5
-  m_Name: Image_1
+  m_Name: TetrisIImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -175,16 +178,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3342784206517119497}
-  m_LocalRotation: {x: -0, y: -0, z: 0.061584175, w: 0.99810195}
+  m_LocalRotation: {x: -0, y: -0, z: 0.061584167, w: 0.9981019}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5771490148772474938}
+  m_Father: {fileID: 8942655699079628712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 7.061}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00001473886, y: -0.0000039492584}
+  m_AnchoredPosition: {x: -0.00001473886, y: -0}
   m_SizeDelta: {x: 150, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5651238243846274459
@@ -257,9 +260,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8942655699079628712}
-  - {fileID: 5743184621283780508}
-  - {fileID: 7964558940711720506}
-  - {fileID: 3224019632642258446}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -15}
   m_AnchorMin: {x: 0, y: 0}
@@ -282,7 +282,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4645468635175034657}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 6240821499349325563}
   - component: {fileID: 4869211311741550873}
   m_Layer: 5
-  m_Name: Image_2
+  m_Name: pin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -386,12 +386,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6967587937736286908}
-  m_LocalRotation: {x: -0, y: -0, z: -0.23360586, w: 0.9723314}
+  m_LocalRotation: {x: -0, y: -0, z: -0.23360585, w: 0.97233135}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.08961893, y: 0.08961893, z: 0.08961893}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5771490148772474938}
+  m_Father: {fileID: 8942655699079628712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -27.019}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}

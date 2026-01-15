@@ -118,6 +118,14 @@ public class EnemyWaveManager : MonoBehaviour
             return;
         }
 
+        // Wave UI güncelle (ilk wave hariç, çünkü zaten 1 olarak başlıyor)
+        if (currentWaveIndex > 0)
+        {
+            GameManager.instance.currentWave = currentWaveIndex + 1;
+            GameManager.instance.totalWaves = waves.Count;
+            GameManager.instance.UpdateWaveText();
+        }
+
         StartCoroutine(RunWave(currentWaveIndex));
     }
 

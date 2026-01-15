@@ -285,6 +285,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &156218134
 MeshFilter:
@@ -532,6 +533,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &301572631
 MeshFilter:
@@ -2361,6 +2363,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &820567736
 MeshFilter:
@@ -2867,6 +2870,10 @@ MonoBehaviour:
   zoomSpeed: 2
   minSize: 3
   maxSize: 15
+  minX: 7
+  maxX: 20
+  minZ: 7
+  maxZ: 20
   canMove: 1
   lastMousePos: {x: 0, y: 0, z: 0}
   delta: {x: 0, y: 0, z: 0}
@@ -4801,6 +4808,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1791397999
 MeshFilter:
@@ -5116,6 +5124,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440ea982e993b944c9f786ddca5f7630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TetrisTracker
+--- !u!114 &1899504524 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4801358509725180354, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1899579892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6090,6 +6109,10 @@ PrefabInstance:
       propertyPath: plane
       value: 
       objectReference: {fileID: 820567733}
+    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+      propertyPath: waveText
+      value: 
+      objectReference: {fileID: 1899504524}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: cantPlaceMaterial
       value: 

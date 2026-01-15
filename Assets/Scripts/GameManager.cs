@@ -1,17 +1,30 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public List<GameObject> tetrisPrefabs;
+    public List<Sprite> tetrisCardImages; // Inspector'dan atanacak - tetrisPrefabs ile aynı sırada
     public List<GameObject> turretPrefabs;
+
+    [Header("Wave UI")]
+    public TextMeshProUGUI waveText;
+    public int currentWave = 1;
+    public int totalWaves = 5;
 
 
 
     private void Awake()
     {
         instance = this;
+    }
+
+    private void Start()
+    {
+        UpdateWaveText();
     }
 
     public GameObject GetTetrisPrefabByID(int id)
@@ -36,7 +49,25 @@ public class GameManager : MonoBehaviour
         return turretPrefabs[id];
     }
 
-  
+    public Sprite GetTetrisCardImageByID(int id)
+    {
+        if (id < 0 || id >= tetrisCardImages.Count)
+        {
+            Debug.LogWarning($"Geçersiz Tetris Card Image ID: {id}");
+            return null;
+        }
+
+        return tetrisCardImages[id];
+    }
+
+    public void UpdateWaveText()
+    {
+        if (waveText != null)
+        {
+            waveText.text = $"WAVE {currentWave}/{totalWaves}";
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
