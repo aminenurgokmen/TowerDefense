@@ -57,19 +57,13 @@ public class DustyroomRenderPass : ScriptableRenderPass {
             return;
         }
 
-#if UNITY_2022_3_OR_NEWER
-        CommandBuffer cmd = renderingData.commandBuffer;
-#else
         CommandBuffer cmd = CommandBufferPool.Get();
-#endif
         var cameraData = renderingData.cameraData;
 
         using (new ProfilingScope(cmd, profilingSampler)) {
             if (requiresColor) {
 #if UNITY_2022_3_OR_NEWER
-                var source = passData.isBeforeTransparents
-                    ? cameraData.renderer.GetCameraColorBackBuffer(cmd)
-                    : cameraData.renderer.cameraColorTargetHandle;
+                var source = cameraData.renderer.cameraColorTargetHandle;
                 Blitter.BlitCameraTexture(cmd, source, copiedColor);
 #else
                 var source = cameraData.renderer.cameraColorTarget;
@@ -80,7 +74,7 @@ public class DustyroomRenderPass : ScriptableRenderPass {
             }
 
 #if UNITY_2022_3_OR_NEWER
-            CoreUtils.SetRenderTarget(cmd, cameraData.renderer.GetCameraColorBackBuffer(cmd));
+            CoreUtils.SetRenderTarget(cmd, cameraData.renderer.cameraColorTargetHandle);
 #else
             CoreUtils.SetRenderTarget(cmd, cameraData.renderer.cameraColorTarget);
 #endif
@@ -88,6 +82,8 @@ public class DustyroomRenderPass : ScriptableRenderPass {
             context.ExecuteCommandBuffer(cmd);
             cmd.Clear();
         }
+
+        CommandBufferPool.Release(cmd);
     }
 
     private class PassData {
