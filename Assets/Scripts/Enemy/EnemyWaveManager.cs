@@ -134,6 +134,10 @@ public class EnemyWaveManager : MonoBehaviour
         waveRunning = true;
         activeEnemiesSet.Clear();
 
+        // Wave başladığında butonları devre dışı bırak
+        if (UIManager.instance != null)
+            UIManager.instance.SetWaveButtonsInteractable(false);
+
         Wave wave = waves[index];
         Debug.Log($"--- {wave.waveName} başladı ---");
 
@@ -175,8 +179,12 @@ public class EnemyWaveManager : MonoBehaviour
         }
 
         Debug.Log($"--- {wave.waveName} tamamlandı (tüm düşmanlar öldü) ---");
-        
+
         waveRunning = false;
+
+        // Wave bittiğinde butonları tekrar aktif et
+        if (UIManager.instance != null)
+            UIManager.instance.SetWaveButtonsInteractable(true);
 
         // 🚨 Wave bittikten sonra base kontrolü - ÖNCELİK 1
         if (baseDestroyed || (BaseScript.instance != null && BaseScript.instance.IsDestroyed()))

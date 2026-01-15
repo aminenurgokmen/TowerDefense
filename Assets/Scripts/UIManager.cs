@@ -19,6 +19,10 @@ public class UIManager : MonoBehaviour
     public Transform tetrisCardContainer;
     public int drawCost = 5;
     public Text drawCostText;
+    public Button startAttackButton;
+    public Button drawCardButton;
+    public Sprite cardContainerSprite;
+    private List<Image> cardContainerImages = new List<Image>();
 
 
     void Awake()
@@ -28,6 +32,19 @@ public class UIManager : MonoBehaviour
 
     public void Start()
     {
+        // Sprite'ı kullanan tüm Image'ları bul
+        if (cardContainerSprite != null)
+        {
+            Image[] allImages = FindObjectsOfType<Image>();
+            foreach (var img in allImages)
+            {
+                if (img.sprite == cardContainerSprite)
+                {
+                    cardContainerImages.Add(img);
+                }
+            }
+        }
+
         foreach (var data in turretDatas)
         {
             var prefab = GameManager.instance.GetTurretPrefabByID(data.turretID);
@@ -42,6 +59,12 @@ public class UIManager : MonoBehaviour
             {
                 // ✅ ID yerine DATA'yı gönder
                 data.button.onClick.AddListener(() => OnCardClicked(data));
+
+                // firstChild boşsa otomatik bul
+                if (data.firstChild == null && data.icon != null && data.icon.transform.childCount > 0)
+                {
+                    data.firstChild = data.icon.transform.GetChild(0).GetComponent<Image>();
+                }
             }
         }
         
@@ -125,6 +148,8 @@ public class UIManager : MonoBehaviour
 
     public void OnTowerCardClicked(int turretID)
     {
+        if(EnemyWaveManager.instance.waveRunning) return;
+
         var data = turretDatas.Find(d => d.turretID == turretID);
         if (data == null || !data.button.interactable)
             return;
@@ -325,6 +350,7 @@ public class UIManager : MonoBehaviour
     }
     public void DrawNewTetrisCard()
     {
+        if(EnemyWaveManager.instance.waveRunning) return;
         if (MoneyManager.instance.money <= 0 || MoneyManager.instance.money < drawCost) return;
         MoneyManager.instance.money -= drawCost;
         MoneyManager.instance.UpdateUI();
@@ -392,6 +418,59 @@ public class UIManager : MonoBehaviour
         btn.interactable = true;
 
         Debug.Log($"🟩 Yeni kart üretildi! ID: {id}");
+    }
+
+    public void SetWaveButtonsInteractable(bool interactable)
+    {
+        float alpha = interactable ? 1f : 0.4f;
+
+        // Start Attack butonu
+        if (startAttackButton != null)
+            startAttackButton.interactable = interactable;
+
+        // Draw Card butonu
+        if (drawCardButton != null)
+            drawCardButton.interactable = interactable;
+
+        // Ortak kart container sprite kullanan tüm image'lar
+        foreach (var img in cardContainerImages)
+        {
+            SetImageAlpha(img, alpha);
+        }
+
+        // Tetris kartları
+        foreach (var data in tetrisDatas)
+        {
+            if (data.button != null)
+            {
+                data.button.interactable = interactable;
+                SetImageAlpha(data.icon, alpha);
+                SetImageAlpha(data.firstChild, alpha);
+            }
+        }
+
+        // Turret kartları
+        foreach (var data in turretDatas)
+        {
+            if (data.button != null)
+            {
+                data.button.interactable = interactable;
+                SetImageAlpha(data.icon, alpha);
+            }
+        }
+    }
+
+    private void SetImageAlpha(Image image, float alpha)
+    {
+        if (image == null)
+        {
+            Debug.LogWarning("SetImageAlpha: Image null!");
+            return;
+        }
+        Color c = image.color;
+        c.a = alpha;
+        image.color = c;
+        Debug.Log($"SetImageAlpha: {image.gameObject.name} -> alpha: {alpha}");
     }
 
     [Serializable]
