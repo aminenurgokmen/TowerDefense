@@ -35,7 +35,7 @@ public class TurretController : MonoBehaviour
 
         // Yeni turret oluştur
         Vector3 spawnPos = turretSpawnPoint != null ? turretSpawnPoint.position : Vector3.zero;
-        currentTurret = Instantiate(prefab, spawnPos, Quaternion.identity);
+        currentTurret = Instantiate(prefab, spawnPos, Quaternion.Euler(0,-90,0));
 
         TurretObject turretObj = currentTurret.GetComponent<TurretObject>();
 

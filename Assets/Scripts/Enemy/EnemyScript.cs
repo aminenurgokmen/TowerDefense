@@ -6,6 +6,7 @@ public class EnemyScript : MonoBehaviour
 {
     [Header("Movement")]
     public float speed = 3f;
+    public float rotationSpeed = 10f;
     private List<Vector2Int> path;
     private int currentIndex = 0;
     private bool hasPath = false;
@@ -27,11 +28,19 @@ public class EnemyScript : MonoBehaviour
         if (!hasPath || path == null || currentIndex >= path.Count)
             return;
 
-        Vector3 target = new Vector3(path[currentIndex].x, 0.5f, path[currentIndex].y);
+        Vector3 target = new Vector3(path[currentIndex].x, 0f, path[currentIndex].y);
 
         float dist = Vector3.Distance(transform.position, target);
         if (dist > 0.05f)
         {
+            // Hareket yönüne doğru dön (-X ekseni ön taraf)
+            Vector3 direction = (target - transform.position).normalized;
+            if (direction != Vector3.zero)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0, 90f, 0);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+            }
+
             transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
             return;
         }
