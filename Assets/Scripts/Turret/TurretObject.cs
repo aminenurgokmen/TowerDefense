@@ -70,6 +70,50 @@ public class TurretObject : MonoBehaviour
         {
             LockOnGrid();
         }
+
+        // D tuşu ile demolish (sadece lock edilmemişse)
+        if (Input.GetKeyDown(KeyCode.D) && !locked)
+        {
+            DemolishTurret();
+        }
+    }
+
+    public void DemolishTurret()
+    {
+        if (locked)
+        {
+            Debug.Log("❌ Lock edilmiş turretler demolish edilemez!");
+            return;
+        }
+
+        // Kartı geri aktif et
+        if (UIManager.instance != null)
+        {
+            UIManager.instance.ReactivateTurretCard(turretID);
+        }
+
+        // TurretController'dan temizle
+        if (TurretController.instance != null && TurretController.instance.currentTurret == gameObject)
+        {
+            TurretController.instance.ClearActiveTurret();
+        }
+
+        // ShaderGridMovement'dan temizle
+        if (ShaderGridMovement.instance != null)
+        {
+            ShaderGridMovement.instance.SetActiveTurret(null);
+        }
+
+        // Kamera hareketini aktif et
+        if (CamController.instance != null)
+        {
+            CamController.instance.canMove = true;
+        }
+
+        Debug.Log($"🗑️ Turret (ID: {turretID}) demolish edildi!");
+
+        // Objeyi yok et
+        Destroy(gameObject);
     }
 
     public void LockOnGrid()
