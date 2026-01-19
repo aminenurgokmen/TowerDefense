@@ -288,6 +288,13 @@ public class UIManager : MonoBehaviour
 
         tetrisDatas.Add(newData);
 
+        // ✅ Kartın child image'ına cardContainerSprite ata
+        if (icon != null && cardContainerSprite != null)
+        {
+            icon.sprite = cardContainerSprite;
+            cardContainerImages.Add(icon);
+        }
+
         btn.gameObject.SetActive(true);
         btn.interactable = true;
 
@@ -413,6 +420,14 @@ public class UIManager : MonoBehaviour
         btn.onClick.AddListener(() => OnCardClicked(newData));
 
         tetrisDatas.Add(newData);
+
+        // ✅ Kartın image'ına cardContainerSprite ata
+        Image btnImage = btn.GetComponent<Image>();
+        if (btnImage != null && cardContainerSprite != null)
+        {
+            btnImage.sprite = cardContainerSprite;
+            cardContainerImages.Add(btnImage);
+        }
 
         btn.gameObject.SetActive(true);
         btn.interactable = true;
