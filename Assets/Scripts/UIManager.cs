@@ -14,7 +14,9 @@ public class UIManager : MonoBehaviour
     private RectTransform lastSelectedIcon = null;
     public float cardLiftY = 40f;
     public float cardLiftX = 0f;
-    public float cardLiftRotationZ = -5f;
+
+
+
     public GameObject tetrisCardPrefab;
     public Transform tetrisCardContainer;
     public int drawCost = 5;
@@ -23,6 +25,10 @@ public class UIManager : MonoBehaviour
     public Button drawCardButton;
     public Sprite cardContainerSprite;
     private List<Image> cardContainerImages = new List<Image>();
+
+    [Header("Kart Limiti")]
+    public int maxTetrisCards = 4;
+    public Text cardCountText;
 
 
     void Awake()
@@ -60,14 +66,11 @@ public class UIManager : MonoBehaviour
                 // ✅ ID yerine DATA'yı gönder
                 data.button.onClick.AddListener(() => OnCardClicked(data));
 
-                // firstChild boşsa otomatik bul
-                if (data.firstChild == null && data.icon != null && data.icon.transform.childCount > 0)
-                {
-                    data.firstChild = data.icon.transform.GetChild(0).GetComponent<Image>();
-                }
+
+
             }
         }
-        
+
         foreach (var data in turretDatas)
         {
             if (data.button != null)
@@ -76,11 +79,14 @@ public class UIManager : MonoBehaviour
                 data.button.onClick.AddListener(() => OnTowerCardClicked(capturedID));
             }
         }
+
+        // Başlangıçta kart sayısını güncelle
+        UpdateCardCountUI();
     }
 
     private void OnCardClicked(TetrisData data)
     {
-        if(EnemyWaveManager.instance.waveRunning) return;
+        if (EnemyWaveManager.instance.waveRunning) return;
         // 🔒 Eğer bu karta daha önce basıldıysa tekrar çalışmasın
         if (data == null || !data.button.interactable)
             return;
@@ -105,7 +111,7 @@ public class UIManager : MonoBehaviour
         if (prefab != null)
         {
             BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
-            
+
             // ✅ LINKED CARD BAĞLA
             if (BlockController.instance.CurrentBlock != null)
             {
@@ -126,12 +132,6 @@ public class UIManager : MonoBehaviour
     {
         if (icon == null) return;
         icon.anchoredPosition = new Vector2(cardLiftX, cardLiftY);
-
-        // Parent'ın rotasyonunu değiştir
-        if (icon.parent != null)
-        {
-            icon.parent.localRotation = Quaternion.Euler(0, 0, cardLiftRotationZ);
-        }
     }
 
     private void LowerCard(RectTransform icon)
@@ -139,16 +139,11 @@ public class UIManager : MonoBehaviour
         if (icon == null) return;
         icon.anchoredPosition = Vector2.zero;
 
-        // Parent'ın rotasyonunu sıfırla
-        if (icon.parent != null)
-        {
-            icon.parent.localRotation = Quaternion.identity;
-        }
     }
 
     public void OnTowerCardClicked(int turretID)
     {
-        if(EnemyWaveManager.instance.waveRunning) return;
+        if (EnemyWaveManager.instance.waveRunning) return;
 
         var data = turretDatas.Find(d => d.turretID == turretID);
         if (data == null || !data.button.interactable)
@@ -201,13 +196,14 @@ public class UIManager : MonoBehaviour
         }
 
         Debug.Log($"🗑️ Kart silindi! (Tetris ID: {card.tetrisID})");
+        UpdateCardCountUI();
     }
 
     public void ReactivateCard(int tetrisID)
     {
         // Önce var olan kartı bul
         var card = tetrisDatas.Find(d => d.tetrisID == tetrisID);
-        
+
         if (card != null)
         {
             // Kart zaten var, sadece aktif et ve aşağı indir
@@ -233,6 +229,13 @@ public class UIManager : MonoBehaviour
     // 🆕 Kartı yeniden oluştur
     private void RecreateCard(int tetrisID)
     {
+        // Kart limiti kontrolü
+        if (tetrisDatas.Count >= maxTetrisCards)
+        {
+            Debug.LogWarning($"⚠️ Maksimum kart sayısına ulaşıldı! ({maxTetrisCards})");
+            return;
+        }
+
         var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(tetrisID);
         if (selectedPrefab == null)
         {
@@ -257,7 +260,8 @@ public class UIManager : MonoBehaviour
 
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
-        Image firstChild = newObj.transform.GetChild(0).GetChild(0).GetComponent<Image>();
+
+
 
 
         if (btn == null || icon == null)
@@ -272,7 +276,8 @@ public class UIManager : MonoBehaviour
             tetrisID = tetrisID,
             button = btn,
             icon = icon,
-            firstChild = firstChild
+
+
         };
 
         // tetrisCardImages listesinden ID'ye göre image al
@@ -280,7 +285,8 @@ public class UIManager : MonoBehaviour
         if (cardImage != null)
         {
             newData.icon.sprite = cardImage;
-            newData.firstChild.sprite = cardImage;
+
+
         }
 
         // ✅ DATA'yı gönder
@@ -299,6 +305,7 @@ public class UIManager : MonoBehaviour
         btn.interactable = true;
 
         Debug.Log($"🟩 Kart yeniden oluşturuldu! ID: {tetrisID}");
+        UpdateCardCountUI();
     }
     public void ReactivateTurretCard(int turretID)
     {
@@ -307,7 +314,7 @@ public class UIManager : MonoBehaviour
         {
             card.button.interactable = true;
             card.button.gameObject.SetActive(true);
-            
+
             if (lastSelectedButton == card.button)
             {
                 lastSelectedButton = null;
@@ -323,7 +330,7 @@ public class UIManager : MonoBehaviour
             if (tetris != null && !tetris.locked)
             {
                 tetris.DemolishTetris(); // Bu zaten içinde RecalculateAllPaths() çağırıyor
-                
+
                 // ✅ Kamera hareketini tekrar aktif et
                 if (CamController.instance != null)
                 {
@@ -331,7 +338,7 @@ public class UIManager : MonoBehaviour
                 }
             }
         }
-        
+
         // 🆕 Aynı şekilde lock olmamış turret varsa temizle
         if (TurretController.instance != null && TurretController.instance.CurrentTurret != null)
         {
@@ -340,11 +347,11 @@ public class UIManager : MonoBehaviour
             {
                 // Kartı tekrar aktif et
                 ReactivateTurretCard(turret.turretID);
-                
+
                 // Turret'i yok et
                 Destroy(TurretController.instance.CurrentTurret);
                 TurretController.instance.ClearActiveTurret();
-                
+
                 // ✅ Kamera hareketini tekrar aktif et
                 if (CamController.instance != null)
                 {
@@ -352,13 +359,21 @@ public class UIManager : MonoBehaviour
                 }
             }
         }
-        
+
         EnemyWaveManager.instance.StartNextWave();
     }
     public void DrawNewTetrisCard()
     {
-        if(EnemyWaveManager.instance.waveRunning) return;
+        if (EnemyWaveManager.instance.waveRunning) return;
         if (MoneyManager.instance.money <= 0 || MoneyManager.instance.money < drawCost) return;
+
+        // Kart limiti kontrolü
+        if (tetrisDatas.Count >= maxTetrisCards)
+        {
+            Debug.LogWarning($"⚠️ Maksimum kart sayısına ulaşıldı! ({maxTetrisCards})");
+            return;
+        }
+
         MoneyManager.instance.money -= drawCost;
         MoneyManager.instance.UpdateUI();
         int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisPrefabs.Count);
@@ -389,7 +404,6 @@ public class UIManager : MonoBehaviour
 
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
-        Image firstChild = newObj.transform.GetChild(0).GetChild(0).GetComponent<Image>();
 
 
         if (btn == null || icon == null)
@@ -404,7 +418,6 @@ public class UIManager : MonoBehaviour
             tetrisID = id,
             button = btn,
             icon = icon,
-            firstChild = firstChild
         };
 
         // tetrisCardImages listesinden ID'ye göre image al
@@ -412,7 +425,6 @@ public class UIManager : MonoBehaviour
         if (cardImage != null)
         {
             newData.icon.sprite = cardImage;
-            newData.firstChild.sprite = cardImage;
 
         }
 
@@ -433,6 +445,23 @@ public class UIManager : MonoBehaviour
         btn.interactable = true;
 
         Debug.Log($"🟩 Yeni kart üretildi! ID: {id}");
+        UpdateCardCountUI();
+    }
+
+    // Kart sayısını UI'da güncelle ve draw butonunu kontrol et
+    public void UpdateCardCountUI()
+    {
+        if (cardCountText != null)
+        {
+            cardCountText.text = $"{tetrisDatas.Count}/{maxTetrisCards}";
+        }
+
+        // Limite ulaşıldıysa draw butonunu devre dışı bırak
+        if (drawCardButton != null)
+        {
+            bool canDraw = tetrisDatas.Count < maxTetrisCards && !EnemyWaveManager.instance.waveRunning;
+            drawCardButton.interactable = canDraw;
+        }
     }
 
     public void SetWaveButtonsInteractable(bool interactable)
@@ -460,7 +489,7 @@ public class UIManager : MonoBehaviour
             {
                 data.button.interactable = interactable;
                 SetImageAlpha(data.icon, alpha);
-                SetImageAlpha(data.firstChild, alpha);
+
             }
         }
 
@@ -494,7 +523,8 @@ public class UIManager : MonoBehaviour
         public int tetrisID;
         public Button button;
         public Image icon;
-        public Image firstChild;
+
+
     }
     [Serializable]
     public class TurretData

@@ -679,30 +679,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Color.a
-      value: 0.49019608
-      objectReference: {fileID: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Color.b
-      value: 0.16864334
-      objectReference: {fileID: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Color.g
-      value: 0.23584908
-      objectReference: {fileID: 0}
-    - target: {fileID: 1203186839716425842, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_Color.r
-      value: 0.12126203
-      objectReference: {fileID: 0}
     - target: {fileID: 1665330295648120792, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -719,9 +695,9 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2232675202560890837, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 118.3999
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: tetrisDatas.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3528564386888479222, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7207,7 +7183,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: tetrisCardImages.Array.size
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'turretPrefabs.Array.data[0]'
@@ -7224,7 +7200,7 @@ PrefabInstance:
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'tetrisCardImages.Array.data[0]'
       value: 
-      objectReference: {fileID: 21300000, guid: 4f1aefe64385f09419a5e735ec997368, type: 3}
+      objectReference: {fileID: 21300000, guid: 092bbd6c7d6fd644b920d6992717611e, type: 3}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: 'tetrisCardImages.Array.data[1]'
       value: 
