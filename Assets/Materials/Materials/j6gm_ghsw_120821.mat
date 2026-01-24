@@ -111,11 +111,11 @@ Material:
     - _VertexExtrusionSmoothNormals: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.5566038, g: 0.53664255, b: 0.50146854, a: 1}
-    - _ColorDim: {r: 0.85023, g: 0.85034, b: 0.8504499, a: 0.85056}
-    - _ColorDimCurve: {r: 0.5283019, g: 0.43609828, b: 0.43609828, a: 0.85056}
+    - _BaseColor: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
+    - _ColorDim: {r: 0.6132076, g: 0.45412073, b: 0.45412073, a: 0.85056}
+    - _ColorDimCurve: {r: 0.4056604, g: 0.2238786, b: 0.2238786, a: 0.85056}
     - _ColorDimExtra: {r: 1, g: 1, b: 1, a: 0.85056}
-    - _ColorDimSteps: {r: 0.5377358, g: 0.40219215, b: 0.2967693, a: 0.85056}
+    - _ColorDimSteps: {r: 0.4339623, g: 0.3141629, b: 0.21902815, a: 0.85056}
     - _ColorGradient: {r: 0.85023, g: 0.85034, b: 0.85045, a: 0.85056}
     - _DetailMapColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.6415094, g: 0.03933786, b: 0.29385993, a: 1}

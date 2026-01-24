@@ -54,9 +54,14 @@ public class UIManager : MonoBehaviour
         foreach (var data in turretDatas)
         {
             var prefab = GameManager.instance.GetTurretPrefabByID(data.turretID);
+            if (prefab == null) continue;
+
             TurretObject turret = prefab.GetComponent<TurretObject>();
+            if (turret == null) continue;
+
             data.costValue = turret.cost;
-            data.costText.text = data.costValue.ToString();
+            if (data.costText != null)
+                data.costText.text = data.costValue.ToString();
         }
 
         foreach (var data in tetrisDatas)
