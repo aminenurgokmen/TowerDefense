@@ -731,6 +731,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4801358509725180354, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_text
+      value: WAVE 3/6
+      objectReference: {fileID: 0}
     - target: {fileID: 4877986899175561631, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6996,7 +7000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalPosition.z
