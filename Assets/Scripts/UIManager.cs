@@ -25,6 +25,7 @@ public class UIManager : MonoBehaviour
     public Button drawCardButton;
     public Sprite cardContainerSprite;
     private List<Image> cardContainerImages = new List<Image>();
+    public GameObject waveDone;
 
     [Header("Kart Limiti")]
     public int maxTetrisCards = 4;
@@ -124,7 +125,7 @@ public class UIManager : MonoBehaviour
             }
 
             // 🔒 Bu karta tekrar basılamasın
-            data.button.interactable = false;
+           // data.button.interactable = false;
 
             // 🔄 Bu kartı "son seçilen" olarak kaydet ve yukarı kaldır
             lastSelectedButton = data.button;
@@ -171,7 +172,7 @@ public class UIManager : MonoBehaviour
         {
             TurretController.instance.SpawnTurret(prefab.gameObject);
 
-            data.button.interactable = false;
+         //   data.button.interactable = false;
 
             lastSelectedButton = data.button;
         }

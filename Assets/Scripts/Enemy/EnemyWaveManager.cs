@@ -193,6 +193,14 @@ public class EnemyWaveManager : MonoBehaviour
             // Lose müziği BaseScript'te zaten çalıyor
             yield break;
         }
+        else
+        {
+            Debug.Log("🏰 Base ayakta - Devam edilebilir");
+            UIManager.instance.waveDone.SetActive(true);
+            //parayı arttır
+            MoneyManager.instance.money += 60;
+            UIManager.instance.DrawNewTetrisCard();
+        }
 
         // 🎊 Tüm wave'ler bitti mi kontrolü - ÖNCELİK 2
         if (currentWaveIndex >= waves.Count - 1)
