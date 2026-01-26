@@ -1699,6 +1699,7 @@ MonoBehaviour:
     icon: {fileID: 2258674121385707686}
     costText: {fileID: 0}
     costValue: 0
+  lastSelectedIcon: {fileID: 0}
   cardLiftY: 40
   cardLiftX: 0
   tetrisCardPrefab: {fileID: 4645468635175034657, guid: 499af2a1c30d30f448cdc4c5160f7c44, type: 3}
@@ -1707,7 +1708,6 @@ MonoBehaviour:
   drawCostText: {fileID: 0}
   startAttackButton: {fileID: 9208063199137980498}
   drawCardButton: {fileID: 2495497956209431858}
-  cardContainerSprite: {fileID: 21300000, guid: e4a32c0776955ca45a6eaa0ea7191b3c, type: 3}
   waveDone: {fileID: 4127739708915599716}
   maxTetrisCards: 4
   cardCountText: {fileID: 0}
@@ -2598,6 +2598,22 @@ PrefabInstance:
       value: '+25
 
 '
+      objectReference: {fileID: 0}
+    - target: {fileID: 3236639493151275029, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a7fa765f261faf8499a1e394742bc20f, type: 3}
+    - target: {fileID: 6629970643045195454, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.0204964
+      objectReference: {fileID: 0}
+    - target: {fileID: 6629970643045195454, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.2564354
+      objectReference: {fileID: 0}
+    - target: {fileID: 6629970643045195454, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.9239155
       objectReference: {fileID: 0}
     - target: {fileID: 6944787888985474615, guid: 1e26b30902fb86941894f1ee13f3fd57, type: 3}
       propertyPath: m_Name

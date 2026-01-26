@@ -232,6 +232,7 @@ public class TetrisObject : MonoBehaviour
         {
             PathManager.instance.RecalculateAllPaths();
         }
+         UIManager.instance.LowerCard(UIManager.instance.lastSelectedIcon);
 
         Debug.Log($"🗑️ Tetris (ID: {tetrisID}) demolish edildi ve path'ler güncellendi!");
 

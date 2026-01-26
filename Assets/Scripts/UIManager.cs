@@ -11,7 +11,7 @@ public class UIManager : MonoBehaviour
     public static UIManager instance;
     private int currentSelectedID = -1;
     private Button lastSelectedButton = null;
-    private RectTransform lastSelectedIcon = null;
+    public RectTransform lastSelectedIcon = null;
     public float cardLiftY = 40f;
     public float cardLiftX = 0f;
 
@@ -23,7 +23,6 @@ public class UIManager : MonoBehaviour
     public Text drawCostText;
     public Button startAttackButton;
     public Button drawCardButton;
-    public Sprite cardContainerSprite;
     private List<Image> cardContainerImages = new List<Image>();
     public GameObject waveDone;
 
@@ -39,18 +38,6 @@ public class UIManager : MonoBehaviour
 
     public void Start()
     {
-        // Sprite'ı kullanan tüm Image'ları bul
-        if (cardContainerSprite != null)
-        {
-            Image[] allImages = FindObjectsOfType<Image>();
-            foreach (var img in allImages)
-            {
-                if (img.sprite == cardContainerSprite)
-                {
-                    cardContainerImages.Add(img);
-                }
-            }
-        }
 
         foreach (var data in turretDatas)
         {
@@ -140,7 +127,7 @@ public class UIManager : MonoBehaviour
         icon.anchoredPosition = new Vector2(cardLiftX, cardLiftY);
     }
 
-    private void LowerCard(RectTransform icon)
+    public void LowerCard(RectTransform icon)
     {
         if (icon == null) return;
         icon.anchoredPosition = Vector2.zero;
@@ -150,6 +137,8 @@ public class UIManager : MonoBehaviour
     public void OnTowerCardClicked(int turretID)
     {
         if (EnemyWaveManager.instance.waveRunning) return;
+        if (MoneyManager.instance.money < turretDatas.Find(d => d.turretID == turretID).costValue) return;
+
 
         var data = turretDatas.Find(d => d.turretID == turretID);
         if (data == null || !data.button.interactable)
@@ -300,12 +289,6 @@ public class UIManager : MonoBehaviour
 
         tetrisDatas.Add(newData);
 
-        // ✅ Kartın child image'ına cardContainerSprite ata
-        if (icon != null && cardContainerSprite != null)
-        {
-            icon.sprite = cardContainerSprite;
-            cardContainerImages.Add(icon);
-        }
 
         btn.gameObject.SetActive(true);
         btn.interactable = true;
@@ -441,11 +424,6 @@ public class UIManager : MonoBehaviour
 
         // ✅ Kartın image'ına cardContainerSprite ata
         Image btnImage = btn.GetComponent<Image>();
-        if (btnImage != null && cardContainerSprite != null)
-        {
-            btnImage.sprite = cardContainerSprite;
-            cardContainerImages.Add(btnImage);
-        }
 
         btn.gameObject.SetActive(true);
         btn.interactable = true;

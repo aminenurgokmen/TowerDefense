@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     public List<GameObject> tetrisPrefabs;
     public List<Sprite> tetrisCardImages; // Inspector'dan atanacak - tetrisPrefabs ile aynı sırada
     public List<GameObject> turretPrefabs;
+    public ParticleSystem test;
 
     [Header("Wave UI")]
     public TextMeshProUGUI waveText;
@@ -26,6 +28,7 @@ public class GameManager : MonoBehaviour
     {
         UpdateWaveText();
     }
+
 
     public GameObject GetTetrisPrefabByID(int id)
     {
@@ -80,5 +83,10 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+        test.Play();
+            
+        }
     }
 }

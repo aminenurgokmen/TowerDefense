@@ -21,6 +21,7 @@ public class Turrets : MonoBehaviour
     private float fireTimer;
     private List<Transform> enemiesInRange = new List<Transform>();
     private TurretObject turretObject;
+    public ParticleSystem shootEffect;
 
     void Start()
     {
@@ -137,7 +138,7 @@ public class Turrets : MonoBehaviour
     void Fire()
     {
         Debug.Log("🔥 FIRING!");
-        
+          shootEffect?.Play();
         if (projectilePrefab == null)
         {
             Debug.LogError("❌ Projectile prefab is NULL!");
@@ -157,6 +158,8 @@ public class Turrets : MonoBehaviour
         }
         
         GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
+      
+
         Debug.Log($"✅ Projectile spawned at {firePoint.position}");
         
         Projectile proj = projectile.GetComponent<Projectile>();
