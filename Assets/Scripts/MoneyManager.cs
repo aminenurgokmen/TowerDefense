@@ -47,7 +47,7 @@ public class MoneyManager : MonoBehaviour
 
   public void UpdateUI()
   {
-    moneyText.text = "Money: " + money.ToString();
+    moneyText.text = money.ToString();
     if(money <= 0)
     {
       money = 0;

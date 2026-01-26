@@ -15,7 +15,8 @@ public class UIManager : MonoBehaviour
     public float cardLiftY = 40f;
     public float cardLiftX = 0f;
 
-
+public Image healthFillImage;
+public TMPro.TextMeshProUGUI healthText;
 
     public GameObject tetrisCardPrefab;
     public Transform tetrisCardContainer;

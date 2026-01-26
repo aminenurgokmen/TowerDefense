@@ -9,6 +9,9 @@ public class BaseScript : MonoBehaviour
     public Slider healthBarSlider;
     public Transform attackPoint;
     
+    [Header("Fire Bar")]
+     // 🔥 Ateş barının fill image'ı
+    
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip loseAudioClip;
@@ -19,7 +22,6 @@ public class BaseScript : MonoBehaviour
     {
         instance = this;
         
-        // AudioSource yoksa otomatik ekle
         if (audioSource == null)
         {
             audioSource = GetComponent<AudioSource>();
@@ -39,43 +41,60 @@ public class BaseScript : MonoBehaviour
             healthBarSlider.maxValue = maxHealth;
             healthBarSlider.value = maxHealth;
         }
+        
+        // 🔥 Fill image'ı da başlat (1 = dolu)
+        if (UIManager.instance.healthFillImage != null)
+        {
+            UIManager.instance.healthFillImage.fillAmount = 1f;
+        }
     }
 
     public void TakeDamage(int amount)
     {
-        if (isDestroyed) return; // Zaten yıkıldıysa tekrar hasar alma
+        if (isDestroyed) return;
         
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        UpdateHealthText(currentHealth);  
 
         Debug.Log($"Base took {amount} damage! Current health: {currentHealth}");
 
+        // Slider'ı güncelle
         if (healthBarSlider != null)
             healthBarSlider.value = currentHealth;
+        
+        // 🔥 Fill image'ı güncelle (0-1 arası değer)
+        if (UIManager.instance.healthFillImage != null)
+        {
+            UIManager.instance.healthFillImage.fillAmount = (float)currentHealth / maxHealth;
+        }
 
         if (currentHealth <= 0)
         {
             Die();
         }
     }
+    private void UpdateHealthText(int current)
+    {
+        if (UIManager.instance.healthText != null)
+        {
+            UIManager.instance.healthText.text = $"{current}";
+        }
+    }
 
     void Die()
     {
-        if (isDestroyed) return; // Tekrar ölmeyi engelle
+        if (isDestroyed) return;
         
         isDestroyed = true;
         Debug.Log("💥 BASE DESTROYED!");
         
-        // 🚨 EnemyWaveManager'a base yıkıldı sinyali gönder
         if (EnemyWaveManager.instance != null)
         {
             EnemyWaveManager.instance.OnBaseDestroyed();
         }
         
-        // 🎵 Kaybetme müziğini çal
         PlayLoseAudio();
-        
-        // TODO: Buraya oyun bitiş animasyonu, UI paneli vs. ekleyebilirsin
     }
     
     private void PlayLoseAudio()
@@ -91,7 +110,6 @@ public class BaseScript : MonoBehaviour
         }
     }
     
-    // Dışarıdan kontrol için
     public bool IsDestroyed()
     {
         return isDestroyed;
