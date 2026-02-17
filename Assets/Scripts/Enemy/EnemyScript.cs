@@ -10,6 +10,7 @@ public class EnemyScript : MonoBehaviour
     private List<Vector2Int> path;
     private int currentIndex = 0;
     private bool hasPath = false;
+    private bool isDead = false;
     
     [Header("Combat")]
     public int maxHealth = 100;
@@ -25,7 +26,7 @@ public class EnemyScript : MonoBehaviour
 
     void Update()
     {
-        if (!hasPath || path == null || currentIndex >= path.Count)
+        if (isDead || !hasPath || path == null || currentIndex >= path.Count)
             return;
 
         Vector3 target = new Vector3(path[currentIndex].x, 0f, path[currentIndex].y);
@@ -66,14 +67,16 @@ public class EnemyScript : MonoBehaviour
     
     void Die()
     {
+        isDead = true;
         Debug.Log("💀 Enemy killed!");
         
         if (deathEffect != null)
         {
             Instantiate(deathEffect, transform.position, Quaternion.identity);
         }
+        GetComponentInChildren<Animator>().SetTrigger("Die");
         
-        Destroy(gameObject);
+        Destroy(gameObject,2f);
     }
     
     void Attack()
