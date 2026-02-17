@@ -16,7 +16,7 @@ public class BaseScript : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip loseAudioClip;
     
-    private bool isDestroyed = false;
+    public bool isDestroyed = false;
 
     void Awake()
     {
@@ -92,6 +92,11 @@ public class BaseScript : MonoBehaviour
         if (EnemyWaveManager.instance != null)
         {
             EnemyWaveManager.instance.OnBaseDestroyed();
+        }
+        
+        if (UIManager.instance != null)
+        {
+            UIManager.instance.ShowFailScreen();
         }
         
         PlayLoseAudio();

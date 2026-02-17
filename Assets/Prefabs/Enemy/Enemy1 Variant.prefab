@@ -8,6 +8,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 594432686212184674, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.009260368
+      objectReference: {fileID: 0}
+    - target: {fileID: 594432686212184674, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.009260368
+      objectReference: {fileID: 0}
+    - target: {fileID: 594432686212184674, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.009260368
+      objectReference: {fileID: 0}
+    - target: {fileID: 594432686212184674, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 594432686212184674, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.37
+      objectReference: {fileID: 0}
     - target: {fileID: 1203862388232513745, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
       propertyPath: m_Name
       value: Enemy1 Variant
@@ -20,6 +40,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9def3daee9fb409438977b600f78c925, type: 2}
+    - target: {fileID: 2776027909302487838, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2776027909302487838, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7258432315958093956, guid: 23fcf4fb9799337419e097bf308352f7, type: 3}
       propertyPath: speed
       value: 3

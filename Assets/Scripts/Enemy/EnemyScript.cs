@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyScript : MonoBehaviour
 {
@@ -18,10 +19,16 @@ public class EnemyScript : MonoBehaviour
     public int damage = 10;
     public ParticleSystem attackEffect;
     public ParticleSystem deathEffect;
+    private Slider healthSlider;
 
     void Start()
     {
         currentHealth = maxHealth;
+        healthSlider = GetComponentInChildren<Slider>();
+        if (healthSlider != null)
+        {
+            healthSlider.value = 1f;
+        }
     }
 
     void Update()
@@ -59,6 +66,18 @@ public class EnemyScript : MonoBehaviour
         
         Debug.Log($"Enemy took {damageAmount} damage! Health: {currentHealth}/{maxHealth}");
         
+        // Update slider
+        if (healthSlider != null)
+        {
+            healthSlider.value = (float)currentHealth / maxHealth;
+            
+            // Hide slider when health reaches 0
+            if (currentHealth <= 0)
+            {
+                healthSlider.gameObject.SetActive(false);
+            }
+        }
+        
         if (currentHealth <= 0)
         {
             Die();
@@ -70,10 +89,7 @@ public class EnemyScript : MonoBehaviour
         isDead = true;
         Debug.Log("💀 Enemy killed!");
         
-        if (deathEffect != null)
-        {
-            Instantiate(deathEffect, transform.position, Quaternion.identity);
-        }
+        deathEffect?.Play();
         GetComponentInChildren<Animator>().SetTrigger("Die");
         
         Destroy(gameObject,2f);

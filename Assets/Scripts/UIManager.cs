@@ -26,6 +26,7 @@ public TMPro.TextMeshProUGUI healthText;
     public Button drawCardButton;
     private List<Image> cardContainerImages = new List<Image>();
     public GameObject waveDone;
+    public GameObject failScreen;
 
     [Header("Kart Limiti")]
     public int maxTetrisCards = 4;
@@ -35,6 +36,23 @@ public TMPro.TextMeshProUGUI healthText;
     void Awake()
     {
         instance = this;
+    }
+
+    void Update()
+    {
+        // Base destroyed oldu mu kontrol et
+        if (BaseScript.instance != null && BaseScript.instance.isDestroyed)
+        {
+            ShowFailScreen();
+        }
+    }
+
+    public void ShowFailScreen()
+    {
+        if (failScreen != null)
+        {
+            failScreen.SetActive(true);
+        }
     }
 
     public void Start()
