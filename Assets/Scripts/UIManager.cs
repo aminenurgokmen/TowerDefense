@@ -16,8 +16,8 @@ public class UIManager : MonoBehaviour
     public float cardLiftY = 40f;
     public float cardLiftX = 0f;
 
-public Image healthFillImage;
-public TMPro.TextMeshProUGUI healthText;
+    public Image healthFillImage;
+    public TMPro.TextMeshProUGUI healthText;
 
     public GameObject tetrisCardPrefab;
     public Transform tetrisCardContainer;
@@ -138,7 +138,7 @@ public TMPro.TextMeshProUGUI healthText;
             }
 
             // 🔒 Bu karta tekrar basılamasın
-           // data.button.interactable = false;
+            // data.button.interactable = false;
 
             // 🔄 Bu kartı "son seçilen" olarak kaydet ve yukarı kaldır
             lastSelectedButton = data.button;
@@ -187,7 +187,7 @@ public TMPro.TextMeshProUGUI healthText;
         {
             TurretController.instance.SpawnTurret(prefab.gameObject);
 
-         //   data.button.interactable = false;
+            //   data.button.interactable = false;
 
             lastSelectedButton = data.button;
         }
@@ -571,8 +571,19 @@ public TMPro.TextMeshProUGUI healthText;
         c.a = alpha;
         image.color = c;
         Debug.Log($"SetImageAlpha: {image.gameObject.name} -> alpha: {alpha}");
+
     }
 
+    private bool isMuted = false;
+    public GameObject line;
+
+    public void SetSounds()
+    {
+        isMuted = !isMuted;
+        AudioListener.volume = isMuted ? 0f : 1f;
+        line.SetActive(!line.activeInHierarchy);
+
+    }
     public void PlayClickSound()
     {
         if (uiAudioSource != null && buttonClickClip != null)

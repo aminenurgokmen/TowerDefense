@@ -847,7 +847,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338661876528392783, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: money
-      value: 35
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_Name
@@ -1038,6 +1038,97 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
+--- !u!1 &442229066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 442229068}
+  - component: {fileID: 442229067}
+  m_Layer: 0
+  m_Name: 0c69e4f7-1828-4868-9b28-817f87c16c60_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &442229067
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442229066}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 6ff2d1a549998b64cade5253f3fd3187, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5686275}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 15.36, y: 10.24}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &442229068
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442229066}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.3975382, y: -0.58477694, z: 0.58477485, w: -0.39753962}
+  m_LocalPosition: {x: 32.95, y: 0.12, z: 16.63}
+  m_LocalScale: {x: 1.6452, y: 1.8562791, z: 1.6452}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 248.41699}
 --- !u!4 &450858968 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2943160401875438907, guid: b5790abc83a475242851f130b33a1b0d, type: 3}
@@ -3008,7 +3099,7 @@ Transform:
   m_GameObject: {fileID: 896084851}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7059716, y: 0.040032066, z: -0.040031955, w: 0.7059738}
-  m_LocalPosition: {x: 14.88, y: 0.008, z: 17.71}
+  m_LocalPosition: {x: 14.88, y: 0.12, z: 17.71}
   m_LocalScale: {x: 1.6452, y: 1.8562791, z: 1.6452}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4912,6 +5003,20 @@ MonoBehaviour:
         count: 3
         duration: 2
         startDelay: 1.5
+  - waveName: Wave_0
+    spawns:
+    - spawnTransform: {fileID: 301572632}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 3
+        duration: 1
+        startDelay: 0
+    - spawnTransform: {fileID: 156218135}
+      enemySpawns:
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 3
+        duration: 1
+        startDelay: 1
   waveRunning: 0
   idleLineMaterial: {fileID: 2100000, guid: 7745ba7697c8f244eaf924de0718382e, type: 2}
   activeLineMaterial: {fileID: 2100000, guid: 44aa5ba403dc18d49ac3453efe7e968a, type: 2}
@@ -7691,5 +7796,6 @@ SceneRoots:
   - {fileID: 202927822}
   - {fileID: 635591440}
   - {fileID: 896084853}
+  - {fileID: 442229068}
   - {fileID: 857107188}
   - {fileID: 528824960}
