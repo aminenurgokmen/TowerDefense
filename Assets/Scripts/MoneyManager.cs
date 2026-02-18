@@ -47,10 +47,15 @@ public class MoneyManager : MonoBehaviour
 
   public void UpdateUI()
   {
-    moneyText.text = money.ToString();
     if(money <= 0)
     {
       money = 0;
+    }
+    moneyText.text = money.ToString();
+
+    if (UIManager.instance != null)
+    {
+      UIManager.instance.UpdateTurretCardsAffordability();
     }
   }
 }

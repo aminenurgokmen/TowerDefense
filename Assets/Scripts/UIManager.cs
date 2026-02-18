@@ -502,8 +502,30 @@ public TMPro.TextMeshProUGUI healthText;
             if (data.button != null)
             {
                 data.button.interactable = interactable;
-                SetImageAlpha(data.icon, alpha);
+                if (data.icon != null && data.icon.transform.childCount > 0)
+                    SetImageAlpha(data.icon.transform.GetChild(0).GetComponent<Image>(), alpha);
             }
+        }
+    }
+
+    // Para yetmiyorsa turret kartlarını devre dışı bırak
+    public void UpdateTurretCardsAffordability()
+    {
+        int currentMoney = MoneyManager.instance.money;
+        foreach (var data in turretDatas)
+        {
+            if (data.button == null) continue;
+            bool canAfford = currentMoney >= data.costValue;
+            data.button.interactable = canAfford;
+            SetImageAlpha(data.icon, canAfford ? 1f : 0.4f);
+        }
+
+        // Draw kartı için para kontrolü
+        if (drawCardButton != null)
+        {
+            bool canDraw = currentMoney >= drawCost && tetrisDatas.Count < maxTetrisCards && !EnemyWaveManager.instance.waveRunning;
+            drawCardButton.interactable = canDraw;
+            SetImageAlpha(drawCardButton.transform.GetChild(0).GetComponent<Image>(), canDraw ? 1f : 0.4f);
         }
     }
 

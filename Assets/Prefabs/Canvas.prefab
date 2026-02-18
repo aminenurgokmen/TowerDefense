@@ -3084,6 +3084,7 @@ MonoBehaviour:
   startAttackButton: {fileID: 9208063199137980498}
   drawCardButton: {fileID: 2495497956209431858}
   waveDone: {fileID: 4127739708915599716}
+  failScreen: {fileID: 0}
   maxTetrisCards: 4
   cardCountText: {fileID: 0}
 --- !u!114 &6338661876528392783

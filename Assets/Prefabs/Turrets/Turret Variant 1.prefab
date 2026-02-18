@@ -556,7 +556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: fireRate
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: shootEffect
