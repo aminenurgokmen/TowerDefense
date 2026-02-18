@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,10 @@ public TMPro.TextMeshProUGUI healthText;
     private List<Image> cardContainerImages = new List<Image>();
     public GameObject waveDone;
     public GameObject failScreen;
+
+    [Header("Audio")]
+    public AudioSource uiAudioSource;
+    public AudioClip buttonClickClip;
 
     [Header("Kart Limiti")]
     public int maxTetrisCards = 4;
@@ -75,11 +80,7 @@ public TMPro.TextMeshProUGUI healthText;
         {
             if (data.button != null)
             {
-                // ✅ ID yerine DATA'yı gönder
-                data.button.onClick.AddListener(() => OnCardClicked(data));
-
-
-
+                data.button.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(data); });
             }
         }
 
@@ -88,9 +89,15 @@ public TMPro.TextMeshProUGUI healthText;
             if (data.button != null)
             {
                 int capturedID = data.turretID;
-                data.button.onClick.AddListener(() => OnTowerCardClicked(capturedID));
+                data.button.onClick.AddListener(() => { PlayClickSound(); OnTowerCardClicked(capturedID); });
             }
         }
+
+        // Start Attack ve Draw butonlarına da ses ekle
+        if (startAttackButton != null)
+            startAttackButton.onClick.AddListener(PlayClickSound);
+        if (drawCardButton != null)
+            drawCardButton.onClick.AddListener(PlayClickSound);
 
         // Başlangıçta kart sayısını güncelle
         UpdateCardCountUI();
@@ -304,10 +311,9 @@ public TMPro.TextMeshProUGUI healthText;
         }
 
         // ✅ DATA'yı gönder
-        btn.onClick.AddListener(() => OnCardClicked(newData));
+        btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
 
         tetrisDatas.Add(newData);
-
 
         btn.gameObject.SetActive(true);
         btn.interactable = true;
@@ -331,15 +337,17 @@ public TMPro.TextMeshProUGUI healthText;
     }
     public void StartAttack()
     {
+        if (startAttackButton != null)
+            StartCoroutine(AttackButtonAnimation());
+
         // 🆕 Eğer sahnede lock olmamış tetris varsa, kartına geri koy
         if (BlockController.instance != null && BlockController.instance.CurrentBlock != null)
         {
             TetrisObject tetris = BlockController.instance.CurrentBlock.GetComponent<TetrisObject>();
             if (tetris != null && !tetris.locked)
             {
-                tetris.DemolishTetris(); // Bu zaten içinde RecalculateAllPaths() çağırıyor
+                tetris.DemolishTetris();
 
-                // ✅ Kamera hareketini tekrar aktif et
                 if (CamController.instance != null)
                 {
                     CamController.instance.canMove = true;
@@ -353,14 +361,10 @@ public TMPro.TextMeshProUGUI healthText;
             TurretObject turret = TurretController.instance.CurrentTurret.GetComponent<TurretObject>();
             if (turret != null && !turret.locked)
             {
-                // Kartı tekrar aktif et
                 ReactivateTurretCard(turret.turretID);
-
-                // Turret'i yok et
                 Destroy(TurretController.instance.CurrentTurret);
                 TurretController.instance.ClearActiveTurret();
 
-                // ✅ Kamera hareketini tekrar aktif et
                 if (CamController.instance != null)
                 {
                     CamController.instance.canMove = true;
@@ -369,6 +373,34 @@ public TMPro.TextMeshProUGUI healthText;
         }
 
         EnemyWaveManager.instance.StartNextWave();
+    }
+
+    private IEnumerator AttackButtonAnimation()
+    {
+        RectTransform rt = startAttackButton.GetComponent<RectTransform>();
+        Vector3 originalScale = rt.localScale;
+
+        // Küçül
+        float duration = 0.1f;
+        float elapsed = 0f;
+        Vector3 targetScale = originalScale * 0.85f;
+
+        while (elapsed < duration)
+        {
+            rt.localScale = Vector3.Lerp(originalScale, targetScale, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Büyü (geri dön)
+        elapsed = 0f;
+        while (elapsed < duration)
+        {
+            rt.localScale = Vector3.Lerp(targetScale, originalScale, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        rt.localScale = originalScale;
     }
     public void DrawNewTetrisCard()
     {
@@ -436,8 +468,7 @@ public TMPro.TextMeshProUGUI healthText;
 
         }
 
-        // ✅ DATA'yı gönder, ID değil
-        btn.onClick.AddListener(() => OnCardClicked(newData));
+        btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
 
         tetrisDatas.Add(newData);
 
@@ -540,6 +571,12 @@ public TMPro.TextMeshProUGUI healthText;
         c.a = alpha;
         image.color = c;
         Debug.Log($"SetImageAlpha: {image.gameObject.name} -> alpha: {alpha}");
+    }
+
+    public void PlayClickSound()
+    {
+        if (uiAudioSource != null && buttonClickClip != null)
+            uiAudioSource.PlayOneShot(buttonClickClip);
     }
 
     [Serializable]

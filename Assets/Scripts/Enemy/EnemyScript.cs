@@ -11,7 +11,7 @@ public class EnemyScript : MonoBehaviour
     private List<Vector2Int> path;
     private int currentIndex = 0;
     private bool hasPath = false;
-    private bool isDead = false;
+    public bool isDead = false;
     
     [Header("Combat")]
     public int maxHealth = 100;
@@ -62,10 +62,12 @@ public class EnemyScript : MonoBehaviour
     
     public void TakeDamage(int damageAmount)
     {
+        if (isDead) return;
         currentHealth -= damageAmount;
         
         Debug.Log($"Enemy took {damageAmount} damage! Health: {currentHealth}/{maxHealth}");
         
+//        GetComponent<AudioSource>()?.Play();
         // Update slider
         if (healthSlider != null)
         {

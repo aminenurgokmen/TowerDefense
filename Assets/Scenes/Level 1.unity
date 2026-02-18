@@ -935,11 +935,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eb102d33a14c19c408705f9489a350ee, type: 3}
   m_PrefabInstance: {fileID: 296317574}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &350835006 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8120132516189082934, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
-  m_PrefabInstance: {fileID: 1103575321220853557}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &374947016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 942762337184432749, guid: b9c7a183a7a2e004cb24435cb080a708, type: 3}
@@ -3477,29 +3472,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7136046785847711948, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
   m_PrefabInstance: {fileID: 1103575321220853557}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1174633695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 350835006}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3096c4607e4feed40b97451b756b6319, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CamController
-  dragSpeed: 0.03
-  zoomSpeed: 2
-  minSize: 3
-  maxSize: 15
-  minX: 0
-  maxX: 25
-  minZ: 7
-  maxZ: 20
-  canMove: 1
-  lastMousePos: {x: 0, y: 0, z: 0}
-  delta: {x: 0, y: 0, z: 0}
 --- !u!1 &1206857989
 GameObject:
   m_ObjectHideFlags: 0
@@ -4922,231 +4894,26 @@ MonoBehaviour:
     spawns:
     - spawnTransform: {fileID: 301572632}
       enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: d52220cc6a938844ea8ef59aaa542661, type: 3}
-        count: 2
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 8
-      duration: 3
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 6
-      duration: 3
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
+        count: 5
+        duration: 0.5
+        startDelay: 0
       - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
         count: 3
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
+        duration: 2
+        startDelay: 1
+    - spawnTransform: {fileID: 156218135}
       enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 5
+        duration: 0.5
+        startDelay: 0.5
+      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
         count: 3
-      duration: 8
-  - waveName: Wave_2
-    spawns:
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 8
-      duration: 4
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 4
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 9
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 5
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 5
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 2
-      duration: 6
-  - waveName: Wave_3
-    spawns:
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 10
-      duration: 4
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 5
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 8
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 5
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 5
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 6
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 4
-      duration: 6
-  - waveName: Wave_4
-    spawns:
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 15
-      duration: 4
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 7
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 8
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 8
-      duration: 5
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 5
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 6
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 4
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: d52220cc6a938844ea8ef59aaa542661, type: 3}
-        count: 4
-      duration: 6
-  - waveName: Wave_5
-    spawns:
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 15
-      duration: 4
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 7
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 10
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 10
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 8
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 6
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: d52220cc6a938844ea8ef59aaa542661, type: 3}
-        count: 4
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 4
-      duration: 6
-  - waveName: Wave_6
-    spawns:
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 25
-      duration: 5
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 10
-      duration: 5
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 20
-      duration: 5
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: 3b1a697b4635d864db911ac620a9ee42, type: 3}
-        count: 10
-      duration: 4
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 8
-      duration: 6
-    - spawnTransform: {fileID: 301572632}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 6
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 989232495051318930, guid: d52220cc6a938844ea8ef59aaa542661, type: 3}
-        count: 6
-      duration: 8
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 5904326525876341364, guid: 508c21d42b2a3d14c917b472156e2926, type: 3}
-        count: 6
-      duration: 6
-    - spawnTransform: {fileID: 156218135}
-      enemySpawns:
-      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
-        count: 4
-      duration: 6
+        duration: 2
+        startDelay: 1.5
   waveRunning: 0
-  idleLineMaterial: {fileID: 2100000, guid: c432e4456cafd4945b4daec2aefa97fb, type: 2}
+  idleLineMaterial: {fileID: 2100000, guid: 7745ba7697c8f244eaf924de0718382e, type: 2}
   activeLineMaterial: {fileID: 2100000, guid: 44aa5ba403dc18d49ac3453efe7e968a, type: 2}
   audioSource: {fileID: 0}
   allWavesCompletedClip: {fileID: 0}
@@ -7508,10 +7275,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8120132516189082934, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1174633695}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
 --- !u!1001 &1673757708688117865
 PrefabInstance:

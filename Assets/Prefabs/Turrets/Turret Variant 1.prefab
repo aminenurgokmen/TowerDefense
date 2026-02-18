@@ -462,6 +462,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: Pan2D
+      value: 0.038
+      objectReference: {fileID: 0}
+    - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: m_Pitch
+      value: 1.95
+      objectReference: {fileID: 0}
     - target: {fileID: 5146683242053972790, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_Name
       value: Turret Variant 1
@@ -562,6 +570,14 @@ PrefabInstance:
       propertyPath: shootEffect
       value: 
       objectReference: {fileID: 6083245485407557162}
+    - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: firePoints.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: 'firePoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6535100247355385712}
     - target: {fileID: 8259490657286829304, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.88
@@ -576,7 +592,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8698678251308558779, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: cost
-      value: 15
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8698678251308558779, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: turretID

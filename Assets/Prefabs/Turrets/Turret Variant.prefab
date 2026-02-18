@@ -191,6 +191,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: m_Pitch
+      value: 2.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 4000c6ff8952e4145a892a4c0866a614, type: 3}
     - target: {fileID: 5146683242053972790, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_Name
       value: Turret Variant
@@ -259,6 +267,14 @@ PrefabInstance:
       propertyPath: shootEffect
       value: 
       objectReference: {fileID: 2629477617035421158}
+    - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: firePoints.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8235323684710170302, guid: e02bd55676d47df43a28294080034e56, type: 3}
+      propertyPath: 'firePoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8333856186078744508}
     - target: {fileID: 8259490657286829304, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0

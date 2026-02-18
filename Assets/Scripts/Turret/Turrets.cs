@@ -10,7 +10,7 @@ public class Turrets : MonoBehaviour
     
     [Header("References")]
     public Transform turretHead;
-    public Transform firePoint;
+    public List<Transform> firePoints;
     public GameObject projectilePrefab;
     
     [Header("Visuals")]
@@ -76,11 +76,10 @@ public class Turrets : MonoBehaviour
             if (enemy == null)
                 enemy = col.GetComponentInChildren<EnemyScript>();
             
-            if (enemy != null)
+            if (enemy != null && !enemy.isDead)
             {
-                // Enemy'nin root transform'unu ekle
                 Transform enemyRoot = enemy.transform;
-                
+
                 if (!enemiesInRange.Contains(enemyRoot))
                 {
                     enemiesInRange.Add(enemyRoot);
@@ -94,11 +93,18 @@ public class Turrets : MonoBehaviour
 
     void AcquireTarget()
     {
-        // Eğer mevcut hedef yoksa veya menzil dışına çıktıysa yeni hedef bul
-        if (currentTarget == null || !enemiesInRange.Contains(currentTarget))
+        // Ölü veya menzil dışı hedefi bırak, yeni hedef bul
+        if (currentTarget == null || !enemiesInRange.Contains(currentTarget) || IsTargetDead())
         {
             currentTarget = GetClosestEnemy();
         }
+    }
+
+    bool IsTargetDead()
+    {
+        if (currentTarget == null) return true;
+        EnemyScript enemy = currentTarget.GetComponent<EnemyScript>();
+        return enemy == null || enemy.isDead;
     }
 
     Transform GetClosestEnemy()
@@ -138,39 +144,38 @@ public class Turrets : MonoBehaviour
     void Fire()
     {
         Debug.Log("🔥 FIRING!");
-          shootEffect?.Play();
+        GetComponent<AudioSource>()?.Play();
+        if (shootEffect != null)
+        shootEffect.Play();
+
         if (projectilePrefab == null)
         {
             Debug.LogError("❌ Projectile prefab is NULL!");
             return;
         }
-        
-        if (firePoint == null)
+
+        if (firePoints == null || firePoints.Count == 0)
         {
-            Debug.LogError("❌ Fire point is NULL!");
+            Debug.LogError("❌ Fire points listesi boş!");
             return;
         }
-        
+
         if (currentTarget == null)
         {
             Debug.LogError("❌ Current target is NULL!");
             return;
         }
-        
-        GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
-      
 
-        Debug.Log($"✅ Projectile spawned at {firePoint.position}");
-        
-        Projectile proj = projectile.GetComponent<Projectile>();
-        if (proj != null)
+        foreach (var fp in firePoints)
         {
-            proj.Initialize(currentTarget, damage);
-            Debug.Log("✅ Projectile initialized with target");
-        }
-        else
-        {
-            Debug.LogError("❌ Projectile script not found on prefab!");
+            if (fp == null) continue;
+
+            GameObject projectile = Instantiate(projectilePrefab, fp.position, fp.rotation);
+            Projectile proj = projectile.GetComponent<Projectile>();
+            if (proj != null)
+            {
+                proj.Initialize(currentTarget, damage);
+            }
         }
     }
 

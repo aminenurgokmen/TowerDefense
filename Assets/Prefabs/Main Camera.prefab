@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7136046785847711948}
   - component: {fileID: 5135723500824920108}
   - component: {fileID: 8270723685059753715}
+  - component: {fileID: 6884521619687554534}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -137,3 +138,27 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &6884521619687554534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8120132516189082934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3096c4607e4feed40b97451b756b6319, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CamController
+  dragSpeed: 0.03
+  zoomSpeed: 2
+  minSize: 3
+  maxSize: 15
+  minX: 0
+  maxX: 25
+  minZ: 7
+  maxZ: 20
+  shakeDuration: 0.2
+  canMove: 1
+  lastMousePos: {x: 0, y: 0, z: 0}
+  delta: {x: 0, y: 0, z: 0}

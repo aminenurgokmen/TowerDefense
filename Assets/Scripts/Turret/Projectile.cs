@@ -40,6 +40,11 @@ public class Projectile : MonoBehaviour
     void HitTarget()
     {
         EnemyScript enemy = target.GetComponent<EnemyScript>();
+        if (enemy == null)
+            enemy = target.GetComponentInParent<EnemyScript>();
+        if (enemy == null)
+            enemy = target.GetComponentInChildren<EnemyScript>();
+
         if (enemy != null)
         {
             enemy.TakeDamage(damage);

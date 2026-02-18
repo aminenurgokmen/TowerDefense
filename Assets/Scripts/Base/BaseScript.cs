@@ -56,8 +56,12 @@ public class BaseScript : MonoBehaviour
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         UpdateHealthText(currentHealth);  
+        GetComponent<AudioSource>()?.Play();
 
         Debug.Log($"Base took {amount} damage! Current health: {currentHealth}");
+
+        if (CamController.instance != null)
+            CamController.instance.Shake();
 
         // Slider'ı güncelle
         if (healthBarSlider != null)

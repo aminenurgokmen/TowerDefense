@@ -233,6 +233,10 @@ public class EnemyWaveManager : MonoBehaviour
         
         foreach (var enemyData in spawn.enemySpawns)
         {
+            // Başlangıç gecikmesi (son düşmandan kaç saniye sonra)
+            if (enemyData.startDelay > 0f)
+                yield return new WaitForSeconds(enemyData.startDelay);
+
             for (int i = 0; i < enemyData.count; i++)
             {
                 // 🚨 Base yıkıldıysa spawn'ı durdur
@@ -241,7 +245,7 @@ public class EnemyWaveManager : MonoBehaviour
                     Debug.Log("⚠️ Base yıkıldı - Spawn durduruldu");
                     yield break;
                 }
-                
+
                 Vector3 pos = spawn.spawnTransform.position;
                 GameObject enemyObj = Instantiate(enemyData.enemyPrefab, pos, Quaternion.identity);
 
@@ -252,7 +256,8 @@ public class EnemyWaveManager : MonoBehaviour
                     enemyScript.SetPath(path);
                 }
 
-                yield return new WaitForSeconds(spawn.duration);
+                if (i < enemyData.count - 1)
+                    yield return new WaitForSeconds(enemyData.duration);
             }
         }
     }
@@ -313,6 +318,8 @@ public class EnemyWaveManager : MonoBehaviour
     {
         public GameObject enemyPrefab;
         public int count = 1;
+        public float duration = 1f;      // Her düşman arası bekleme süresi
+        public float startDelay = 0f;     // Son düşmandan kaç saniye sonra başlasın
     }
 
     [System.Serializable]
@@ -320,7 +327,6 @@ public class EnemyWaveManager : MonoBehaviour
     {
         public Transform spawnTransform;
         public List<EnemySpawnData> enemySpawns = new List<EnemySpawnData>();
-        public float duration = 1f;
     }
 
     [System.Serializable]
