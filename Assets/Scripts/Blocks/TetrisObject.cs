@@ -152,6 +152,7 @@ public class TetrisObject : MonoBehaviour
         }
 
         locked = true;
+        UIManager.instance.OnTetrisLocked();
         SetColor(ownedMaterial);
         SetLayer(gameObject, 0);
 

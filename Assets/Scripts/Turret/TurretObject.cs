@@ -171,6 +171,7 @@ public class TurretObject : MonoBehaviour
 
         // Lock işlemi
         locked = true;
+        UIManager.instance.OnTurretLocked();
         
         // ✅ Orijinal material'lara geri dön (visualMaterial yerine)
         RestoreOriginalMaterials();

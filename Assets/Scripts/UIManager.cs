@@ -38,6 +38,9 @@ public class UIManager : MonoBehaviour
     [Header("Kart Limiti")]
     public int maxTetrisCards = 4;
     public Text cardCountText;
+    [Header("Tutorial")]
+    public GameObject drawTut, cardTut, text1Tut, turretTut, text2Tut, attackTut;
+    private int tutorialStep = 0;
 
 
     void Awake()
@@ -56,6 +59,22 @@ public class UIManager : MonoBehaviour
         {
             ShowFailScreen();
         }
+    }
+
+    public void OnTetrisLocked()
+    {
+        if (tutorialStep != 2) return;
+        tutorialStep = 3;
+        if (text1Tut != null) text1Tut.SetActive(false);
+        if (turretTut != null) turretTut.SetActive(true);
+    }
+
+    public void OnTurretLocked()
+    {
+        if (tutorialStep != 4) return;
+        tutorialStep = 5;
+        if (text2Tut != null) text2Tut.SetActive(false);
+        if (attackTut != null) attackTut.SetActive(true);
     }
 
     public void ShowFailScreen()
@@ -112,6 +131,13 @@ public class UIManager : MonoBehaviour
     private void OnCardClicked(TetrisData data)
     {
         if (EnemyWaveManager.instance.waveRunning) return;
+
+        if (tutorialStep == 1)
+        {
+            tutorialStep = 2;
+            if (cardTut != null) cardTut.SetActive(false);
+            if (text1Tut != null) text1Tut.SetActive(true);
+        }
         // 🔒 Eğer bu karta daha önce basıldıysa tekrar çalışmasın
         if (data == null || !data.button.interactable)
             return;
@@ -184,6 +210,13 @@ public class UIManager : MonoBehaviour
         if (lastSelectedButton != null)
         {
             lastSelectedButton.interactable = true;
+        }
+
+        if (tutorialStep == 3)
+        {
+            tutorialStep = 4;
+            if (turretTut != null) turretTut.SetActive(false);
+            if (text2Tut != null) text2Tut.SetActive(true);
         }
 
         currentSelectedID = turretID;
@@ -343,6 +376,12 @@ public class UIManager : MonoBehaviour
     }
     public void StartAttack()
     {
+        if (tutorialStep == 5)
+        {
+            tutorialStep = 6;
+            if (attackTut != null) attackTut.SetActive(false);
+        }
+
         if (startAttackButton != null)
             StartCoroutine(AttackButtonAnimation());
 
@@ -418,6 +457,13 @@ public class UIManager : MonoBehaviour
         {
             Debug.LogWarning($"⚠️ Maksimum kart sayısına ulaşıldı! ({maxTetrisCards})");
             return;
+        }
+
+        if (tutorialStep == 0)
+        {
+            tutorialStep = 1;
+            if (drawTut != null) drawTut.SetActive(false);
+            if (cardTut != null) cardTut.SetActive(true);
         }
 
         MoneyManager.instance.money -= drawCost;
