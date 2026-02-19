@@ -988,6 +988,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7245732917547301878, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
