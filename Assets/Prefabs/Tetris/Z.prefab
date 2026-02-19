@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: tetrisIcon
       value: 
       objectReference: {fileID: 21300132, guid: 09e4c6a7d75923945afe43953ef58ad2, type: 3}
+    - target: {fileID: 2645050459372175657, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: ownedMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 96f30ee41f6e1b74189bb795d112e1f4, type: 2}
     - target: {fileID: 3488527133472041176, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -36,6 +40,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 3935522906016726554, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 96f30ee41f6e1b74189bb795d112e1f4, type: 2}
+    - target: {fileID: 5396500281448967263, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 96f30ee41f6e1b74189bb795d112e1f4, type: 2}
     - target: {fileID: 5480966099110214301, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -44,6 +56,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 8115050869814725265, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 96f30ee41f6e1b74189bb795d112e1f4, type: 2}
+    - target: {fileID: 8177457220963746823, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 96f30ee41f6e1b74189bb795d112e1f4, type: 2}
     - target: {fileID: 8239554398969654172, guid: dc8ac2ecb172d5646887918c607abbe5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

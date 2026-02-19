@@ -157,6 +157,14 @@ public class TurretObject : MonoBehaviour
             return;
         }
 
+        // ❌ Tetris başına maksimum 2 taret
+        TetrisObject ownerTetris = TetrisTracker.instance?.GetTetrisByCell(x, y);
+        if (ownerTetris != null && GetTurretCountForTetris(ownerTetris) >= 2)
+        {
+            Debug.Log($"❌ Bu tetriste zaten 2 taret var! Daha fazla konamaz.");
+            return;
+        }
+
         // Y pozisyonunu yükselt (bloğun üstünde durması için)
         Vector3 snapped = new Vector3(x * cellSize, heightOffset, y * cellSize);
         transform.position = snapped;
@@ -175,6 +183,12 @@ public class TurretObject : MonoBehaviour
             mover.hasTurret = new bool[mover.gridWidth, mover.gridHeight];
         }
         mover.hasTurret[x, y] = true;
+
+        // 🆕 2. taret yerleşti mi? Boş bloklarda lockedobj'i aktif et
+        if (ownerTetris != null && GetTurretCountForTetris(ownerTetris) >= 2)
+        {
+            ActivateLockIndicatorsOnEmptyBlocks(ownerTetris);
+        }
 
         Debug.Log($"✅ Taret {x},{y} konumuna yerleştirildi.");
         
@@ -200,6 +214,55 @@ public class TurretObject : MonoBehaviour
 
         MoneyManager.instance.money -= cost;
         MoneyManager.instance.UpdateUI();
+    }
+
+    // 🆕 Tetris üzerindeki taret sayısını say
+    private int GetTurretCountForTetris(TetrisObject tetris)
+    {
+        ShaderGridMovement mover = ShaderGridMovement.instance;
+        if (mover == null || mover.hasTurret == null) return 0;
+
+        Transform cubesParent = tetris.transform.GetChild(0);
+        float cellSize = mover.cellSize;
+        int count = 0;
+
+        foreach (Transform block in cubesParent)
+        {
+            int bx = Mathf.RoundToInt(block.position.x / cellSize);
+            int bz = Mathf.RoundToInt(block.position.z / cellSize);
+            if (bx >= 0 && bz >= 0 && bx < mover.gridWidth && bz < mover.gridHeight)
+            {
+                if (mover.hasTurret[bx, bz])
+                    count++;
+            }
+        }
+        return count;
+    }
+
+    // 🆕 Taret olmayan bloklarda lockedobj child'ını aktif et
+    private void ActivateLockIndicatorsOnEmptyBlocks(TetrisObject tetris)
+    {
+        ShaderGridMovement mover = ShaderGridMovement.instance;
+        if (mover == null || mover.hasTurret == null) return;
+
+        Transform cubesParent = tetris.transform.GetChild(0);
+        float cellSize = mover.cellSize;
+
+        foreach (Transform block in cubesParent)
+        {
+            int bx = Mathf.RoundToInt(block.position.x / cellSize);
+            int bz = Mathf.RoundToInt(block.position.z / cellSize);
+            if (bx >= 0 && bz >= 0 && bx < mover.gridWidth && bz < mover.gridHeight)
+            {
+                if (!mover.hasTurret[bx, bz])
+                {
+                    block.transform.GetChild(0).gameObject.SetActive(true);
+
+                    if (block.TryGetComponent<Collider>(out var col))
+                        col.enabled = false;
+                }
+            }
+        }
     }
 
     // 🆕 Bu hücrenin obstacle tarafından mı yoksa tetris tarafından mı doldurulduğunu kontrol et
