@@ -32,6 +32,8 @@ public class UIManager : MonoBehaviour
     [Header("Audio")]
     public AudioSource uiAudioSource;
     public AudioClip buttonClickClip;
+    public AudioSource musicSource;
+    public GameObject musicLine;
 
     [Header("Kart Limiti")]
     public int maxTetrisCards = 4;
@@ -41,6 +43,10 @@ public class UIManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+
+        // Müzik AudioListener volume'dan bağımsız çalışsın
+        if (musicSource != null)
+            musicSource.ignoreListenerVolume = true;
     }
 
     void Update()
@@ -574,15 +580,26 @@ public class UIManager : MonoBehaviour
 
     }
 
-    private bool isMuted = false;
+    private bool isSFXMuted = false;
+    private bool isMusicMuted = false;
     public GameObject line;
 
+    // SFX tuşu — müzik hariç tüm sesleri kapatır/açar
     public void SetSounds()
     {
-        isMuted = !isMuted;
-        AudioListener.volume = isMuted ? 0f : 1f;
-        line.SetActive(!line.activeInHierarchy);
+        isSFXMuted = !isSFXMuted;
+        AudioListener.volume = isSFXMuted ? 0f : 1f;
+        line.SetActive(isSFXMuted);
+    }
 
+    // Müzik tuşu — sadece arka plan müziğini kapatır/açar
+    public void ToggleMusic()
+    {
+        if (musicSource == null) return;
+        isMusicMuted = !isMusicMuted;
+        musicSource.mute = isMusicMuted;
+        if (musicLine != null)
+            musicLine.SetActive(isMusicMuted);
     }
     public void PlayClickSound()
     {

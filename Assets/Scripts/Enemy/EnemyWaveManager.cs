@@ -198,8 +198,10 @@ public class EnemyWaveManager : MonoBehaviour
             Debug.Log("🏰 Base ayakta - Devam edilebilir");
             UIManager.instance.waveDone.SetActive(true);
             //parayı arttır
-            MoneyManager.instance.money += 60;
-            UIManager.instance.DrawNewTetrisCard();
+            MoneyManager.instance.money += 25;
+            MoneyManager.instance.UpdateUI();
+            BaseScript.instance.Heal(15);
+            
         }
 
         // 🎊 Tüm wave'ler bitti mi kontrolü - ÖNCELİK 2

@@ -28,6 +28,7 @@ public class CamController : MonoBehaviour
     [HideInInspector] public Vector3 lastMousePos;
     [HideInInspector] public Vector3 delta;
     private bool isShaking = false;
+    private Coroutine shakeCoroutine;
     
     void Awake()
     {
@@ -102,7 +103,17 @@ public class CamController : MonoBehaviour
     public void Shake()
     {
         if (!isShaking)
-            StartCoroutine(ShakeCoroutine());
+            shakeCoroutine = StartCoroutine(ShakeCoroutine());
+    }
+
+    public void StopShake()
+    {
+        if (isShaking && shakeCoroutine != null)
+        {
+            StopCoroutine(shakeCoroutine);
+            shakeCoroutine = null;
+            isShaking = false;
+        }
     }
 
     private IEnumerator ShakeCoroutine()

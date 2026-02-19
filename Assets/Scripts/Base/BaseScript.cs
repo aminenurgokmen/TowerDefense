@@ -49,6 +49,21 @@ public class BaseScript : MonoBehaviour
         }
     }
 
+    public void Heal(int amount)
+    {
+        if (isDestroyed) return;
+
+        currentHealth += amount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        UpdateHealthText(currentHealth);
+
+        if (healthBarSlider != null)
+            healthBarSlider.value = currentHealth;
+
+        if (UIManager.instance.healthFillImage != null)
+            UIManager.instance.healthFillImage.fillAmount = (float)currentHealth / maxHealth;
+    }
+
     public void TakeDamage(int amount)
     {
         if (isDestroyed) return;
@@ -89,21 +104,26 @@ public class BaseScript : MonoBehaviour
     void Die()
     {
         if (isDestroyed) return;
-        
+
         isDestroyed = true;
         Debug.Log("💥 BASE DESTROYED!");
-        
+
         if (EnemyWaveManager.instance != null)
         {
             EnemyWaveManager.instance.OnBaseDestroyed();
         }
-        
+
+        if (CamController.instance != null)
+            CamController.instance.StopShake();
+
+        PlayLoseAudio();
+
         if (UIManager.instance != null)
         {
             UIManager.instance.ShowFailScreen();
         }
-        
-        PlayLoseAudio();
+
+        Time.timeScale = 0f;
     }
     
     private void PlayLoseAudio()

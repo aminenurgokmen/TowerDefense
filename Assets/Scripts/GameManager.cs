@@ -63,6 +63,12 @@ public class GameManager : MonoBehaviour
         return tetrisCardImages[id];
     }
 
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     public void UpdateWaveText()
     {
         if (waveText != null)
@@ -80,7 +86,7 @@ public class GameManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.R))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            RestartGame();
         }
 
         if (Input.GetKeyDown(KeyCode.T))

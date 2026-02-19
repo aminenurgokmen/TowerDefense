@@ -193,7 +193,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_Pitch
-      value: 2.63
+      value: 2.03
       objectReference: {fileID: 0}
     - target: {fileID: 4086545654004941019, guid: e02bd55676d47df43a28294080034e56, type: 3}
       propertyPath: m_Resource
