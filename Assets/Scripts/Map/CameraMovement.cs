@@ -4,11 +4,12 @@ using UnityEngine.EventSystems;
 public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private bool useEdgeScrolling = false;
-    [SerializeField] private bool useDragPan = true;
+    [SerializeField] private bool useDragPan = false;
     [SerializeField] private Camera cam;
     
     private bool dragPanMoveActive;
-    private Vector2 lastInputPosition;
+    private Vector2 lastMousePosition;
+    private Vector2 lastTouchPosition;
     
     private void Update()
     {
@@ -37,32 +38,53 @@ public class CameraMovement : MonoBehaviour
         if(Input.GetKey(KeyCode.A)) inputDir.x = -1f;
         if(Input.GetKey(KeyCode.D)) inputDir.x = +1f;
 
-        MoveCameraPlane(inputDir, 50f);
+        Vector3 moveDir = transform.forward * inputDir.z + transform.right * inputDir.x;
+        float moveSpeed = 50f;
+        transform.position += moveDir * moveSpeed * Time.deltaTime;
     }
 
     private void HandleCameraMovementEdgeScrolling()
     {
         Vector3 inputDir = new Vector3(0, 0, 0);
+
         int edgeScrollSize = 20;
 
-        if(Input.mousePosition.x < edgeScrollSize) inputDir.x = -1f;
-        if(Input.mousePosition.y < edgeScrollSize) inputDir.z = -1f;
-        if(Input.mousePosition.x > Screen.width - edgeScrollSize) inputDir.x = +1f;
-        if(Input.mousePosition.y > Screen.height - edgeScrollSize) inputDir.z = +1f;   
+        if(Input.mousePosition.x < edgeScrollSize)
+        {
+            inputDir.x = -1f;
+        }
+
+        if(Input.mousePosition.y < edgeScrollSize)
+        {
+            inputDir.z = -1f;
+        }
+
+        if(Input.mousePosition.x > Screen.width - edgeScrollSize)
+        {
+            inputDir.x = +1f;
+        }
+
+        if(Input.mousePosition.y > Screen.height - edgeScrollSize)
+        {
+            inputDir.z = +1f;
+        }   
         
-        MoveCameraPlane(inputDir, 50f);
+        Vector3 moveDir = transform.forward * inputDir.z + transform.right * inputDir.x;
+        float moveSpeed = 50f;
+        transform.position += moveDir * moveSpeed * Time.deltaTime;
     }
 
     private void HandleCameraMovementDragPan()
     {
         Vector3 inputDir = new Vector3(0, 0, 0);
         
-        if (Input.touchCount == 1)
+        if (Input.touchCount == 1) // Tek parmakla sürükleme
         {
             Touch touch = Input.GetTouch(0);
 
             if (touch.phase == TouchPhase.Began)
             {
+                // ✅ Sadece touch BAŞLARKEN UI kontrolü yap
                 if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
                 {
                     dragPanMoveActive = false;
@@ -70,66 +92,28 @@ public class CameraMovement : MonoBehaviour
                 }
                 
                 dragPanMoveActive = true;
-                lastInputPosition = touch.position;
+                lastTouchPosition = touch.position;
             }
             else if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
             {
                 dragPanMoveActive = false;
             }
 
+            // ✅ Drag devam ederken UI kontrolü YOK
             if (dragPanMoveActive && touch.phase == TouchPhase.Moved)
             {
-                Vector2 touchDelta = touch.position - lastInputPosition;
-                inputDir.x = -touchDelta.x * 0.1f;
-                inputDir.z = -touchDelta.y * 0.1f;
-                lastInputPosition = touch.position;
-            }
-        }
-        else
-        {
-            if (Input.GetMouseButtonDown(0))
-            {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-                {
-                    dragPanMoveActive = false;
-                    return;
-                }
-                
-                dragPanMoveActive = true;
-                lastInputPosition = Input.mousePosition;
-            }
-            else if (Input.GetMouseButtonUp(0))
-            {
-                dragPanMoveActive = false;
-            }
+                Vector2 touchDelta = touch.position - lastTouchPosition;
 
-            if (dragPanMoveActive && Input.GetMouseButton(0))
-            {
-                Vector2 mouseDelta = (Vector2)Input.mousePosition - lastInputPosition;
-                inputDir.x = -mouseDelta.x * 0.1f;
-                inputDir.z = -mouseDelta.y * 0.1f;
-                lastInputPosition = Input.mousePosition;
+                float dragPanSpeed = 0.1f; // Mobil için daha düşük hız
+                inputDir.x = touchDelta.x * dragPanSpeed;
+                inputDir.z = touchDelta.y * dragPanSpeed;
+
+                lastTouchPosition = touch.position;
             }
         }
 
-        if (inputDir != Vector3.zero)
-        {
-            MoveCameraPlane(inputDir, 50f);
-        }
-    }
-
-    private void MoveCameraPlane(Vector3 inputDir, float moveSpeed)
-    {
-        Vector3 camForward = transform.forward;
-        Vector3 camRight = transform.right;
-
-        camForward.y = 0;
-        camRight.y = 0;
-
-        camForward.Normalize();
-        camRight.Normalize();
-
-        Vector3 moveDir = camForward * inputDir.z + camRight * inputDir.x;
+        Vector3 moveDir = transform.forward * inputDir.z + transform.right * inputDir.x;
+        float moveSpeed = 50f;
         transform.position += moveDir * moveSpeed * Time.deltaTime;
     }
 
@@ -137,7 +121,7 @@ public class CameraMovement : MonoBehaviour
     {
         float rotateDir = 0f;
 
-        if (Input.touchCount == 2)
+        if (Input.touchCount == 2) // İki parmakla döndürme
         {
             Touch touch0 = Input.GetTouch(0);
             Touch touch1 = Input.GetTouch(1);
@@ -145,21 +129,17 @@ public class CameraMovement : MonoBehaviour
             Vector2 prevDir = (touch0.position - touch0.deltaPosition) - (touch1.position - touch1.deltaPosition);
             Vector2 currDir = touch0.position - touch1.position;
 
-            rotateDir = Vector2.SignedAngle(prevDir, currDir);
+            float angle = Vector2.SignedAngle(prevDir, currDir);
+            rotateDir = angle;
         }
 
-        if (Mathf.Abs(rotateDir) > 0.01f)
-        {
-            float rotateSpeed = 0.5f;
-            transform.eulerAngles += new Vector3(0, rotateDir * rotateSpeed, 0);
-        }
+        float rotateSpeed = 0.5f;
+        transform.eulerAngles += new Vector3(0, rotateDir * rotateSpeed, 0); // Mobile Input
     }
 
     private void HandleCameraZoom()
     {
-        float zoomAmount = 0f;
-
-        if (Input.touchCount == 2)
+        if (Input.touchCount == 2) // İki parmakla yakınlaştırma/uzaklaştırma
         {
             Touch touch0 = Input.GetTouch(0);
             Touch touch1 = Input.GetTouch(1);
@@ -170,21 +150,13 @@ public class CameraMovement : MonoBehaviour
             float prevTouchDeltaMag = (touch0PrevPos - touch1PrevPos).magnitude;
             float touchDeltaMag = (touch0.position - touch1.position).magnitude;
 
-            zoomAmount = prevTouchDeltaMag - touchDeltaMag;
-        }
-        else
-        {
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
-            if (Mathf.Abs(scroll) > 0.01f)
-            {
-                zoomAmount = -scroll * 100f; 
-            }
-        }
+            float zoomAmount = prevTouchDeltaMag - touchDeltaMag;
 
-        if (Mathf.Abs(zoomAmount) > 0.01f)
-        {
-            cam.fieldOfView += zoomAmount * 0.1f;
-            cam.fieldOfView = Mathf.Clamp(cam.fieldOfView, 20f, 80f);
+            if (Mathf.Abs(zoomAmount) > 0.01f)
+            {
+                cam.fieldOfView += zoomAmount * 0.1f; // Mobil için daha düşük zoom hızı
+                cam.fieldOfView = Mathf.Clamp(cam.fieldOfView, 20f, 80f); // Minimum ve maksimum FOV
+            }
         }
     }
 }
