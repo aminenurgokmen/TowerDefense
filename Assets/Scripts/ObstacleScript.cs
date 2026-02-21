@@ -10,7 +10,7 @@ public class ObstacleScript : MonoBehaviour
         {
             for (int child = 0; child < transform.GetChild(0).childCount; child++)
             {
-                transform.GetChild(0).GetChild(child).gameObject.GetComponent<MeshRenderer>().enabled = false;
+                //transform.GetChild(0).GetChild(child).gameObject.GetComponent<MeshRenderer>().enabled = false;
             }
         }
     }

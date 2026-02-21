@@ -41,6 +41,7 @@ public class UIManager : MonoBehaviour
     [Header("Tutorial")]
     public GameObject drawTut, cardTut, text1Tut, turretTut, text2Tut, attackTut;
     private int tutorialStep = 0;
+    public bool tutorialLevel = false;
 
 
     void Awake()
@@ -63,7 +64,7 @@ public class UIManager : MonoBehaviour
 
     public void OnTetrisLocked()
     {
-        if (tutorialStep != 2) return;
+        if (tutorialStep != 2 || !tutorialLevel) return;
         tutorialStep = 3;
         if (text1Tut != null) text1Tut.SetActive(false);
         if (turretTut != null) turretTut.SetActive(true);
@@ -71,7 +72,7 @@ public class UIManager : MonoBehaviour
 
     public void OnTurretLocked()
     {
-        if (tutorialStep != 4) return;
+        if (tutorialStep != 4 || !tutorialLevel) return;
         tutorialStep = 5;
         if (text2Tut != null) text2Tut.SetActive(false);
         if (attackTut != null) attackTut.SetActive(true);
@@ -87,6 +88,15 @@ public class UIManager : MonoBehaviour
 
     public void Start()
     {
+        if (!tutorialLevel)
+        {
+            drawTut?.SetActive(false);
+            cardTut?.SetActive(false);
+            text1Tut?.SetActive(false);
+            turretTut?.SetActive(false);
+            text2Tut?.SetActive(false);
+            attackTut?.SetActive(false);
+        }
 
         foreach (var data in turretDatas)
         {
@@ -132,7 +142,7 @@ public class UIManager : MonoBehaviour
     {
         if (EnemyWaveManager.instance.waveRunning) return;
 
-        if (tutorialStep == 1)
+        if (tutorialStep == 1 && tutorialLevel)
         {
             tutorialStep = 2;
             if (cardTut != null) cardTut.SetActive(false);
@@ -212,7 +222,7 @@ public class UIManager : MonoBehaviour
             lastSelectedButton.interactable = true;
         }
 
-        if (tutorialStep == 3)
+        if (tutorialStep == 3 && tutorialLevel)
         {
             tutorialStep = 4;
             if (turretTut != null) turretTut.SetActive(false);
@@ -376,7 +386,7 @@ public class UIManager : MonoBehaviour
     }
     public void StartAttack()
     {
-        if (tutorialStep == 5)
+        if (tutorialStep == 5 && tutorialLevel)
         {
             tutorialStep = 6;
             if (attackTut != null) attackTut.SetActive(false);
@@ -459,7 +469,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        if (tutorialStep == 0)
+        if (tutorialStep == 0 && tutorialLevel)
         {
             tutorialStep = 1;
             if (drawTut != null) drawTut.SetActive(false);

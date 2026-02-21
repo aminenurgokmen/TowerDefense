@@ -833,6 +833,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1174633696}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: tutorialLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: tetrisDatas.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -4835,7 +4839,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1450908945}
-  - component: {fileID: 1450908944}
   - component: {fileID: 1450908946}
   m_Layer: 0
   m_Name: TurretManager
@@ -4844,18 +4847,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1450908944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450908943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 475f63c5f3a1d364f8bd813994e97380, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerSpawner
 --- !u!4 &1450908945
 Transform:
   m_ObjectHideFlags: 0

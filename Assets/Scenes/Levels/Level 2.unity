@@ -7218,7 +7218,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 15.1
       objectReference: {fileID: 0}
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7226,7 +7226,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 18.92
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 5055673901502200663, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7259,6 +7259,14 @@ PrefabInstance:
     - target: {fileID: 6884521619687554534, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: maxX
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6884521619687554534, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+      propertyPath: minX
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6884521619687554534, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+      propertyPath: minZ
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7136046785847711948, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
       propertyPath: near clip plane
