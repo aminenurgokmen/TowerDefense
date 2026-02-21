@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 0 5
-  m_Shader: {fileID: -6465566751694194690, guid: f25abb33382737b49a9e36bb6fb1aab5, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 41dd9210b08196d4bade41ce29ed4732, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -134,7 +134,7 @@ Material:
     - _LineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SphereMaskActorPosition: {r: 0, g: 0, b: 0, a: 0}
-    - _SphereMaskPosition: {r: 19.258524, g: 0, b: 17.251642, a: 0}
+    - _SphereMaskPosition: {r: 17.235847, g: 0, b: 17.28173, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5603516738045634011
