@@ -742,7 +742,16 @@ int id = randomID;
     public void NextScene()
     {
         PlayClickSound();
-        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex + 1);
+        int nextIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex + 1;
+
+        // Son leveli bitirdiyse başa dön
+        if (nextIndex >= UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings)
+        {
+            PlayerPrefs.SetInt("SavedLevel", 0);
+            nextIndex = 0;
+        }
+
+        UnityEngine.SceneManagement.SceneManager.LoadScene(nextIndex);
     }
 
     private bool isSFXMuted = false;
