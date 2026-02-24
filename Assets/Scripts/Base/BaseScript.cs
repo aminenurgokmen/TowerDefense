@@ -75,6 +75,8 @@ public class BaseScript : MonoBehaviour
 
         Debug.Log($"Base took {amount} damage! Current health: {currentHealth}");
 
+        TriggerSoftHaptic();
+
         if (CamController.instance != null)
             CamController.instance.Shake();
 
@@ -112,8 +114,25 @@ private void TriggerSoftHaptic()
 
             if (vibrator != null)
             {
-                // 25ms çok kısa ve soft bir titreşim
-                vibrator.Call("vibrate", 25);
+                using (AndroidJavaClass version = new AndroidJavaClass("android.os.Build$VERSION"))
+                {
+                    int sdkInt = version.GetStatic<int>("SDK_INT");
+                    if (sdkInt >= 26)
+                    {
+                        // API 26+ — VibrationEffect kullan
+                        using (AndroidJavaClass vibrationEffect = new AndroidJavaClass("android.os.VibrationEffect"))
+                        {
+                            int defaultAmplitude = vibrationEffect.GetStatic<int>("DEFAULT_AMPLITUDE");
+                            AndroidJavaObject effect = vibrationEffect.CallStatic<AndroidJavaObject>("createOneShot", (long)25, defaultAmplitude);
+                            vibrator.Call("vibrate", effect);
+                        }
+                    }
+                    else
+                    {
+                        // API 25 ve altı
+                        vibrator.Call("vibrate", (long)25);
+                    }
+                }
             }
         }
     }

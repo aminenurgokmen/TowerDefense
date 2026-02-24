@@ -889,6 +889,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: musicSource
+      value: 
+      objectReference: {fileID: 1103575321220853558}
+    - target: {fileID: 1671084631086620177, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: tetrisDatas.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -8335,6 +8339,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+--- !u!82 &1103575321220853558 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 913319158580284376, guid: 7238165250e30ba4aa03175ef3545691, type: 3}
+  m_PrefabInstance: {fileID: 1103575321220853557}
+  m_PrefabAsset: {fileID: 0}
 --- !u!198 &1147301507098722996
 ParticleSystem:
   m_ObjectHideFlags: 0

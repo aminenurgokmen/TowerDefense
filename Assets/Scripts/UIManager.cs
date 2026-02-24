@@ -84,6 +84,10 @@ public class UIManager : MonoBehaviour
         {
             ShowFailScreen();
         }
+        if (Input.GetKeyDown(KeyCode.N))
+        {            NextScene();
+
+        }
     }
 
     public void OnTetrisLocked()
@@ -570,7 +574,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-int id = randomID;
+        int id = randomID;
         if (tetrisCardContainer == null)
         {
             Debug.LogError("❌ Tetris Card Container atanmamış!");
