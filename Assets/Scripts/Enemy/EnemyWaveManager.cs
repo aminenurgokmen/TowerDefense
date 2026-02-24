@@ -17,6 +17,7 @@ public class EnemyWaveManager : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip allWavesCompletedClip;
+    public int addMoney = 25;
     
     private HashSet<EnemyScript> activeEnemiesSet = new HashSet<EnemyScript>();
     private bool baseDestroyed = false; // 🚨 Base yıkıldı mı?
@@ -198,7 +199,7 @@ public class EnemyWaveManager : MonoBehaviour
             Debug.Log("🏰 Base ayakta - Devam edilebilir");
             UIManager.instance.waveDone.SetActive(true);
             //parayı arttır
-            MoneyManager.instance.money += 25;
+            MoneyManager.instance.money += addMoney;
             MoneyManager.instance.UpdateUI();
             BaseScript.instance.Heal(15);
             
@@ -209,6 +210,8 @@ public class EnemyWaveManager : MonoBehaviour
         {
             Debug.Log("🎊 TÜM WAVELER TAMAMLANDI - WIN!");
             PlayAllWavesCompletedAudio();
+            if (UIManager.instance != null)
+                UIManager.instance.ShowSuccessScreen();
         }
         else
         {

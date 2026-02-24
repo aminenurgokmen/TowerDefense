@@ -3310,7 +3310,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 14.32, y: 0, z: 19}
-  m_LocalScale: {x: 6, y: 6, z: 6}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -5760,6 +5760,7 @@ MonoBehaviour:
   activeLineMaterial: {fileID: 2100000, guid: 44aa5ba403dc18d49ac3453efe7e968a, type: 2}
   audioSource: {fileID: 0}
   allWavesCompletedClip: {fileID: 0}
+  addMoney: 25
 --- !u!4 &1601667311
 Transform:
   m_ObjectHideFlags: 0
@@ -8455,10 +8456,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: test
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: plane
       value: 
       objectReference: {fileID: 820567733}
@@ -8470,54 +8467,6 @@ PrefabInstance:
       propertyPath: cantPlaceMaterial
       value: 
       objectReference: {fileID: 2100000, guid: 83c4e574901b16c43946db043115c72c, type: 2}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: turretPrefabs.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: tetrisCardImages.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'turretPrefabs.Array.data[0]'
-      value: 
-      objectReference: {fileID: 5067928187971979378, guid: dd2c4b72e850b394c958d896f34cb844, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'turretPrefabs.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8017107532286222526, guid: abd7fc7a76d164a48ab80c684411ca49, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'turretPrefabs.Array.data[2]'
-      value: 
-      objectReference: {fileID: 8017107532286222526, guid: f17315d835ac3d54a99dc007210f8570, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[0]'
-      value: 
-      objectReference: {fileID: 21300000, guid: 370554f1bc9861d4a9c9f26b61dac186, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[1]'
-      value: 
-      objectReference: {fileID: 21300000, guid: 085840aff267f4242b5fc05ee23276a7, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[2]'
-      value: 
-      objectReference: {fileID: 21300000, guid: 40d582f358644be4285af13a3763de34, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[3]'
-      value: 
-      objectReference: {fileID: 21300000, guid: f14f0f8beef878446a8d29df45445182, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[4]'
-      value: 
-      objectReference: {fileID: 21300000, guid: c103a2b53c9fdcf4aaffbbe426a58dfc, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[5]'
-      value: 
-      objectReference: {fileID: 21300000, guid: 13664f2e40135144a8a0e894a941d84d, type: 3}
-    - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      propertyPath: 'tetrisCardImages.Array.data[6]'
-      value: 
-      objectReference: {fileID: 21300000, guid: cfadb327ff1667942b912fa6adbc7d69, type: 3}
     - target: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: m_Name
       value: GameManager

@@ -29,17 +29,25 @@ public class GameManager : MonoBehaviour
         UpdateWaveText();
     }
 
+public List<TetrisCardData> tetrisCards;
 
-    public GameObject GetTetrisPrefabByID(int id)
+public void AssignRandomCard(TetrisCardSpawner card)
+{
+    int randomIndex = Random.Range(0, tetrisCards.Count);
+
+    TetrisCardData data = tetrisCards[randomIndex];
+
+    card.Initialize(randomIndex, data.sprite);
+}
+  public GameObject GetTetrisPrefabByID(int id)
+{
+    if (tetrisCards == null || id < 0 || id >= tetrisCards.Count)
     {
-        if (id < 0 || id >= tetrisPrefabs.Count)
-        {
-            Debug.LogWarning($"Geçersiz Tetris ID: {id}");
-            return null;
-        }
-
-        return tetrisPrefabs[id];
+        Debug.LogWarning($"Geçersiz TetrisCard ID: {id}, tetrisCards.Count: {tetrisCards?.Count ?? 0}");
+        return null;
     }
+    return tetrisCards[id].prefab;
+}
 
     public GameObject GetTurretPrefabByID(int id)
     {
@@ -94,5 +102,12 @@ public class GameManager : MonoBehaviour
         test.Play();
             
         }
+    }
+
+     [System.Serializable]
+    public class TetrisCardData
+    {
+        public Sprite sprite;
+        public GameObject prefab;
     }
 }

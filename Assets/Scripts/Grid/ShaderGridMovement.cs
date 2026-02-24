@@ -288,6 +288,10 @@ public class ShaderGridMovement : MonoBehaviour
             }
         }
     }
-
+public void ForceStartDrag()
+{
+    isDragging = true;
+    CamController.instance.canMove = false;
+}
 
 }

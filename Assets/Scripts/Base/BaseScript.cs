@@ -100,14 +100,35 @@ public class BaseScript : MonoBehaviour
             UIManager.instance.healthText.text = $"{current}";
         }
     }
+private void TriggerSoftHaptic()
+{
+#if UNITY_ANDROID && !UNITY_EDITOR
+    try
+    {
+        using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+        {
+            AndroidJavaObject currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+            AndroidJavaObject vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
 
+            if (vibrator != null)
+            {
+                // 25ms çok kısa ve soft bir titreşim
+                vibrator.Call("vibrate", 25);
+            }
+        }
+    }
+    catch { }
+#elif UNITY_IOS && !UNITY_EDITOR
+    Handheld.Vibrate();
+#endif
+}
     void Die()
     {
         if (isDestroyed) return;
 
         isDestroyed = true;
         Debug.Log("💥 BASE DESTROYED!");
-
+TriggerSoftHaptic();
         if (EnemyWaveManager.instance != null)
         {
             EnemyWaveManager.instance.OnBaseDestroyed();

@@ -588,6 +588,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df67c3906ed496543a0e67f820825940, type: 3}
   m_PrefabInstance: {fileID: 207850994}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &229796370 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4801358509725180354, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+  m_PrefabInstance: {fileID: 328205874}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &242170680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b7f906f6d5feb3e418ea463111da4c69, type: 3}
@@ -1149,7 +1160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338661876528392783, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: money
-      value: 75
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7173291200209032337, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_Name
@@ -1170,6 +1181,22 @@ PrefabInstance:
     - target: {fileID: 7245732917547301878, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8822469610850991720, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8822469610850991720, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4464451604234474284}
+    - target: {fileID: 8822469610850991720, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 8822469610850991720, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9208063199137980498, guid: ef3bc3a513a75b048925328ea45076b5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -4904,6 +4931,7 @@ MonoBehaviour:
   activeLineMaterial: {fileID: 2100000, guid: 44aa5ba403dc18d49ac3453efe7e968a, type: 2}
   audioSource: {fileID: 0}
   allWavesCompletedClip: {fileID: 0}
+  addMoney: 50
 --- !u!4 &1601667311
 Transform:
   m_ObjectHideFlags: 0
@@ -5583,7 +5611,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1791397995}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -5638,23 +5666,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df67c3906ed496543a0e67f820825940, type: 3}
   m_PrefabInstance: {fileID: 257235282}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1878393798 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-  m_PrefabInstance: {fileID: 4464451604234474283}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1878393803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1878393798}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 440ea982e993b944c9f786ddca5f7630, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TetrisTracker
 --- !u!1001 &1919171919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6354,6 +6365,10 @@ PrefabInstance:
       propertyPath: tetrisSpawnPoint
       value: 
       objectReference: {fileID: 1659600501}
+    - target: {fileID: 4722763486797493601, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: plane
       value: 
@@ -6361,10 +6376,10 @@ PrefabInstance:
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: waveText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 229796370}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: totalWaves
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
       propertyPath: cantPlaceMaterial
@@ -6466,11 +6481,19 @@ PrefabInstance:
     - {fileID: 7741663279790553152, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6481162545215519395, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1878393803}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+--- !u!114 &4464451604234474284 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6219706051394538488, guid: 0ade386767d7a5546a444aa621d263af, type: 3}
+  m_PrefabInstance: {fileID: 4464451604234474283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1504be0cdec2734ebdaeb2f8efbdb16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &8846048847508983578
 PrefabInstance:
   m_ObjectHideFlags: 0

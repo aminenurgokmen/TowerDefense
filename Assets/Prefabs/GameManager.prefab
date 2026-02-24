@@ -89,6 +89,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &958509171291405097
 BoxCollider:
@@ -123,6 +124,7 @@ GameObject:
   - component: {fileID: 6219706051394538488}
   - component: {fileID: 8896547612581845187}
   - component: {fileID: 4568890640943341067}
+  - component: {fileID: 631372747261149051}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -166,6 +168,37 @@ MonoBehaviour:
   - {fileID: 5119611941069666154, guid: e81c4d1a879f7694f8409b808dfb177b, type: 3}
   - {fileID: 802518356473166468, guid: d2d01bd11d0ad90448f10a1ac9528dc0, type: 3}
   - {fileID: 1605668976326200005, guid: 80ea537b47d5edf42b90a66a83ce1b27, type: 3}
+  tetrisCardImages:
+  - {fileID: 21300000, guid: 370554f1bc9861d4a9c9f26b61dac186, type: 3}
+  - {fileID: 21300000, guid: 085840aff267f4242b5fc05ee23276a7, type: 3}
+  - {fileID: 21300000, guid: 40d582f358644be4285af13a3763de34, type: 3}
+  - {fileID: 21300000, guid: f14f0f8beef878446a8d29df45445182, type: 3}
+  - {fileID: 21300000, guid: c103a2b53c9fdcf4aaffbbe426a58dfc, type: 3}
+  - {fileID: 21300000, guid: 13664f2e40135144a8a0e894a941d84d, type: 3}
+  - {fileID: 21300000, guid: cfadb327ff1667942b912fa6adbc7d69, type: 3}
+  turretPrefabs:
+  - {fileID: 5067928187971979378, guid: dd2c4b72e850b394c958d896f34cb844, type: 3}
+  - {fileID: 8017107532286222526, guid: abd7fc7a76d164a48ab80c684411ca49, type: 3}
+  - {fileID: 8017107532286222526, guid: f17315d835ac3d54a99dc007210f8570, type: 3}
+  test: {fileID: 0}
+  waveText: {fileID: 0}
+  currentWave: 1
+  totalWaves: 6
+  tetrisCards:
+  - sprite: {fileID: 21300000, guid: 370554f1bc9861d4a9c9f26b61dac186, type: 3}
+    prefab: {fileID: 796100917787482143, guid: 2ef52bb0b6b26374ebd699da667cfbe5, type: 3}
+  - sprite: {fileID: 21300000, guid: 085840aff267f4242b5fc05ee23276a7, type: 3}
+    prefab: {fileID: 1296602715024994930, guid: 1072b8dd6d3882b41902860e97ab8652, type: 3}
+  - sprite: {fileID: 21300000, guid: 40d582f358644be4285af13a3763de34, type: 3}
+    prefab: {fileID: 7592353313371211842, guid: 72693af2e3673144d81fdacb372db9b6, type: 3}
+  - sprite: {fileID: 21300000, guid: f14f0f8beef878446a8d29df45445182, type: 3}
+    prefab: {fileID: 7335508669142730654, guid: a49aa13db83a0554797d0f3fabedf9ec, type: 3}
+  - sprite: {fileID: 21300000, guid: c103a2b53c9fdcf4aaffbbe426a58dfc, type: 3}
+    prefab: {fileID: 5119611941069666154, guid: e81c4d1a879f7694f8409b808dfb177b, type: 3}
+  - sprite: {fileID: 21300000, guid: 13664f2e40135144a8a0e894a941d84d, type: 3}
+    prefab: {fileID: 802518356473166468, guid: d2d01bd11d0ad90448f10a1ac9528dc0, type: 3}
+  - sprite: {fileID: 21300000, guid: cfadb327ff1667942b912fa6adbc7d69, type: 3}
+    prefab: {fileID: 1605668976326200005, guid: 80ea537b47d5edf42b90a66a83ce1b27, type: 3}
 --- !u!114 &8896547612581845187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,7 +215,9 @@ MonoBehaviour:
   cellSize: 1
   gridWidth: 50
   gridHeight: 50
+  activeTetris: {fileID: 0}
   planeMaterial: {fileID: 0}
+  hideNumbersInEditor: 0
 --- !u!114 &4568890640943341067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,4 +231,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockController
   currentBlock: {fileID: 0}
-  tetrisSpawnPoint: {fileID: 0}
+--- !u!114 &631372747261149051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481162545215519395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 440ea982e993b944c9f786ddca5f7630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TetrisTracker

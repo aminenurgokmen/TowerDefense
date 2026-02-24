@@ -28,6 +28,7 @@ public class UIManager : MonoBehaviour
     private List<Image> cardContainerImages = new List<Image>();
     public GameObject waveDone;
     public GameObject failScreen;
+    public GameObject successScreen;
 
     [Header("Audio")]
     public AudioSource uiAudioSource;
@@ -48,9 +49,32 @@ public class UIManager : MonoBehaviour
     {
         instance = this;
 
+        // musicSource atanmamışsa sahnede otomatik bul
+        if (musicSource == null)
+        {
+            AudioSource[] sources = FindObjectsOfType<AudioSource>();
+            foreach (var src in sources)
+            {
+                if (src != uiAudioSource)
+                {
+                    musicSource = src;
+                    break;
+                }
+            }
+        }
+
         // Müzik AudioListener volume'dan bağımsız çalışsın
         if (musicSource != null)
             musicSource.ignoreListenerVolume = true;
+
+        // PlayerPrefs'ten kayıtlı ses ayarlarını yükle ve uygula
+        isSFXMuted = PlayerPrefs.GetInt("SFXMuted", 0) == 1;
+        isMusicMuted = PlayerPrefs.GetInt("MusicMuted", 0) == 1;
+
+        AudioListener.volume = isSFXMuted ? 0f : 1f;
+
+        if (musicSource != null)
+            musicSource.mute = isMusicMuted;
     }
 
     void Update()
@@ -86,8 +110,20 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void ShowSuccessScreen()
+    {
+        if (successScreen != null)
+        {
+            successScreen.SetActive(true);
+        }
+    }
+
     public void Start()
     {
+        // Kaydedilmiş ses durumuna göre ikonları ayarla
+        if (line != null) line.SetActive(isSFXMuted);
+        if (musicLine != null) musicLine.SetActive(isMusicMuted);
+
         if (!tutorialLevel)
         {
             drawTut?.SetActive(false);
@@ -111,21 +147,32 @@ public class UIManager : MonoBehaviour
                 data.costText.text = data.costValue.ToString();
         }
 
-        foreach (var data in tetrisDatas)
-        {
-            if (data.button != null)
-            {
-                data.button.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(data); });
-            }
-        }
 
         foreach (var data in turretDatas)
         {
-            if (data.button != null)
+            if (data.button == null) continue;
+
+            // TurretCardSpawner yoksa dinamik olarak ekle (drag sistemi)
+            if (!data.button.TryGetComponent(out TurretCardSpawner cardSpawner))
+                cardSpawner = data.button.gameObject.AddComponent<TurretCardSpawner>();
+
+            cardSpawner.Initialize(data.turretID, data.costValue);
+
+            TurretData capturedData = data;
+            cardSpawner.onBeforeSpawn = () =>
             {
-                int capturedID = data.turretID;
-                data.button.onClick.AddListener(() => { PlayClickSound(); OnTowerCardClicked(capturedID); });
-            }
+                PlayClickSound();
+                if (tutorialStep == 3 && tutorialLevel)
+                {
+                    tutorialStep = 4;
+                    if (turretTut != null) turretTut.SetActive(false);
+                    if (text2Tut != null) text2Tut.SetActive(true);
+                }
+                currentSelectedID = capturedData.turretID;
+                if (lastSelectedButton != null)
+                    lastSelectedButton.interactable = true;
+                lastSelectedButton = capturedData.button;
+            };
         }
 
         // Start Attack ve Draw butonlarına da ses ekle
@@ -171,7 +218,7 @@ public class UIManager : MonoBehaviour
 
         if (prefab != null)
         {
-            BlockController.instance.SpawnSpecificBlock(prefab.gameObject);
+            BlockController.instance.SpawnSpecificBlockByID(data.tetrisID);
 
             // ✅ LINKED CARD BAĞLA
             if (BlockController.instance.CurrentBlock != null)
@@ -328,11 +375,12 @@ public class UIManager : MonoBehaviour
 
         GameObject newObj = Instantiate(tetrisCardPrefab, tetrisCardContainer);
 
+        newObj.TryGetComponent(out TetrisCardSpawner cardSpawner);
+        if (cardSpawner != null)
+            cardSpawner.Initialize(tetrisID, GameManager.instance.tetrisCards[tetrisID].sprite);
+
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
-
-
-
 
         if (btn == null || icon == null)
         {
@@ -346,21 +394,43 @@ public class UIManager : MonoBehaviour
             tetrisID = tetrisID,
             button = btn,
             icon = icon,
-
-
         };
 
-        // tetrisCardImages listesinden ID'ye göre image al
         Sprite cardImage = GameManager.instance.GetTetrisCardImageByID(tetrisID);
         if (cardImage != null)
-        {
             newData.icon.sprite = cardImage;
 
-
+        if (cardSpawner != null)
+        {
+            cardSpawner.onBeforeSpawn = () =>
+            {
+                PlayClickSound();
+                if (tutorialStep == 1 && tutorialLevel)
+                {
+                    tutorialStep = 2;
+                    if (cardTut != null) cardTut.SetActive(false);
+                    if (text1Tut != null) text1Tut.SetActive(true);
+                }
+                currentSelectedID = newData.tetrisID;
+                if (lastSelectedButton != null)
+                {
+                    lastSelectedButton.interactable = true;
+                    LowerCard(lastSelectedIcon);
+                }
+                lastSelectedButton = newData.button;
+                lastSelectedIcon = newData.icon.rectTransform;
+                LiftCard(lastSelectedIcon);
+            };
+            cardSpawner.onAfterSpawn = () =>
+            {
+                if (BlockController.instance.CurrentBlock != null)
+                    BlockController.instance.CurrentBlock.GetComponent<TetrisObject>().linkedCard = newData;
+            };
         }
-
-        // ✅ DATA'yı gönder
-        btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
+        else
+        {
+            btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
+        }
 
         tetrisDatas.Add(newData);
 
@@ -478,7 +548,13 @@ public class UIManager : MonoBehaviour
 
         MoneyManager.instance.money -= drawCost;
         MoneyManager.instance.UpdateUI();
-        int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisPrefabs.Count);
+        if (GameManager.instance.tetrisCards == null || GameManager.instance.tetrisCards.Count == 0)
+        {
+            Debug.LogError("❌ GameManager.tetrisCards listesi boş veya atanmamış!");
+            return;
+        }
+
+        int randomID = UnityEngine.Random.Range(0, GameManager.instance.tetrisCards.Count);
 
         var selectedPrefab = GameManager.instance.GetTetrisPrefabByID(randomID);
         if (selectedPrefab == null)
@@ -494,8 +570,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        int id = tetrisObj.tetrisID;
-
+int id = randomID;
         if (tetrisCardContainer == null)
         {
             Debug.LogError("❌ Tetris Card Container atanmamış!");
@@ -504,9 +579,12 @@ public class UIManager : MonoBehaviour
 
         GameObject newObj = Instantiate(tetrisCardPrefab, tetrisCardContainer);
 
+        newObj.TryGetComponent(out TetrisCardSpawner cardSpawner);
+        if (cardSpawner != null)
+            cardSpawner.Initialize(randomID, GameManager.instance.tetrisCards[randomID].sprite);
+
         Button btn = newObj.GetComponent<Button>();
         Image icon = newObj.transform.GetChild(0).GetComponent<Image>();
-
 
         if (btn == null || icon == null)
         {
@@ -522,15 +600,41 @@ public class UIManager : MonoBehaviour
             icon = icon,
         };
 
-        // tetrisCardImages listesinden ID'ye göre image al
         Sprite cardImage = GameManager.instance.GetTetrisCardImageByID(id);
         if (cardImage != null)
-        {
             newData.icon.sprite = cardImage;
 
+        if (cardSpawner != null)
+        {
+            cardSpawner.onBeforeSpawn = () =>
+            {
+                PlayClickSound();
+                if (tutorialStep == 1 && tutorialLevel)
+                {
+                    tutorialStep = 2;
+                    if (cardTut != null) cardTut.SetActive(false);
+                    if (text1Tut != null) text1Tut.SetActive(true);
+                }
+                currentSelectedID = newData.tetrisID;
+                if (lastSelectedButton != null)
+                {
+                    lastSelectedButton.interactable = true;
+                    LowerCard(lastSelectedIcon);
+                }
+                lastSelectedButton = newData.button;
+                lastSelectedIcon = newData.icon.rectTransform;
+                LiftCard(lastSelectedIcon);
+            };
+            cardSpawner.onAfterSpawn = () =>
+            {
+                if (BlockController.instance.CurrentBlock != null)
+                    BlockController.instance.CurrentBlock.GetComponent<TetrisObject>().linkedCard = newData;
+            };
         }
-
-        btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
+        else
+        {
+            btn.onClick.AddListener(() => { PlayClickSound(); OnCardClicked(newData); });
+        }
 
         tetrisDatas.Add(newData);
 
@@ -635,6 +739,11 @@ public class UIManager : MonoBehaviour
         Debug.Log($"SetImageAlpha: {image.gameObject.name} -> alpha: {alpha}");
 
     }
+    public void NextScene()
+    {
+        PlayClickSound();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex + 1);
+    }
 
     private bool isSFXMuted = false;
     private bool isMusicMuted = false;
@@ -644,16 +753,28 @@ public class UIManager : MonoBehaviour
     public void SetSounds()
     {
         isSFXMuted = !isSFXMuted;
+        PlayerPrefs.SetInt("SFXMuted", isSFXMuted ? 1 : 0);
         AudioListener.volume = isSFXMuted ? 0f : 1f;
-        line.SetActive(isSFXMuted);
+
+        // musicSource her zaman AudioListener'dan bağımsız olsun ve kendi durumunu korusun
+        if (musicSource != null)
+        {
+            musicSource.ignoreListenerVolume = true;
+            musicSource.mute = isMusicMuted;
+        }
+
+        if (line != null) line.SetActive(isSFXMuted);
     }
 
     // Müzik tuşu — sadece arka plan müziğini kapatır/açar
     public void ToggleMusic()
     {
-        if (musicSource == null) return;
         isMusicMuted = !isMusicMuted;
-        musicSource.mute = isMusicMuted;
+        PlayerPrefs.SetInt("MusicMuted", isMusicMuted ? 1 : 0);
+
+        if (musicSource != null)
+            musicSource.mute = isMusicMuted;
+
         if (musicLine != null)
             musicLine.SetActive(isMusicMuted);
     }
