@@ -4278,7 +4278,7 @@ MonoBehaviour:
         startDelay: 0
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
         count: 9
-        duration: 0
+        duration: 0.3
         startDelay: 3
     - spawnTransform: {fileID: 81731719}
       enemySpawns:
@@ -4306,7 +4306,7 @@ MonoBehaviour:
       enemySpawns:
       - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
         count: 9
-        duration: 0
+        duration: 0.3
         startDelay: 3
       - enemyPrefab: {fileID: 989232495051318930, guid: d52220cc6a938844ea8ef59aaa542661, type: 3}
         count: 3

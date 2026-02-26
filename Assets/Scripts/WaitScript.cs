@@ -12,12 +12,15 @@ public class WaitScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-        //2 saniye sonra Level0 sahnesine geçiş yapar
+        //2 saniye sonra kaydedilen levele (yoksa Level 0) geçiş yapar
         timer += Time.deltaTime;
         if (timer >= 2f)
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Level 0");
+            int savedLevel = PlayerPrefs.GetInt("SavedLevel", 0);
+            if (savedLevel > 0 && savedLevel < UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings)
+                UnityEngine.SceneManagement.SceneManager.LoadScene(savedLevel);
+            else
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Level 0");
         }
     }
 }

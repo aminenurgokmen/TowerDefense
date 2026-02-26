@@ -26,21 +26,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        int currentIndex = SceneManager.GetActiveScene().buildIndex;
-
-        // Sadece ilk sahneden başlanıyorsa, kaldığı levele yönlendir
-        if (currentIndex == 0)
-        {
-            int savedLevel = PlayerPrefs.GetInt("SavedLevel", 0);
-            if (savedLevel > 0 && savedLevel < SceneManager.sceneCountInBuildSettings)
-            {
-                SceneManager.LoadScene(savedLevel);
-                return;
-            }
-        }
-
         // Bulunduğumuz leveli kaydet
-        PlayerPrefs.SetInt("SavedLevel", currentIndex);
+        PlayerPrefs.SetInt("SavedLevel", SceneManager.GetActiveScene().buildIndex);
 
         UpdateWaveText();
     }

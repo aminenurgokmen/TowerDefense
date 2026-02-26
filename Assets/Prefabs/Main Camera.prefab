@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3096c4607e4feed40b97451b756b6319, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamController
-  _dragSpeed: 0.8
+  dragSpeed: 0.7
   zoomSpeed: 2
   minSize: 8
   maxSize: 15

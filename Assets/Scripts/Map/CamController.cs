@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class CamController : MonoBehaviour
 {
     public static CamController instance;
-    public float _dragSpeed = 1f;
+    public float dragSpeed = 1f;
 
     [Header("Zoom Settings")]
     public float zoomSpeed = 2f;
@@ -68,7 +68,7 @@ public class CamController : MonoBehaviour
             {
                 // Mobildeki kayma miktarını delta'ya ata
                 delta = new Vector3(touch.deltaPosition.x, touch.deltaPosition.y, 0f);
-                MoveCamera(-delta.x, -delta.y, _dragSpeed * 0.5f);
+                MoveCamera(-delta.x, -delta.y, dragSpeed * 0.5f);
             }
         }
         // --- PC FARE SÜRÜKLEME ---
@@ -90,7 +90,7 @@ public class CamController : MonoBehaviour
             {
                 // Farenin kayma miktarını delta'ya ata
                 delta = Input.mousePosition - lastMousePos;
-                MoveCamera(-delta.x, -delta.y, _dragSpeed);
+                MoveCamera(-delta.x, -delta.y, dragSpeed);
                 lastMousePos = Input.mousePosition;
             }
         }

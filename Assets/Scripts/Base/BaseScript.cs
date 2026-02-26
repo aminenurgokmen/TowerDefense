@@ -104,40 +104,7 @@ public class BaseScript : MonoBehaviour
     }
 private void TriggerSoftHaptic()
 {
-#if UNITY_ANDROID && !UNITY_EDITOR
-    try
-    {
-        using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-        {
-            AndroidJavaObject currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
-            AndroidJavaObject vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
-
-            if (vibrator != null)
-            {
-                using (AndroidJavaClass version = new AndroidJavaClass("android.os.Build$VERSION"))
-                {
-                    int sdkInt = version.GetStatic<int>("SDK_INT");
-                    if (sdkInt >= 26)
-                    {
-                        // API 26+ — VibrationEffect kullan
-                        using (AndroidJavaClass vibrationEffect = new AndroidJavaClass("android.os.VibrationEffect"))
-                        {
-                            int defaultAmplitude = vibrationEffect.GetStatic<int>("DEFAULT_AMPLITUDE");
-                            AndroidJavaObject effect = vibrationEffect.CallStatic<AndroidJavaObject>("createOneShot", (long)25, defaultAmplitude);
-                            vibrator.Call("vibrate", effect);
-                        }
-                    }
-                    else
-                    {
-                        // API 25 ve altı
-                        vibrator.Call("vibrate", (long)25);
-                    }
-                }
-            }
-        }
-    }
-    catch { }
-#elif UNITY_IOS && !UNITY_EDITOR
+#if UNITY_IOS || UNITY_ANDROID
     Handheld.Vibrate();
 #endif
 }

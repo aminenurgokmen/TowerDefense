@@ -13285,6 +13285,10 @@ MonoBehaviour:
         count: 3
         duration: 1
         startDelay: 0
+      - enemyPrefab: {fileID: 2385377932970476286, guid: aad8954057e65b74da52ef9db246c33d, type: 3}
+        count: 8
+        duration: 0.5
+        startDelay: 0
   - waveName: 2
     spawns:
     - spawnTransform: {fileID: 549553925818705064}
