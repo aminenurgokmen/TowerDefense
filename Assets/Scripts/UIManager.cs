@@ -116,9 +116,18 @@ public class UIManager : MonoBehaviour
 
     public void ShowSuccessScreen()
     {
-        if (successScreen != null)
+        if (AdManager.instance != null)
         {
-            successScreen.SetActive(true);
+            AdManager.instance.ShowInterstitialAd(() =>
+            {
+                if (successScreen != null)
+                    successScreen.SetActive(true);
+            });
+        }
+        else
+        {
+            if (successScreen != null)
+                successScreen.SetActive(true);
         }
     }
 
